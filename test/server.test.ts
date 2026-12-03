@@ -125,11 +125,16 @@ test('a public leaf check uses a stored checkpoint, and jurisdictions list only 
     reviews: [],
   } as unknown as ExplorerView;
   const inside = exploreVerification(view, new URLSearchParams({ factIndex: '0' }));
-  assert.match(inside, /inside the signed prefix of 2 leaves/);
+  assert.match(inside, /Membership: Leaf 0 is inside the stored prefix of 2 leaves/);
+  assert.match(inside, /Authenticity: the stored signature does not verify/);
+  assert.match(inside, /Signer authorization: no policy table was loaded/);
+  assert.match(inside, /Witness: no independent witness is stored for this prefix/);
+  assert.match(inside, /Completeness: this checkpoint covers 2 of 3 loaded leaves/);
   assert.match(inside, new RegExp(earlyRoot));
   assert.equal(inside.includes('inside the continuity log'), false);
   const later = exploreVerification(view, new URLSearchParams({ factIndex: '2' }));
-  assert.match(later, /inside the signed prefix of 3 leaves/);
+  assert.match(later, /Membership: Leaf 2 is inside the stored prefix of 3 leaves/);
+  assert.match(later, /Completeness: this checkpoint covers every loaded leaf/);
   const tampered = exploreVerification({
     ...view,
     checkpoint: checkpoint(3, 'ab'.repeat(32)),
@@ -141,7 +146,7 @@ test('a public leaf check uses a stored checkpoint, and jurisdictions list only 
     checkpoint: checkpoint(2, earlyRoot),
     checkpoints: [checkpoint(2, earlyRoot)],
   }, new URLSearchParams({ factIndex: '2' }));
-  assert.match(uncovered, /No signed checkpoint covers this index/);
+  assert.match(uncovered, /No stored checkpoint covers this index/);
   const outside = exploreVerification(view, new URLSearchParams({ factIndex: '9' }));
   assert.match(outside, /not inside the loaded log of 3 leaves/);
   const snapshot = loadSnapshot(mkdtempSync(join(tmpdir(), 'vfl-jurisdictions-')));

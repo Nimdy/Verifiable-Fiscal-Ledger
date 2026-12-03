@@ -69,6 +69,20 @@ export type CoverageNote = {
   omittedCount: number;
 };
 
+export type SourceObservation = {
+  id: string;
+  datasetId: string;
+  sourceUrl: string;
+  contentSha256: string;
+  retrievedAt: string;
+};
+
+export type PolicyKeyRecord = {
+  ledgerId: string;
+  publicKey: string;
+  operation: string;
+};
+
 export type ExplorerAnchor = {
   id: string;
   chainId: string;
@@ -118,6 +132,8 @@ export type ExplorerView = {
   edges: ExplorerEdge[];
   comparisons: ExplorerComparison[];
   coverage: CoverageNote[];
+  sourceObservations?: SourceObservation[];
+  policyKeys?: PolicyKeyRecord[];
   anchors: ExplorerAnchor[];
   checkpoint: ExplorerCheckpoint | null;
   checkpoints?: ExplorerCheckpoint[];

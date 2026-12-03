@@ -7,11 +7,12 @@ import { prefixExtends, rootOf } from './continuity.ts';
 import { correctedPartition } from './investigate.ts';
 import { formatExact, escapeHtml } from './format.ts';
 import { buildAlerts, loadRules, outlayFindings, type Alert } from './monitoring.ts';
-import { explorerFactBytes, currentFacts, pooledReceiptTouchesAward, type ExplorerFact, type ExplorerCheckpoint, type ExplorerView } from './semantics.ts';
+import { verifySignature, type SignatureRecord } from './sign.ts';
+import { explorerFactBytes, currentFacts, pooledReceiptTouchesAward, type ExplorerCheckpoint, type ExplorerFact, type ExplorerView, type ExplorerWitness, type PolicyKeyRecord } from './semantics.ts';
 import type { PublicSnapshot } from './snapshot.ts';
 import { utf8ToBytes } from '@noble/hashes/utils';
 import { inclusionProof, merkleHash, sha256Hex } from './merkle.ts';
-import { checkInclusion } from './witness.ts';
+import { checkInclusion, verifyWitness, type WitnessStatement } from './witness.ts';
 
 const LABELS: Record<string, string> = {
   'us-federal': 'United States federal government',
@@ -115,7 +116,7 @@ export function exploreFact(view: ExplorerView, id: string): string {
     verification: fact.verificationStatus,
     canonicalSha256: sha256Hex(utf8ToBytes(canonical)),
   }).map(([key, value]) => `<tr><th scope="row">${escapeHtml(key)}</th><td>${escapeHtml(value)}</td></tr>`).join('');
-  return `<h1>Source evidence</h1><p class="note">Assurance labels name separate checks. A reconciled comparison is not a signature, and a signature is not a reconciliation.</p><table><caption>Stored fact ${escapeHtml(fact.id)}</caption>${rows}</table>
+  return `<h1 id="source">Source evidence</h1><p class="note">Assurance labels name separate checks. A reconciled comparison is not a signature, and a signature is not a reconciliation.</p><table><caption>Stored fact ${escapeHtml(fact.id)}</caption>${rows}</table>
   <h2>Interpretation</h2><p>${escapeHtml(fact.unitNote)}</p>
   <h2>Canonical text</h2><pre>${escapeHtml(canonical)}</pre>`;
 }
@@ -143,7 +144,7 @@ export function exploreVerification(view: ExplorerView, query: URLSearchParams):
   const rawIndex = query.get('factIndex');
   const index = rawIndex === null || rawIndex === '' ? 0 : Number(rawIndex);
   const stored = view.checkpoints && view.checkpoints.length > 0 ? view.checkpoints : view.checkpoint ? [view.checkpoint] : [];
-  const leafSentence = publicLeafSentence(leaves, stored, index, rawIndex);
+  const leafSentence = publicLeafSentence(leaves, stored, index, rawIndex, view);
   const retained = view.checkpoint;
   const prefix = retained ? canonicals.slice(0, retained.size) : [];
   const prefixRoot = prefix.length ? rootOf(prefix) : '';
@@ -153,9 +154,8 @@ export function exploreVerification(view: ExplorerView, query: URLSearchParams):
     : false;
   const anchor = view.anchors.find((row) => row.status === 'confirmed');
   const chain = (view.checkpoints ?? (retained ? [retained] : [])).map((row) => {
-    const witnessed = (view.witnesses ?? []).some((witness) => witness.size === row.size && witness.root === row.root);
     const anchored = view.anchors.some((anchor) => anchor.root === row.root && anchor.status === 'confirmed');
-    return `<li>Signed prefix of ${row.size} leaves. Root ${escapeHtml(row.root)}. ${witnessed ? 'Independently witnessed.' : 'No independent witness is stored for this prefix.'} ${anchored ? 'A confirmed anchor commits to this root.' : 'No confirmed anchor is stored for this root.'}</li>`;
+    return `<li><p>Stored prefix of ${row.size} leaves. Root ${escapeHtml(row.root)}.</p>${checkpointProperties(row, stored, view, leaves.length)}<p>${anchored ? 'A confirmed anchor commits to this root. An anchor is not required to read the ledger.' : 'No confirmed anchor is stored for this root. Chain connectivity is not required.'}</p></li>`;
   }).join('');
   const continuity = prefixMatches
     ? `The retained checkpoint covers ${retained?.size ?? 0} leaves and matches this prefix.`
@@ -163,8 +163,8 @@ export function exploreVerification(view: ExplorerView, query: URLSearchParams):
   return `<h2>Observer checkpoint</h2>
   <p>${continuity} ${extended ? 'The later leaves extend that prefix.' : 'Extension is not claimed.'}</p>
   <form method="get" action="/verification"><label>Public leaf index <input name="factIndex" value="${escapeHtml(query.get('factIndex') ?? '0')}"></label><button type="submit">Check public leaf</button></form>
-  <p>${leafSentence}</p>
-  <p class="note">This check uses a stored checkpoint root. A root hashed from the same leaves in this request is not treated as a signature.</p>
+  ${leafSentence}
+  <p class="note">This check uses a stored checkpoint root. A root hashed from the same leaves in this request is not treated as a signature. Membership, authenticity, signer authorization, ledger identity, witnessing, and completeness are separate statements.</p>
   <ul>${chain || '<li>No signed checkpoint is stored.</li>'}</ul>
   <p>Loaded log root ${escapeHtml(root)}.</p>
   <p><a href="/api/evidence?profile=observer">Export the retained observer bundle</a>. <a href="/api/continuity">Export the continuity summary</a>. The Python verifier checks a bundle without opening the database. Chain connectivity is not required.</p>
@@ -181,14 +181,14 @@ export function exploreMonitoring(view: ExplorerView, query: URLSearchParams): s
   const jurisdictions = distinct(view.facts.map((fact) => fact.jurisdictionId));
   const runs = view.syncRuns ?? [];
   return `<h1>Monitoring</h1>
-  <p class="note">Alerts are computed from stored records and the rules in config/monitoring-rules.json. Each alert names its rule, its sources, and its evidence. An alert is not a finding of fraud or corruption. The watchlist is this page address. It is not an account.</p>
+  <p class="note">Alerts are computed from stored records and the rules in config/monitoring-rules.json. A record-specific alert links the supporting financial facts, the source observation, and the comparison rule. A coverage alert links the dataset and the coverage note. An alert is not a finding of fraud or corruption. The watchlist is this page address. It is not an account.</p>
   <form method="get" action="/monitoring">
     <label>Local watch <select name="watch"><option value="">all stored jurisdictions</option>${options(jurisdictions, watch, LABELS)}</select></label>
     <button type="submit">Apply watch</button>
   </form>
   <p><a href="/api/monitoring">Export these alerts</a></p>
   <h2>Rules</h2>
-  <ul>${rules.map((rule) => `<li><strong>${escapeHtml(rule.name)}</strong>. ${escapeHtml(rule.comparisonRule)}</li>`).join('')}</ul>
+  <ul>${rules.map((rule) => `<li id="rule-${escapeHtml(rule.id)}"><strong>${escapeHtml(rule.name)}</strong>. ${escapeHtml(rule.comparisonRule)}</li>`).join('')}</ul>
   <h2>Alerts</h2>
   ${alerts.length ? alertGroups(alerts) : '<p>No alert matches this watch.</p>'}
   <h2>Synchronization</h2>
@@ -243,19 +243,23 @@ function groupedUsd(value: string | null, empty = 'not established'): string {
   return `${match[1]}${whole}${match[3] ?? ''} USD`;
 }
 
-function publicLeafSentence(leaves: Uint8Array[], checkpoints: ExplorerCheckpoint[], index: number, rawIndex: string | null): string {
+function publicLeafSentence(leaves: Uint8Array[], checkpoints: ExplorerCheckpoint[], index: number, rawIndex: string | null, view: ExplorerView): string {
   const loaded = leaves.length;
+  const absent = '<p>Authenticity: not applicable.</p><p>Ledger identity: not applicable.</p><p>Signer authorization: not applicable.</p><p>Witness: not applicable.</p>';
   if (!Number.isInteger(index) || index < 0 || index >= loaded) {
-    return `Leaf ${escapeHtml(rawIndex ?? String(index))} is not inside the loaded log of ${loaded} leaves.`;
+    return `<p>Membership: Leaf ${escapeHtml(rawIndex ?? String(index))} is not inside the loaded log of ${loaded} leaves.</p>${absent}<p>Completeness: a leaf outside the loaded log is not a statement about the ledger.</p>`;
   }
   const covering = checkpoints.filter((row) => index < row.size).sort((left, right) => left.size - right.size);
   const checkpoint = covering[0];
-  if (!checkpoint) return `Leaf ${index} is in the loaded log of ${loaded} leaves. No signed checkpoint covers this index.`;
+  if (!checkpoint) {
+    return `<p>Membership: Leaf ${index} is in the loaded log of ${loaded} leaves. No stored checkpoint covers this index.</p>${absent}<p>Completeness: no stored checkpoint covers this index, so a prefix is not claimed.</p>`;
+  }
   const prefix = leaves.slice(0, checkpoint.size);
   const matches = checkInclusion(prefix[index]!, index, inclusionProof(prefix, index), checkpoint.root, checkpoint.size);
-  return matches
-    ? `Leaf ${index} is inside the signed prefix of ${checkpoint.size} leaves. The proof reaches the stored root ${escapeHtml(checkpoint.root)}.`
-    : `Leaf ${index} does not match the stored prefix of ${checkpoint.size} leaves.`;
+  const membership = matches
+    ? `Membership: Leaf ${index} is inside the stored prefix of ${checkpoint.size} leaves. The proof reaches the stored root ${escapeHtml(checkpoint.root)}.`
+    : `Membership: Leaf ${index} does not match the stored prefix of ${checkpoint.size} leaves.`;
+  return `<p>${membership}</p>${checkpointProperties(checkpoint, checkpoints, view, loaded)}`;
 }
 
 function receiptSummary(rows: ExplorerFact[]): string {
@@ -315,7 +319,26 @@ function categoryChart(rows: ExplorerFact[]): string {
 }
 
 function alertCard(alert: Alert): string {
-  return `<article class="alert"><h3>${escapeHtml(alert.ruleId)} <span class="pill">${escapeHtml(alert.period ?? alert.jurisdictionId ?? 'ledger')}</span></h3><p>${escapeHtml(alert.explanation)}</p><p>Comparison rule: ${escapeHtml(alert.comparisonRule)}</p><p>Sources: ${alert.sources.map((source) => escapeHtml(source)).join('; ')}</p><p>Evidence: ${escapeHtml(alert.evidence)}</p></article>`;
+  const linked = linkLines(alert);
+  const missingFact = alert.ruleId !== 'coverage-gap' && !alert.links.some((link) => link.kind === 'fact')
+    ? '<p>No stored fact id matches this alert. None was invented.</p>'
+    : '';
+  return `<article class="alert" id="${escapeHtml(alert.id)}"><h3>${escapeHtml(alert.ruleId)} <span class="pill">${escapeHtml(alert.period ?? alert.jurisdictionId ?? 'ledger')}</span></h3><p>${escapeHtml(alert.explanation)}</p><p>Comparison rule: ${escapeHtml(alert.comparisonRule)}</p><p>Sources: ${alert.sources.map((source) => escapeHtml(source)).join('; ')}</p><p>Evidence: ${escapeHtml(alert.evidence)}</p>${linked}${missingFact}</article>`;
+}
+
+function linkLines(alert: Alert): string {
+  const groups: [Alert['links'][number]['kind'], string][] = [
+    ['fact', 'Financial facts'],
+    ['source', 'Source evidence'],
+    ['rule', 'Comparison rule'],
+    ['dataset', 'Dataset'],
+    ['coverage', 'Coverage evidence'],
+  ];
+  return groups.map(([kind, title]) => {
+    const rows = alert.links.filter((link) => link.kind === kind);
+    if (rows.length === 0) return '';
+    return `<p>${title}: ${rows.map((link) => `<a href="${escapeHtml(link.href)}">${escapeHtml(link.label)}</a>`).join('; ')}</p>`;
+  }).join('');
 }
 
 function magnitude(fact: ExplorerFact): bigint {
@@ -415,10 +438,111 @@ function alertGroups(alerts: Alert[]): string {
   const ids = distinct(alerts.map((alert) => alert.ruleId));
   return ids.map((ruleId) => {
     const list = alerts.filter((alert) => alert.ruleId === ruleId);
-    const shown = list.slice(0, 3).map(alertCard).join('');
-    const rest = list.length > 3 ? `<p>${list.length - 3} more ${escapeHtml(ruleId)} alerts are in the export.</p>` : '';
-    return `<h3>${escapeHtml(ruleId)} (${list.length})</h3>${shown}${rest}`;
+    if (ruleId === 'coverage-gap') {
+      const rows = list.map((alert) => {
+        const dataset = alert.links.find((link) => link.kind === 'dataset');
+        const coverage = alert.links.find((link) => link.kind === 'coverage');
+        const source = alert.links.find((link) => link.kind === 'source');
+        const rule = alert.links.find((link) => link.kind === 'rule');
+        return `<tr id="${escapeHtml(alert.id)}"><td>${dataset ? `<a href="${escapeHtml(dataset.href)}">${escapeHtml(dataset.label)}</a>` : ''}</td><td>${coverage ? `<a href="${escapeHtml(coverage.href)}">${escapeHtml(coverage.label)}</a>` : ''}</td><td>${source ? `<a href="${escapeHtml(source.href)}">${escapeHtml(source.label)}</a>` : ''}</td><td>${rule ? `<a href="${escapeHtml(rule.href)}">${escapeHtml(rule.label)}</a>` : ''}</td><td>${escapeHtml(alert.evidence)}</td></tr>`;
+      }).join('');
+      return `<h3>${escapeHtml(ruleId)} (${list.length})</h3><table><caption>Coverage alerts. Each row links to the dataset and the coverage note.</caption><thead><tr><th>Dataset</th><th>Coverage</th><th>Source</th><th>Rule</th><th>Evidence</th></tr></thead><tbody>${rows}</tbody></table>`;
+    }
+    return `<h3>${escapeHtml(ruleId)} (${list.length})</h3>${list.map(alertCard).join('')}`;
   }).join('');
+}
+
+export function storedObservations(view: ExplorerView): string {
+  const rows = view.sourceObservations ?? [];
+  if (rows.length === 0) return '';
+  const body = rows.map((row) => `<tr><td><a href="/sources/${escapeHtml(row.id)}">${escapeHtml(row.datasetId)}</a></td><td>${escapeHtml(row.sourceUrl)}</td><td>${escapeHtml(row.contentSha256)}</td><td>${escapeHtml(row.retrievedAt)}</td></tr>`).join('');
+  return `<h2>Stored observations</h2><table><caption>Observation records read from PostgreSQL. The document bytes stay in the database.</caption><thead><tr><th>Dataset</th><th>Source</th><th>Content SHA-256</th><th>Retrieved</th></tr></thead><tbody>${body}</tbody></table>`;
+}
+
+export function storedCoverage(view: ExplorerView): string {
+  const seen = new Set<string>();
+  const items = view.coverage.map((note) => {
+    const datasetId = seen.has(note.datasetId) ? '' : ` id="dataset-${escapeHtml(note.datasetId)}"`;
+    seen.add(note.datasetId);
+    return `<p id="coverage-${escapeHtml(note.id)}"><span${datasetId}>${escapeHtml(note.datasetId)}</span>: fetched ${note.fetchedCount}, reported total ${note.totalCount === null ? 'unknown' : note.totalCount}, omitted ${note.omittedCount}. ${escapeHtml(note.note)}</p>`;
+  }).join('');
+  return `<h2>Stored coverage</h2>${items || '<p>No coverage note is stored.</p>'}`;
+}
+
+function checkpointProperties(row: ExplorerCheckpoint, checkpoints: ExplorerCheckpoint[], view: ExplorerView, loaded: number): string {
+  return `<p>${authenticitySentence(row)}</p><p>${ledgerSentence(row, checkpoints)}</p><p>${authorizationSentence(row, view.policyKeys)}</p><p>${witnessSentence(row, view.witnesses ?? [], view.policyKeys)}</p><p>${completenessSentence(row.size, loaded)}</p>`;
+}
+
+function checkpointRecord(row: ExplorerCheckpoint): SignatureRecord | null {
+  if (row.domain !== 'vfl-ledger-root-v1') return null;
+  return {
+    domain: 'vfl-ledger-root-v1',
+    ledgerId: row.ledgerId,
+    schema: 'vfl-ledger-root-v1',
+    bodySha256: row.root,
+    sigHex: row.sig,
+    signerPubHex: row.signerPub,
+  };
+}
+
+function authenticitySentence(row: ExplorerCheckpoint): string {
+  const record = checkpointRecord(row);
+  if (!record || !verifySignature(record) || record.bodySha256 !== row.root) {
+    return 'Authenticity: the stored signature does not verify for this checkpoint root. A Merkle match is not a signature.';
+  }
+  return `Authenticity: the stored ed25519 signature verifies for ledger ${escapeHtml(row.ledgerId)} and root ${escapeHtml(row.root)}. A valid signature is not legal authority, not truth, and not completeness.`;
+}
+
+function ledgerSentence(row: ExplorerCheckpoint, checkpoints: ExplorerCheckpoint[]): string {
+  if (row.domain !== 'vfl-ledger-root-v1') return `Ledger identity: this checkpoint domain is ${escapeHtml(row.domain)}, not vfl-ledger-root-v1.`;
+  const ledgers = [...new Set(checkpoints.map((item) => item.ledgerId))];
+  if (ledgers.length !== 1 || ledgers[0] !== row.ledgerId) {
+    return `Ledger identity: this checkpoint names ${escapeHtml(row.ledgerId)}. Stored checkpoints do not all name that ledger.`;
+  }
+  return `Ledger identity: this checkpoint names ledger ${escapeHtml(row.ledgerId)} in domain vfl-ledger-root-v1. Every stored checkpoint names that ledger. The signed body is this checkpoint root.`;
+}
+
+function authorizationSentence(row: ExplorerCheckpoint, policyKeys: PolicyKeyRecord[] | undefined): string {
+  if (!policyKeys) return 'Signer authorization: no policy table was loaded with this view. A signature is not authorization.';
+  const granted = policyKeys.some((key) => key.ledgerId === row.ledgerId && key.operation === 'sign-checkpoint' && key.publicKey === row.signerPub);
+  if (!granted) return `Signer authorization: no stored policy grants this signer public key the sign-checkpoint operation on ledger ${escapeHtml(row.ledgerId)}. Signature validity is a separate check.`;
+  return `Signer authorization: the stored policy records this signer public key for sign-checkpoint on ledger ${escapeHtml(row.ledgerId)}. A policy record is not legal authority.`;
+}
+
+function witnessSentence(row: ExplorerCheckpoint, witnesses: ExplorerWitness[], policyKeys: PolicyKeyRecord[] | undefined): string {
+  const rows = witnesses.filter((witness) => witness.size === row.size && witness.root === row.root);
+  if (rows.length === 0) return 'Witness: no independent witness is stored for this prefix. That does not change membership.';
+  return rows.map((witness) => {
+    const statement: WitnessStatement = {
+      ledgerId: witness.ledgerId,
+      seq: witness.seq,
+      size: witness.size,
+      root: witness.root,
+      profile: 'vfl-ed25519-sha256-1',
+      sigHex: witness.sig,
+      witnessPubHex: witness.witnessPub,
+    };
+    const valid = verifyWitness(statement);
+    const separated = witness.witnessPub !== row.signerPub;
+    const sameLedger = witness.ledgerId === row.ledgerId;
+    const granted = policyKeys?.some((key) => key.ledgerId === witness.ledgerId && key.operation === 'witness-checkpoint' && key.publicKey === witness.witnessPub) ?? false;
+    const math = valid ? 'The witness signature verifies.' : 'The witness signature does not verify.';
+    const duty = separated ? 'The witness key differs from the signer key.' : 'The witness key repeats the signer key.';
+    const ledger = sameLedger ? 'The witness names the same ledger as the checkpoint.' : 'The witness names a different ledger.';
+    const auth = !policyKeys
+      ? 'Witness authorization was not loaded.'
+      : granted
+        ? 'The policy records this witness key for witness-checkpoint.'
+        : 'No stored policy grants this witness key the witness-checkpoint operation.';
+    return `Witness: ${math} ${duty} ${ledger} ${auth} A witness is not completeness.`;
+  }).join(' ');
+}
+
+function completenessSentence(size: number, loaded: number): string {
+  if (loaded === 0) return 'Completeness: no leaf log is loaded.';
+  if (size < loaded) return `Completeness: this checkpoint covers ${size} of ${loaded} loaded leaves. A leaf inside the prefix is not a complete ledger.`;
+  if (size === loaded) return `Completeness: this checkpoint covers every loaded leaf. Coverage of the loaded log is not proof that every source row was admitted.`;
+  return `Completeness: checkpoint size ${size} is larger than the loaded log of ${loaded} leaves.`;
 }
 
 function pretty(fact: ExplorerFact): string {

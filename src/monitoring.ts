@@ -3,9 +3,15 @@
 
 import { existsSync, readFileSync } from 'node:fs';
 import { explainOutlayPartition, type PartitionFinding } from './investigate.ts';
-import type { ExplorerFact, ExplorerView } from './semantics.ts';
+import type { CoverageNote, ExplorerComparison, ExplorerFact, ExplorerView, SourceObservation } from './semantics.ts';
 
 export type MonitorRule = { id: string; name: string; comparisonRule: string; explanation: string };
+
+export type AlertLink = {
+  kind: 'fact' | 'source' | 'rule' | 'dataset' | 'coverage';
+  href: string;
+  label: string;
+};
 
 export type Alert = {
   id: string;
@@ -16,6 +22,7 @@ export type Alert = {
   evidence: string;
   jurisdictionId: string | null;
   period: string | null;
+  links: AlertLink[];
 };
 
 const DEFAULT_RULES: MonitorRule[] = [
@@ -58,13 +65,14 @@ export function outlayFindings(facts: ExplorerFact[]): PartitionFinding[] {
   return periods.map((period) => explainOutlayPartition(facts, period, series));
 }
 
-export function buildAlerts(view: Pick<ExplorerView, 'facts' | 'comparisons' | 'coverage'>, rules = loadRules()): Alert[] {
+export function buildAlerts(view: Pick<ExplorerView, 'facts' | 'comparisons' | 'coverage' | 'sourceObservations'>, rules = loadRules()): Alert[] {
   const byId = new Map(rules.map((rule) => [rule.id, rule]));
   const alerts: Alert[] = [];
   const partitionRule = byId.get('table5-partition') ?? DEFAULT_RULES[0]!;
   for (const finding of outlayFindings(view.facts)) {
     if (finding.classification === 'explained') continue;
     const match = finding.pairs.find((pair) => pair.matchesTotal);
+    const facts = partitionFacts(view.facts, finding);
     alerts.push({
       id: `alert-t5-${finding.period}`,
       ruleId: partitionRule.id,
@@ -76,10 +84,12 @@ export function buildAlerts(view: Pick<ExplorerView, 'facts' | 'comparisons' | '
         : `Classification ${finding.classification}. Published total ${finding.totalLiteral ?? 'absent'}.`,
       jurisdictionId: 'us-federal',
       period: finding.period,
+      links: uniqueLinks([...facts.map(factLink), ...sourceLinks(facts), ruleLink(partitionRule)]),
     });
   }
   const discrepancyRule = byId.get('stored-discrepancy') ?? DEFAULT_RULES[1]!;
   for (const row of view.comparisons.filter((item) => item.status === 'discrepancy')) {
+    const facts = discrepancyFacts(view.facts, row);
     alerts.push({
       id: `alert-cmp-${row.id}`,
       ruleId: discrepancyRule.id,
@@ -89,6 +99,12 @@ export function buildAlerts(view: Pick<ExplorerView, 'facts' | 'comparisons' | '
       evidence: `${row.period}: ${row.leftLabel} versus ${row.rightLabel}. Status ${row.status}.`,
       jurisdictionId: null,
       period: row.period,
+      links: uniqueLinks([
+        ...facts.map(factLink),
+        ...(row.observationId ? [sourceLink(row.observationId, row.observationId)] : []),
+        ...sourceLinks(facts),
+        ruleLink(discrepancyRule),
+      ]),
     });
   }
   const coverageRule = byId.get('coverage-gap') ?? DEFAULT_RULES[2]!;
@@ -103,6 +119,7 @@ export function buildAlerts(view: Pick<ExplorerView, 'facts' | 'comparisons' | '
       evidence: `Fetched ${note.fetchedCount}. Reported total ${note.totalCount === null ? 'unknown' : note.totalCount}. Omitted ${note.omittedCount}.`,
       jurisdictionId: note.jurisdictionId,
       period: null,
+      links: coverageLinks(note, view.sourceObservations, coverageRule),
     });
   }
   const freshnessRule = byId.get('freshness') ?? DEFAULT_RULES[3]!;
@@ -112,6 +129,8 @@ export function buildAlerts(view: Pick<ExplorerView, 'facts' | 'comparisons' | '
     .sort()
     .at(-1);
   if (latest) {
+    const totals = view.facts.filter((fact) => fact.jurisdictionId === 'us-federal' && fact.series === 'fytd:net-receipt:t4' && fact.period === latest && fact.category === 'Total -- Receipts' && fact.categoryRole === 'total');
+    const supporting = totals.length > 0 ? totals : view.facts.filter((fact) => fact.jurisdictionId === 'us-federal' && fact.series === 'fytd:net-receipt:t4' && fact.period === latest).slice(0, 1);
     alerts.push({
       id: 'alert-freshness-mts',
       ruleId: freshnessRule.id,
@@ -121,7 +140,63 @@ export function buildAlerts(view: Pick<ExplorerView, 'facts' | 'comparisons' | '
       evidence: `Latest stored statement date ${latest}.`,
       jurisdictionId: 'us-federal',
       period: latest,
+      links: uniqueLinks([...supporting.map(factLink), ...sourceLinks(supporting), ruleLink(freshnessRule)]),
     });
   }
   return alerts;
+}
+
+function partitionFacts(facts: ExplorerFact[], finding: PartitionFinding): ExplorerFact[] {
+  const match = finding.pairs.find((pair) => pair.matchesTotal);
+  const lines = new Set([match?.onLine, match?.offLine].filter((line): line is string => Boolean(line)));
+  const paired = facts.filter((fact) => fact.period === finding.period && fact.series === finding.series && fact.lineCode !== null && lines.has(fact.lineCode));
+  const totals = facts.filter((fact) => fact.period === finding.period && fact.series === finding.series && fact.category === 'Total Outlays' && fact.categoryRole === 'total');
+  return [...totals, ...paired];
+}
+
+function discrepancyFacts(facts: ExplorerFact[], row: ExplorerComparison): ExplorerFact[] {
+  if (/on-budget|off-budget|outlay/i.test(`${row.leftLabel} ${row.rightLabel}`)) {
+    const finding = outlayFindings(facts).find((item) => item.period === row.period);
+    if (finding) return partitionFacts(facts, finding);
+  }
+  const cited = facts.filter((fact) => fact.observationId === row.observationId);
+  return cited.length > 0 && cited.length <= 12 ? cited : [];
+}
+
+function coverageLinks(note: CoverageNote, observations: SourceObservation[] | undefined, rule: MonitorRule): AlertLink[] {
+  const links: AlertLink[] = [
+    { kind: 'dataset', href: `/sources#dataset-${note.datasetId}`, label: note.datasetId },
+    { kind: 'coverage', href: `/sources#coverage-${note.id}`, label: note.id },
+    ruleLink(rule),
+  ];
+  const observation = observations?.find((row) => row.datasetId === note.datasetId);
+  if (observation) links.push(sourceLink(observation.id, observation.datasetId));
+  return links;
+}
+
+function factLink(fact: ExplorerFact): AlertLink {
+  const line = fact.lineCode ? `line ${fact.lineCode} ` : '';
+  return { kind: 'fact', href: `/facts/${fact.id}`, label: `${line}${fact.category}`.trim() };
+}
+
+function sourceLink(observationId: string, label: string): AlertLink {
+  return { kind: 'source', href: `/sources/${observationId}`, label };
+}
+
+function sourceLinks(facts: ExplorerFact[]): AlertLink[] {
+  return facts.filter((fact) => fact.observationId).map((fact) => sourceLink(fact.observationId, fact.sourceLocation || fact.observationId));
+}
+
+function ruleLink(rule: MonitorRule): AlertLink {
+  return { kind: 'rule', href: `/monitoring#rule-${rule.id}`, label: rule.name };
+}
+
+function uniqueLinks(links: AlertLink[]): AlertLink[] {
+  const seen = new Set<string>();
+  return links.filter((link) => {
+    const key = `${link.kind}|${link.href}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
 }

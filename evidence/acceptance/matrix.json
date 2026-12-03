@@ -9,22 +9,22 @@
     "witnesses": 6
   },
   "summary": {
-    "inventoried": 63,
-    "tested": 56,
-    "passed": 51,
-    "passedWithLimitation": 5,
+    "inventoried": 64,
+    "tested": 58,
+    "passed": 52,
+    "passedWithLimitation": 6,
     "failed": 0,
-    "untested": 1,
+    "untested": 0,
     "deferred": 4,
     "externallyBlocked": 1,
     "researchOnly": 1,
     "byDisposition": {
-      "passed": 51,
-      "passed-with-limitation": 5,
+      "passed": 52,
+      "passed-with-limitation": 6,
       "deferred": 4,
       "externally-blocked": 1,
       "research-only": 1,
-      "untested": 1
+      "untested": 0
     }
   },
   "capabilities": [
@@ -169,16 +169,16 @@
       "surface": "visual",
       "name": "Desktop layouts at 1920\u00d71080, 1440\u00d7900, and 1280\u00d7800",
       "disposition": "passed-with-limitation",
-      "evidence": "evidence/acceptance/screenshots/",
-      "notes": "At 1440 the header is two rows and 156px. At 1280 the full labels wrap to three rows because the compact scroller starts at 900px. Words are not split. Page overflow is not hidden on the body."
+      "evidence": "evidence/acceptance/screenshots/ including reconcile-1920x1080, reconcile-1440x900, and reconcile-1280x800. Those images were inspected.",
+      "notes": "At 1440 the header is two rows. At 1280 the full labels wrap to three rows because the compact scroller starts at 900px. The Drill-down column header breaks at its hyphen. Page overflow is not hidden on the body. No new material defect was found."
     },
     {
       "id": "visual-tablet-phone",
       "surface": "visual",
       "name": "Layouts at 768\u00d71024 and 390\u00d7844",
       "disposition": "passed-with-limitation",
-      "evidence": "evidence/acceptance/screenshots/768x1024-overview-after.png; 390x844-public-leaf-stored.png; 390x844-jurisdictions-stored.png",
-      "notes": "Header is 102px. Navigation is one scrolling row with 44px targets. Tables scroll horizontally. The phone investigation caption scrolls with the table."
+      "evidence": "evidence/acceptance/screenshots/reconcile-768x1024-overview.png; reconcile-390x844-overview.png; reconcile-390x844-leaf-0.png; reconcile-390x844-monitoring.png. Those images were inspected.",
+      "notes": "Navigation is one scrolling row with 44px targets, and the last workspace can be scrolled into view. Tables scroll inside the page. The document itself does not grow wider than the viewport. No new material defect was found."
     },
     {
       "id": "figure-sanford-revenue",
@@ -256,9 +256,9 @@
       "id": "monitoring",
       "surface": "workflow",
       "name": "Monitoring rules, alerts, and sync runs",
-      "disposition": "passed-with-limitation",
-      "evidence": "GET /monitoring",
-      "notes": "Alerts name a rule and say they are not findings of fraud. They do not link a fact id. A published figure still drills to its fact from Follow the Money."
+      "disposition": "passed",
+      "evidence": "GET /monitoring and /api/monitoring on the PostgreSQL reader; test/acceptance-reconcile.test.ts; evidence/acceptance/browser-postgresql.json",
+      "notes": "A Table 5 alert links lines 5691, 5692, and 5693, the mts_table_5 observation, and the comparison rule. It does not link the other same-named lines. Coverage alerts link the dataset and the coverage note. Freshness links the newest Table 4 Total -- Receipts fact. Alerts are not findings of fraud."
     },
     {
       "id": "reconciliation-review",
@@ -282,7 +282,7 @@
       "name": "Public leaf inclusion uses a stored checkpoint root",
       "disposition": "passed",
       "evidence": "GET /verification?factIndex=0 and factIndex=50000 and factIndex=999999; test/server.test.ts",
-      "notes": "Leaf 0 matches the retained root 62b4f24a\u2026 at size 44511. Leaf 50000 matches the signed prefix of 52272. Leaf 999999 is not in the loaded log of 52309. A same-leaf self-hash is not described as a signature."
+      "notes": "Membership, authenticity, ledger identity, signer authorization, witnessing, and completeness are separate sentences. Leaf 0 is inside the stored prefix of 44511 and the signature verifies. That prefix is unwitnessed. Leaf 50000 is inside the witnessed prefix of 52272. Leaf 999999 is not in the loaded log of 52309. A same-leaf self-hash is not a signature. Signer authorization is not established."
     },
     {
       "id": "synthetic-leaf",
@@ -528,9 +528,17 @@
       "id": "bench",
       "surface": "gate",
       "name": "scripts/bench.ts",
-      "disposition": "untested",
-      "evidence": "Not re-run in this acceptance",
-      "notes": "Page payload sizes were recorded. A new benchmark number was not produced."
+      "disposition": "passed-with-limitation",
+      "evidence": "evidence/benchmarks/in-memory.json after npx tsx scripts/bench.ts",
+      "notes": "1000 journals 53 ms and 5000 journals 180 ms. The prior measurement was 48 ms and 176 ms. Root bytes stayed 32. Inclusion nodes stayed 8 and 7. The difference is timing noise, not a product regression. The script does not open PostgreSQL and is not a national-capacity claim."
+    },
+    {
+      "id": "checkpoint-properties",
+      "surface": "verification",
+      "name": "Membership, authenticity, ledger identity, signer authorization, witness evidence, and completeness stay distinct",
+      "disposition": "passed-with-limitation",
+      "evidence": "GET /verification?factIndex=0, factIndex=50000, and factIndex=999999; test/acceptance-reconcile.test.ts; evidence/acceptance/browser-postgresql.json",
+      "notes": "All seven stored checkpoints verify under ledger observer-us and domain vfl-ledger-root-v1. The retained 44511 prefix has no witness. The six later prefixes have a witness signature that verifies, and the witness key differs from the signer. policy_keys does not grant sign-checkpoint or witness-checkpoint to those keys. Authorization is not marked passed. A covered leaf is not a complete ledger."
     }
   ]
 }

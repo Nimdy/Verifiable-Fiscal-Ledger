@@ -10,17 +10,17 @@ The operational dataset was not modified. Continuity remains 52,309 facts, 52,30
 
 | Result | Count |
 | --- | ---: |
-| Inventoried capabilities | 63 |
-| Tested | 56 |
-| Passed | 51 |
-| Passed with an explicit limitation | 5 |
+| Inventoried capabilities | 64 |
+| Tested | 58 |
+| Passed | 52 |
+| Passed with an explicit limitation | 6 |
 | Failed | 0 |
-| Untested | 1 |
+| Untested | 0 |
 | Deferred | 4 |
 | Externally blocked | 1 |
 | Research only | 1 |
 
-The untested gate is `scripts/bench.ts`. It was not re-run. Page sizes were measured instead.
+`scripts/bench.ts` was re-run. 1,000 journals took 53 ms and 5,000 took 180 ms, against the prior 48 ms and 176 ms. Root bytes and inclusion nodes did not change. That is timing noise. It is not a PostgreSQL or national-capacity result.
 
 Deferred, and not complete: account-level budget-to-actual comparison, a live Treasury resync of this database, chain anchors for the six newer roots, and a witness on a separate machine.
 
@@ -72,7 +72,7 @@ The public process binds `127.0.0.1:8890`, role `reader`, `signerKeyLoaded` fals
 
 ## Performance
 
-No new `bench.ts` number. Live HTML sizes on the reader: overview about 36 KB, Follow the Money about 59 KB, expenditures about 67 KB, investigation about 26 KB. `test:pg` took about 7 seconds, including disposable container startup.
+`npx tsx scripts/bench.ts` wrote `evidence/benchmarks/in-memory.json`. 1,000 journals took 53 ms and 5,000 took 180 ms. The prior file recorded 48 ms and 176 ms. Root bytes stayed 32. Inclusion nodes stayed 8 and 7. That timing difference is not a product regression. The benchmark does not open PostgreSQL.
 
 ## Launch
 
@@ -93,4 +93,20 @@ Do not run operational sync, `admit:suffix`, or `qualify:phase2` against this da
 
 ## What remains outside this qualification
 
-Budget-to-actual joins, live resync, new-root anchors, a separate-machine witness, audited statements, procurement lines, nationwide coverage, adoption, external audit, and certification are not done. Research hypotheses are not activated. `scripts/bench.ts` was not re-run. Monitoring alerts do not link to a fact.
+Budget-to-actual joins, live resync, new-root anchors, a separate-machine witness, audited statements, procurement lines, nationwide coverage, adoption, external audit, and certification are not done. Research hypotheses are not activated. Signer authorization for the operational checkpoints is not established.
+
+## Final reconciliation
+
+Product implementation remains `72a2a5957d0189dd5ed0bfae1879b7b475c90842`. This reconciliation is a descendant of that commit. It does not expand the roadmap.
+
+Record-specific monitoring alerts link the supporting facts, the source observation, and the comparison rule. The 2025-09-30 Table 5 alert links line 5691 Total Outlays, line 5692 Total On-Budget, and line 5693 Total Off-Budget, plus observation `7b2b294088ac2af0…` for `mts_table_5`. Coverage alerts link `/sources#dataset-…` and `/sources#coverage-…`. They do not pretend to be fact links.
+
+`node scripts/browser-postgresql.mjs` passed 113 steps against `http://127.0.0.1:8890`. It did not post, sync, admit, or download the observer bundle. Continuity stayed 52,309 leaves, retained size 44,511, 7 checkpoints, and 6 witnesses.
+
+Leaf 0: membership in the stored prefix of 44,511; the ed25519 signature verifies for ledger `observer-us`; no stored policy grants that signer `sign-checkpoint`; no witness is stored; the prefix is 44,511 of 52,309 loaded leaves. Leaf 50,000: membership in the prefix of 52,272; the signature verifies; the witness signature verifies and the witness key differs from the signer; no stored policy grants `witness-checkpoint`. Leaf 999,999 is outside the loaded log. These are separate statements. Authorization is not marked passed.
+
+Screenshots at 1920×1080, 1440×900, 1280×800, 768×1024, and 390×844 were inspected, including the new `reconcile-*` captures. No new material layout defect was found. At 1280 the navigation still wraps to three rows. Phone navigation scrolls. Tables scroll inside the page.
+
+`npm test` passed 35 tests. `evidence/research/H-PQ-CHECKPOINT.json` was restored after the suite. `test:pg`, `test:python`, and `test:formal` were not re-run; those paths were not edited.
+
+The three operational dumps were not overwritten. Their sha256 values remain `69e425971a7d82670573606563c5972d72d352908b9871f5aec760edfd9d66a4`, `ac526f0fc500048633f6956a42745e2dbcd34c12b22d7f78fe2d06251da87bdf`, and `948163e17035508af94823b04d98a106c91d33274b86e7b4113d496e266f2e98`.

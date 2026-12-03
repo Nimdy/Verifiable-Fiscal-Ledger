@@ -3,13 +3,13 @@
   "rows": [
     {
       "count": 1000,
-      "elapsedMs": 48,
+      "elapsedMs": 53,
       "rootBytes": 32,
       "inclusionNodes": 8
     },
     {
       "count": 5000,
-      "elapsedMs": 176,
+      "elapsedMs": 180,
       "rootBytes": 32,
       "inclusionNodes": 7
     }

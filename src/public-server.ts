@@ -150,10 +150,16 @@ export function handle(state: AppState, request: IncomingMessage, response: Serv
   if (url.pathname.startsWith('/sources/') && url.pathname.length > '/sources/'.length) {
     const id = decodeURIComponent(url.pathname.slice('/sources/'.length));
     const observation = state.snapshot.observations.find((row) => row.id === id);
-    const html = observation
-      ? renderPage('/sources', state.snapshot, url.searchParams).replace('<h1>Data sources</h1>', `<h1>Observation ${escape(id)}</h1><pre>${escape(JSON.stringify(observation, null, 2))}</pre><h1>Data sources</h1>`)
+    const stored = state.snapshot.explorer?.sourceObservations?.find((row) => row.id === id);
+    const detail = observation
+      ? `<h1>Observation ${escape(id)}</h1><pre>${escape(JSON.stringify(observation, null, 2))}</pre>`
+      : stored
+        ? `<h1>Observation ${escape(stored.id)}</h1><table><caption>Stored source observation</caption><tr><th scope="row">Dataset</th><td>${escape(stored.datasetId)}</td></tr><tr><th scope="row">Source</th><td>${escape(stored.sourceUrl)}</td></tr><tr><th scope="row">Content SHA-256</th><td>${escape(stored.contentSha256)}</td></tr><tr><th scope="row">Retrieved</th><td>${escape(stored.retrievedAt)}</td></tr></table><p>This is the stored source observation. It is not a financial fact and it is not a finding.</p>`
+        : '';
+    const html = detail
+      ? renderPage('/sources', state.snapshot, url.searchParams).replace('<h1>Data sources</h1>', `${detail}<h1>Data sources</h1>`)
       : renderPage('/missing', state.snapshot, url.searchParams);
-    send(response, observation ? 200 : 404, 'text/html; charset=utf-8', html);
+    send(response, detail ? 200 : 404, 'text/html; charset=utf-8', html);
     return;
   }
   const known = ['/', '/jurisdictions', '/flows', '/revenue', '/budgets', '/contracts', '/expenditures', '/vendors', '/reconciliation', '/investigation', '/monitoring', '/changes', '/verification', '/sources', '/lab', '/adversary', '/system'];

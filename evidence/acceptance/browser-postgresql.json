@@ -1,0 +1,605 @@
+{
+  "passed": true,
+  "base": "http://127.0.0.1:8890",
+  "mode": "postgresql-reader",
+  "wrote": false,
+  "observerBundleFetched": false,
+  "viewports": [
+    "1920x1080",
+    "1440x900",
+    "1280x800",
+    "768x1024",
+    "390x844"
+  ],
+  "continuityBefore": {
+    "chainRequired": false,
+    "retainedRoot": "62b4f24a49edc59902893e033295048adfeef522b6c58f031730a883a517d3ba",
+    "retainedSize": 44511,
+    "signedThrough": 52309,
+    "witnessedThrough": 52309,
+    "checkpointCount": 7,
+    "leafCount": 52309,
+    "prefixMatches": true,
+    "extended": true,
+    "anchorNote": "An anchor commits to bytes under the stated chain assumptions. It does not establish completeness or correctness of the publisher accounts."
+  },
+  "continuityAfter": {
+    "chainRequired": false,
+    "retainedRoot": "62b4f24a49edc59902893e033295048adfeef522b6c58f031730a883a517d3ba",
+    "retainedSize": 44511,
+    "signedThrough": 52309,
+    "witnessedThrough": 52309,
+    "checkpointCount": 7,
+    "leafCount": 52309,
+    "prefixMatches": true,
+    "extended": true,
+    "anchorNote": "An anchor commits to bytes under the stated chain assumptions. It does not establish completeness or correctness of the publisher accounts."
+  },
+  "findings": [
+    {
+      "step": "1920x1080 /",
+      "ok": true,
+      "detail": "status 200 title Overview current 1 scroll 1920 client 1920 header 156 navScroll false minNav 44"
+    },
+    {
+      "step": "1920x1080 /jurisdictions",
+      "ok": true,
+      "detail": "status 200 title Jurisdictions current 1 scroll 1920 client 1920 header 156 navScroll false minNav 44"
+    },
+    {
+      "step": "1920x1080 /flows",
+      "ok": true,
+      "detail": "status 200 title Follow the Money current 1 scroll 1920 client 1920 header 156 navScroll false minNav 44"
+    },
+    {
+      "step": "1920x1080 /revenue",
+      "ok": true,
+      "detail": "status 200 title Revenue current 1 scroll 1920 client 1920 header 156 navScroll false minNav 44"
+    },
+    {
+      "step": "1920x1080 /budgets",
+      "ok": true,
+      "detail": "status 200 title Budgets current 1 scroll 1920 client 1920 header 156 navScroll false minNav 44"
+    },
+    {
+      "step": "1920x1080 /contracts",
+      "ok": true,
+      "detail": "status 200 title Contracts and procurement current 1 scroll 1920 client 1920 header 156 navScroll false minNav 44"
+    },
+    {
+      "step": "1920x1080 /expenditures",
+      "ok": true,
+      "detail": "status 200 title Expenditures current 1 scroll 1920 client 1920 header 156 navScroll false minNav 44"
+    },
+    {
+      "step": "1920x1080 /vendors",
+      "ok": true,
+      "detail": "status 200 title Vendors current 1 scroll 1920 client 1920 header 156 navScroll false minNav 44"
+    },
+    {
+      "step": "1920x1080 /reconciliation",
+      "ok": true,
+      "detail": "status 200 title Reconciliation current 1 scroll 1920 client 1920 header 156 navScroll false minNav 44"
+    },
+    {
+      "step": "1920x1080 /investigation",
+      "ok": true,
+      "detail": "status 200 title Investigation current 1 scroll 1920 client 1920 header 156 navScroll false minNav 44"
+    },
+    {
+      "step": "1920x1080 /monitoring",
+      "ok": true,
+      "detail": "status 200 title Monitoring current 1 scroll 1920 client 1920 header 156 navScroll false minNav 44"
+    },
+    {
+      "step": "1920x1080 /changes",
+      "ok": true,
+      "detail": "status 200 title Financial changes current 1 scroll 1920 client 1920 header 156 navScroll false minNav 44"
+    },
+    {
+      "step": "1920x1080 /verification",
+      "ok": true,
+      "detail": "status 200 title Verification current 1 scroll 1920 client 1920 header 156 navScroll false minNav 44"
+    },
+    {
+      "step": "1920x1080 /sources",
+      "ok": true,
+      "detail": "status 200 title Data sources current 1 scroll 1920 client 1920 header 156 navScroll false minNav 44"
+    },
+    {
+      "step": "1920x1080 /lab",
+      "ok": true,
+      "detail": "status 200 title Mathematics and Cryptography Lab current 1 scroll 1920 client 1920 header 156 navScroll false minNav 44"
+    },
+    {
+      "step": "1920x1080 /adversary",
+      "ok": true,
+      "detail": "status 200 title Adversary Lab current 1 scroll 1920 client 1920 header 156 navScroll false minNav 44"
+    },
+    {
+      "step": "1920x1080 /system",
+      "ok": true,
+      "detail": "status 200 title System current 1 scroll 1920 client 1920 header 156 navScroll false minNav 44"
+    },
+    {
+      "step": "1440x900 /",
+      "ok": true,
+      "detail": "status 200 title Overview current 1 scroll 1440 client 1440 header 156 navScroll false minNav 44"
+    },
+    {
+      "step": "1440x900 /jurisdictions",
+      "ok": true,
+      "detail": "status 200 title Jurisdictions current 1 scroll 1440 client 1440 header 156 navScroll false minNav 44"
+    },
+    {
+      "step": "1440x900 /flows",
+      "ok": true,
+      "detail": "status 200 title Follow the Money current 1 scroll 1440 client 1440 header 156 navScroll false minNav 44"
+    },
+    {
+      "step": "1440x900 /revenue",
+      "ok": true,
+      "detail": "status 200 title Revenue current 1 scroll 1440 client 1440 header 156 navScroll false minNav 44"
+    },
+    {
+      "step": "1440x900 /budgets",
+      "ok": true,
+      "detail": "status 200 title Budgets current 1 scroll 1440 client 1440 header 156 navScroll false minNav 44"
+    },
+    {
+      "step": "1440x900 /contracts",
+      "ok": true,
+      "detail": "status 200 title Contracts and procurement current 1 scroll 1440 client 1440 header 156 navScroll false minNav 44"
+    },
+    {
+      "step": "1440x900 /expenditures",
+      "ok": true,
+      "detail": "status 200 title Expenditures current 1 scroll 1440 client 1440 header 156 navScroll false minNav 44"
+    },
+    {
+      "step": "1440x900 /vendors",
+      "ok": true,
+      "detail": "status 200 title Vendors current 1 scroll 1440 client 1440 header 156 navScroll false minNav 44"
+    },
+    {
+      "step": "1440x900 /reconciliation",
+      "ok": true,
+      "detail": "status 200 title Reconciliation current 1 scroll 1440 client 1440 header 156 navScroll false minNav 44"
+    },
+    {
+      "step": "1440x900 /investigation",
+      "ok": true,
+      "detail": "status 200 title Investigation current 1 scroll 1440 client 1440 header 156 navScroll false minNav 44"
+    },
+    {
+      "step": "1440x900 /monitoring",
+      "ok": true,
+      "detail": "status 200 title Monitoring current 1 scroll 1440 client 1440 header 156 navScroll false minNav 44"
+    },
+    {
+      "step": "1440x900 /changes",
+      "ok": true,
+      "detail": "status 200 title Financial changes current 1 scroll 1440 client 1440 header 156 navScroll false minNav 44"
+    },
+    {
+      "step": "1440x900 /verification",
+      "ok": true,
+      "detail": "status 200 title Verification current 1 scroll 1440 client 1440 header 156 navScroll false minNav 44"
+    },
+    {
+      "step": "1440x900 /sources",
+      "ok": true,
+      "detail": "status 200 title Data sources current 1 scroll 1440 client 1440 header 156 navScroll false minNav 44"
+    },
+    {
+      "step": "1440x900 /lab",
+      "ok": true,
+      "detail": "status 200 title Mathematics and Cryptography Lab current 1 scroll 1440 client 1440 header 156 navScroll false minNav 44"
+    },
+    {
+      "step": "1440x900 /adversary",
+      "ok": true,
+      "detail": "status 200 title Adversary Lab current 1 scroll 1440 client 1440 header 156 navScroll false minNav 44"
+    },
+    {
+      "step": "1440x900 /system",
+      "ok": true,
+      "detail": "status 200 title System current 1 scroll 1440 client 1440 header 156 navScroll false minNav 44"
+    },
+    {
+      "step": "1280x800 /",
+      "ok": true,
+      "detail": "status 200 title Overview current 1 scroll 1280 client 1280 header 207 navScroll false minNav 44"
+    },
+    {
+      "step": "1280x800 /jurisdictions",
+      "ok": true,
+      "detail": "status 200 title Jurisdictions current 1 scroll 1280 client 1280 header 207 navScroll false minNav 44"
+    },
+    {
+      "step": "1280x800 /flows",
+      "ok": true,
+      "detail": "status 200 title Follow the Money current 1 scroll 1280 client 1280 header 207 navScroll false minNav 44"
+    },
+    {
+      "step": "1280x800 /revenue",
+      "ok": true,
+      "detail": "status 200 title Revenue current 1 scroll 1280 client 1280 header 207 navScroll false minNav 44"
+    },
+    {
+      "step": "1280x800 /budgets",
+      "ok": true,
+      "detail": "status 200 title Budgets current 1 scroll 1280 client 1280 header 207 navScroll false minNav 44"
+    },
+    {
+      "step": "1280x800 /contracts",
+      "ok": true,
+      "detail": "status 200 title Contracts and procurement current 1 scroll 1280 client 1280 header 207 navScroll false minNav 44"
+    },
+    {
+      "step": "1280x800 /expenditures",
+      "ok": true,
+      "detail": "status 200 title Expenditures current 1 scroll 1280 client 1280 header 207 navScroll false minNav 44"
+    },
+    {
+      "step": "1280x800 /vendors",
+      "ok": true,
+      "detail": "status 200 title Vendors current 1 scroll 1280 client 1280 header 207 navScroll false minNav 44"
+    },
+    {
+      "step": "1280x800 /reconciliation",
+      "ok": true,
+      "detail": "status 200 title Reconciliation current 1 scroll 1280 client 1280 header 207 navScroll false minNav 44"
+    },
+    {
+      "step": "1280x800 /investigation",
+      "ok": true,
+      "detail": "status 200 title Investigation current 1 scroll 1280 client 1280 header 207 navScroll false minNav 44"
+    },
+    {
+      "step": "1280x800 /monitoring",
+      "ok": true,
+      "detail": "status 200 title Monitoring current 1 scroll 1280 client 1280 header 207 navScroll false minNav 44"
+    },
+    {
+      "step": "1280x800 /changes",
+      "ok": true,
+      "detail": "status 200 title Financial changes current 1 scroll 1280 client 1280 header 207 navScroll false minNav 44"
+    },
+    {
+      "step": "1280x800 /verification",
+      "ok": true,
+      "detail": "status 200 title Verification current 1 scroll 1280 client 1280 header 207 navScroll false minNav 44"
+    },
+    {
+      "step": "1280x800 /sources",
+      "ok": true,
+      "detail": "status 200 title Data sources current 1 scroll 1280 client 1280 header 207 navScroll false minNav 44"
+    },
+    {
+      "step": "1280x800 /lab",
+      "ok": true,
+      "detail": "status 200 title Mathematics and Cryptography Lab current 1 scroll 1280 client 1280 header 207 navScroll false minNav 44"
+    },
+    {
+      "step": "1280x800 /adversary",
+      "ok": true,
+      "detail": "status 200 title Adversary Lab current 1 scroll 1280 client 1280 header 207 navScroll false minNav 44"
+    },
+    {
+      "step": "1280x800 /system",
+      "ok": true,
+      "detail": "status 200 title System current 1 scroll 1280 client 1280 header 207 navScroll false minNav 44"
+    },
+    {
+      "step": "768x1024 /",
+      "ok": true,
+      "detail": "status 200 title Overview current 1 scroll 768 client 768 header 102 navScroll true minNav 44"
+    },
+    {
+      "step": "768x1024 /jurisdictions",
+      "ok": true,
+      "detail": "status 200 title Jurisdictions current 1 scroll 768 client 768 header 102 navScroll true minNav 44"
+    },
+    {
+      "step": "768x1024 /flows",
+      "ok": true,
+      "detail": "status 200 title Follow the Money current 1 scroll 768 client 768 header 102 navScroll true minNav 44"
+    },
+    {
+      "step": "768x1024 /revenue",
+      "ok": true,
+      "detail": "status 200 title Revenue current 1 scroll 768 client 768 header 102 navScroll true minNav 44"
+    },
+    {
+      "step": "768x1024 /budgets",
+      "ok": true,
+      "detail": "status 200 title Budgets current 1 scroll 768 client 768 header 102 navScroll true minNav 44"
+    },
+    {
+      "step": "768x1024 /contracts",
+      "ok": true,
+      "detail": "status 200 title Contracts and procurement current 1 scroll 768 client 768 header 102 navScroll true minNav 44"
+    },
+    {
+      "step": "768x1024 /expenditures",
+      "ok": true,
+      "detail": "status 200 title Expenditures current 1 scroll 768 client 768 header 102 navScroll true minNav 44"
+    },
+    {
+      "step": "768x1024 /vendors",
+      "ok": true,
+      "detail": "status 200 title Vendors current 1 scroll 768 client 768 header 102 navScroll true minNav 44"
+    },
+    {
+      "step": "768x1024 /reconciliation",
+      "ok": true,
+      "detail": "status 200 title Reconciliation current 1 scroll 768 client 768 header 102 navScroll true minNav 44"
+    },
+    {
+      "step": "768x1024 /investigation",
+      "ok": true,
+      "detail": "status 200 title Investigation current 1 scroll 768 client 768 header 102 navScroll true minNav 44"
+    },
+    {
+      "step": "768x1024 /monitoring",
+      "ok": true,
+      "detail": "status 200 title Monitoring current 1 scroll 768 client 768 header 102 navScroll true minNav 44"
+    },
+    {
+      "step": "768x1024 /changes",
+      "ok": true,
+      "detail": "status 200 title Financial changes current 1 scroll 768 client 768 header 102 navScroll true minNav 44"
+    },
+    {
+      "step": "768x1024 /verification",
+      "ok": true,
+      "detail": "status 200 title Verification current 1 scroll 768 client 768 header 102 navScroll true minNav 44"
+    },
+    {
+      "step": "768x1024 /sources",
+      "ok": true,
+      "detail": "status 200 title Data sources current 1 scroll 768 client 768 header 102 navScroll true minNav 44"
+    },
+    {
+      "step": "768x1024 /lab",
+      "ok": true,
+      "detail": "status 200 title Mathematics and Cryptography Lab current 1 scroll 768 client 768 header 102 navScroll true minNav 44"
+    },
+    {
+      "step": "768x1024 /adversary",
+      "ok": true,
+      "detail": "status 200 title Adversary Lab current 1 scroll 768 client 768 header 102 navScroll true minNav 44"
+    },
+    {
+      "step": "768x1024 /system",
+      "ok": true,
+      "detail": "status 200 title System current 1 scroll 768 client 768 header 102 navScroll true minNav 44"
+    },
+    {
+      "step": "390x844 /",
+      "ok": true,
+      "detail": "status 200 title Overview current 1 scroll 390 client 390 header 102 navScroll true minNav 44"
+    },
+    {
+      "step": "390x844 /jurisdictions",
+      "ok": true,
+      "detail": "status 200 title Jurisdictions current 1 scroll 390 client 390 header 102 navScroll true minNav 44"
+    },
+    {
+      "step": "390x844 /flows",
+      "ok": true,
+      "detail": "status 200 title Follow the Money current 1 scroll 390 client 390 header 102 navScroll true minNav 44"
+    },
+    {
+      "step": "390x844 /revenue",
+      "ok": true,
+      "detail": "status 200 title Revenue current 1 scroll 390 client 390 header 102 navScroll true minNav 44"
+    },
+    {
+      "step": "390x844 /budgets",
+      "ok": true,
+      "detail": "status 200 title Budgets current 1 scroll 390 client 390 header 102 navScroll true minNav 44"
+    },
+    {
+      "step": "390x844 /contracts",
+      "ok": true,
+      "detail": "status 200 title Contracts and procurement current 1 scroll 390 client 390 header 102 navScroll true minNav 44"
+    },
+    {
+      "step": "390x844 /expenditures",
+      "ok": true,
+      "detail": "status 200 title Expenditures current 1 scroll 390 client 390 header 102 navScroll true minNav 44"
+    },
+    {
+      "step": "390x844 /vendors",
+      "ok": true,
+      "detail": "status 200 title Vendors current 1 scroll 390 client 390 header 102 navScroll true minNav 44"
+    },
+    {
+      "step": "390x844 /reconciliation",
+      "ok": true,
+      "detail": "status 200 title Reconciliation current 1 scroll 390 client 390 header 102 navScroll true minNav 44"
+    },
+    {
+      "step": "390x844 /investigation",
+      "ok": true,
+      "detail": "status 200 title Investigation current 1 scroll 390 client 390 header 102 navScroll true minNav 44"
+    },
+    {
+      "step": "390x844 /monitoring",
+      "ok": true,
+      "detail": "status 200 title Monitoring current 1 scroll 390 client 390 header 102 navScroll true minNav 44"
+    },
+    {
+      "step": "390x844 /changes",
+      "ok": true,
+      "detail": "status 200 title Financial changes current 1 scroll 390 client 390 header 102 navScroll true minNav 44"
+    },
+    {
+      "step": "390x844 /verification",
+      "ok": true,
+      "detail": "status 200 title Verification current 1 scroll 390 client 390 header 102 navScroll true minNav 44"
+    },
+    {
+      "step": "390x844 /sources",
+      "ok": true,
+      "detail": "status 200 title Data sources current 1 scroll 390 client 390 header 102 navScroll true minNav 44"
+    },
+    {
+      "step": "390x844 /lab",
+      "ok": true,
+      "detail": "status 200 title Mathematics and Cryptography Lab current 1 scroll 390 client 390 header 102 navScroll true minNav 44"
+    },
+    {
+      "step": "390x844 /adversary",
+      "ok": true,
+      "detail": "status 200 title Adversary Lab current 1 scroll 390 client 390 header 102 navScroll true minNav 44"
+    },
+    {
+      "step": "390x844 /system",
+      "ok": true,
+      "detail": "status 200 title System current 1 scroll 390 client 390 header 102 navScroll true minNav 44"
+    },
+    {
+      "step": "federal receipt total",
+      "ok": true,
+      "detail": "Follow the Money\nJurisdiction \nqualification-fixture\nUnited States federal government\nCity of Sanford, Florida\nSeminole County, Florida\nFiscal year \n2025\n2026\n2027\nSeries \nagency\naward:account-obligation\naward:account-outlay\naward:obligatio"
+    },
+    {
+      "step": "sanford expenditure total",
+      "ok": true,
+      "detail": "Expenditures\nJurisdiction \nqualification-fixture\nUnited States federal government\nCity of Sanford, Florida\nSeminole County, Florida\nFiscal year \n2022\n2023\n2024\n2025\n2026\n2027\nSeries \naccount-code\nadop"
+    },
+    {
+      "step": "budget gap sentence",
+      "ok": true,
+      "detail": "gap sentence"
+    },
+    {
+      "step": "sanford revenue on budgets or revenue page",
+      "ok": true,
+      "detail": "looking for 85,590,488.00"
+    },
+    {
+      "step": "leaf 0 membership",
+      "ok": true,
+      "detail": "Verification\nObserver checkpoint\n\nThe retained checkpoint covers 44511 leaves and matches this prefix. The later leaves extend that prefix.\n\nPublic leaf index \nCheck public leaf\n\nMembership: Leaf 0 is inside the stored p"
+    },
+    {
+      "step": "leaf 0 authenticity",
+      "ok": true,
+      "detail": "signature"
+    },
+    {
+      "step": "leaf 0 authorization separate",
+      "ok": true,
+      "detail": "authorization is not a signature"
+    },
+    {
+      "step": "leaf 0 unwitnessed",
+      "ok": true,
+      "detail": "retained prefix"
+    },
+    {
+      "step": "leaf 0 incomplete",
+      "ok": true,
+      "detail": "completeness"
+    },
+    {
+      "step": "leaf 50000 membership",
+      "ok": true,
+      "detail": "Verification\nObserver checkpoint\n\nThe retained checkpoint covers 44511 leaves and matches this prefix. The later leaves extend that prefix.\n\nPublic leaf index \nCheck public leaf\n\nMembership: Leaf 50000 is inside the stor"
+    },
+    {
+      "step": "leaf 50000 witness",
+      "ok": true,
+      "detail": "witness"
+    },
+    {
+      "step": "leaf 50000 witness authorization separate",
+      "ok": true,
+      "detail": "witness authorization"
+    },
+    {
+      "step": "leaf 999999 outside",
+      "ok": true,
+      "detail": "Verification\nObserver checkpoint\n\nThe retained checkpoint covers 44511 leaves and matches this prefix. The later leaves extend that prefix.\n\nPublic leaf index \nCheck public leaf\n\nM"
+    },
+    {
+      "step": "monitoring fact link",
+      "ok": true,
+      "detail": "table 5 lines 5691 5692 5693"
+    },
+    {
+      "step": "monitoring rule link",
+      "ok": true,
+      "detail": "rule"
+    },
+    {
+      "step": "monitoring source link",
+      "ok": true,
+      "detail": "table 5 observation"
+    },
+    {
+      "step": "coverage link",
+      "ok": true,
+      "detail": "coverage"
+    },
+    {
+      "step": "not fraud",
+      "ok": true,
+      "detail": "alert label"
+    },
+    {
+      "step": "source evidence page",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "step": "fact evidence page",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "step": "investigation mapping",
+      "ok": true,
+      "detail": "Investigation\n\nClassifications are explained, ingestion defect, mapping defect, source inconsistency, or unresolved. Stored literals are not rewritten to force a match. None of the"
+    },
+    {
+      "step": "stored jurisdictions",
+      "ok": true,
+      "detail": "ids"
+    },
+    {
+      "step": "reader health",
+      "ok": true,
+      "detail": "role reader revision 5d7a84370fdbbcb5f882894aab2de47a335093f5"
+    },
+    {
+      "step": "phone verification fits",
+      "ok": true,
+      "detail": "{\"scroll\":390,\"client\":390,\"navScroll\":true}"
+    },
+    {
+      "step": "phone nav scrolls to the last workspace",
+      "ok": true,
+      "detail": "last nav link enters the viewport"
+    },
+    {
+      "step": "no posts and no observer bundle",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "step": "console",
+      "ok": true,
+      "detail": "no console errors"
+    },
+    {
+      "step": "dataset preserved",
+      "ok": true,
+      "detail": "before 52309 after 52309 checkpoints 7"
+    }
+  ]
+}

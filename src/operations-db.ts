@@ -18,6 +18,8 @@ import {
   type ExplorerFact,
   type ExplorerView,
   type PersistedJournal,
+  type PolicyKeyRecord,
+  type SourceObservation,
 } from './semantics.ts';
 
 export async function storeObservation(pool: pg.Pool, input: {
@@ -147,7 +149,7 @@ export async function storePolicyKey(pool: pg.Pool, ledgerId: string, publicKey:
 }
 
 export async function loadExplorer(pool: pg.Pool): Promise<ExplorerView> {
-  const [facts, edges, comparisons, coverage, anchors, checkpointRows, witnessRows, journals, reviews, changes, syncRuns, leaves] = await Promise.all([
+  const [facts, edges, comparisons, coverage, anchors, checkpointRows, witnessRows, journals, reviews, changes, syncRuns, leaves, policyKeys, sourceObservations] = await Promise.all([
     pool.query<{ document: string }>('SELECT document FROM facts ORDER BY id'),
     pool.query<ExplorerEdge>('SELECT id, from_fact AS "fromFact", to_fact AS "toFact", class, flow, note, observation_id AS "observationId" FROM edges ORDER BY id'),
     pool.query<ExplorerComparison>('SELECT id, period, status, left_label AS "leftLabel", right_label AS "rightLabel", note, observation_id AS "observationId" FROM comparisons ORDER BY id'),
@@ -166,6 +168,8 @@ export async function loadExplorer(pool: pg.Pool): Promise<ExplorerView> {
       'SELECT id, source_id, started_at, finished_at, disposition, note, fetched_count, schema_fingerprint FROM sync_runs ORDER BY started_at DESC',
     ),
     pool.query<{ fact_id: string; canonical: string }>('SELECT fact_id, canonical FROM ledger_leaves ORDER BY position'),
+    pool.query<PolicyKeyRecord>('SELECT ledger_id AS "ledgerId", public_key AS "publicKey", operation FROM policy_keys ORDER BY ledger_id, operation'),
+    pool.query<SourceObservation>('SELECT id, dataset_id AS "datasetId", source_url AS "sourceUrl", content_sha256 AS "contentSha256", retrieved_at AS "retrievedAt" FROM observations ORDER BY id'),
   ]);
   return {
     persistence: 'postgresql-reader',
@@ -178,6 +182,8 @@ export async function loadExplorer(pool: pg.Pool): Promise<ExplorerView> {
       totalCount: row.totalCount === null ? null : Number(row.totalCount),
       omittedCount: Number(row.omittedCount),
     })),
+    sourceObservations: sourceObservations.rows,
+    policyKeys: policyKeys.rows,
     anchors: anchors.rows,
     checkpoint: checkpointRows.rows[0] ? { ...checkpointRows.rows[0], size: Number(checkpointRows.rows[0].size) } : null,
     checkpoints: checkpointRows.rows.map((row) => ({ ...row, size: Number(row.size) })),

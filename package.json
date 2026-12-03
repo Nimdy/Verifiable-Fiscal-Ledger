@@ -6,7 +6,7 @@
   "type": "module",
   "description": "Self-hosted public financial accountability ledger. Not an audit certification and not a payment system.",
   "scripts": {
-    "test": "tsx --test test/core.test.ts test/research.test.ts test/server.test.ts test/phase2.test.ts test/phase3.test.ts test/phase4.test.ts",
+    "test": "tsx --test test/core.test.ts test/research.test.ts test/server.test.ts test/phase2.test.ts test/phase3.test.ts test/phase4.test.ts test/acceptance-reconcile.test.ts",
     "test:phase2": "tsx --test test/phase2.test.ts",
     "test:phase3": "tsx --test test/phase3.test.ts",
     "backup:operational": "tsx scripts/backup-operational.ts",

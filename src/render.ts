@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { balanceOf } from './accounting.ts';
 import { demonstrate } from './adversary.ts';
-import { exploreBudgets, exploreChanges, exploreComparisons, exploreInvestigation, exploreMonitoring, exploreOverview, exploreVerification, exploreWorkspace, persistedJournals } from './explore-render.ts';
+import { exploreBudgets, exploreChanges, exploreComparisons, exploreInvestigation, exploreMonitoring, exploreOverview, exploreVerification, exploreWorkspace, persistedJournals, storedCoverage, storedObservations } from './explore-render.ts';
 import { formatExact, escapeHtml } from './format.ts';
 import { inclusionProof } from './merkle.ts';
 import type { PublicSnapshot } from './snapshot.ts';
@@ -139,7 +139,7 @@ function page(pathname: string, snapshot: PublicSnapshot, query: URLSearchParams
     const observer = snapshot.explorer ? exploreVerification(snapshot.explorer, query) : '';
     return `<h1>Verification</h1>${observer}${harbor}`;
   }
-  if (pathname === '/sources') return sources(snapshot) + (snapshot.explorer ? `<h2>Stored coverage</h2>${snapshot.explorer.coverage.map((note) => `<p>${escapeHtml(note.datasetId)}: ${escapeHtml(note.note)}</p>`).join('')}` : '');
+  if (pathname === '/sources') return sources(snapshot) + (snapshot.explorer ? `${storedObservations(snapshot.explorer)}${storedCoverage(snapshot.explorer)}` : '');
   if (pathname === '/lab') return lab();
   if (pathname === '/adversary') return adversary(query);
   if (pathname === '/system') return system(snapshot);
