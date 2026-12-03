@@ -2,7 +2,7 @@
   "name": "verifiable-fiscal-ledger",
   "private": true,
   "version": "0.1.0",
-  "license": "UNLICENSED",
+  "license": "Apache-2.0",
   "type": "module",
   "description": "Self-hosted public financial accountability ledger. Not an audit certification and not a payment system.",
   "scripts": {

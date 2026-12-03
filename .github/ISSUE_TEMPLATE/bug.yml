@@ -6,7 +6,7 @@ body:
   - type: textarea
     attributes:
       label: What happened
-      description: What you did, what the page or command showed, and what you expected.
+      description: What you did, what the page or command showed, and what you expected. Do not paste credentials, connection URLs, signing keys, or database dumps.
     validations:
       required: true
   - type: textarea

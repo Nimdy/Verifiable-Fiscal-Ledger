@@ -1,6 +1,6 @@
 # Security policy
 
-This program stores public financial records and signatures over those records. Report a vulnerability privately to the owner. Do not open a public issue for a signing bug, an inclusion bug, a way to write the public reader, or a leaked credential.
+This program stores public financial records and signatures over those records. Report a vulnerability privately through a [GitHub Security Advisory](https://github.com/Nimdy/Verifiable-Fiscal-Ledger/security/advisories/new). Do not open a public issue for a signing bug, an inclusion bug, a way to write the public reader, or a leaked credential.
 
 ## Current limits, stated on purpose
 

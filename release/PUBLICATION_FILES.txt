@@ -1,14 +1,17 @@
 # Candidate tree intended for public distribution.
 # A clone also contains Git history. That history was scanned and was not rewritten.
-# Apache-2.0 text in release/pending-apache-2.0/ is prepared and not applied.
+# Apache-2.0 is applied. Copyright 2026 SoloNerds LLC. LICENSE is the unmodified Apache text.
 # Not in this tree: operational databases, dumps, the observer bundle, private signing keys, trustee shares, bearer tokens, filled environment files, and ZeroBandwidth Studio.
 # This file cannot name the commit that adds it.
 .github/ISSUE_TEMPLATE/bug.yml
+.github/ISSUE_TEMPLATE/config.yml
 .github/ISSUE_TEMPLATE/question.yml
 .github/PULL_REQUEST_TEMPLATE.md
 .gitignore
 CHANGELOG.md
 CONTRIBUTING.md
+LICENSE
+NOTICE
 README.md
 SECURITY.md
 config/monitoring-rules.json

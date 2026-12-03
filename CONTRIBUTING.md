@@ -1,6 +1,8 @@
 # Contributing
 
-This repository is local. Apache-2.0 text is prepared and is not applied. The copyright holder has not confirmed the notice. Do not open a public pull request, and do not send code under an assumed grant, until the owner applies the license and asks for contributions.
+This repository is a public research preview under the Apache License, Version 2.0. Copyright 2026 SoloNerds LLC. The NOTICE is attribution and does not prohibit a field of use. The package stays private.
+
+Pull requests are welcome at [Nimdy/Verifiable-Fiscal-Ledger](https://github.com/Nimdy/Verifiable-Fiscal-Ledger). Do not send a change that weakens a documented limit or that includes a secret.
 
 ## What helps
 

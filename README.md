@@ -50,7 +50,7 @@ See [docs/public/DEMO.md](docs/public/DEMO.md) and [docs/OPERATOR.md](docs/OPERA
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How the ledger is built |
 | [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) | What the design resists |
 | [docs/security/CHECKPOINT_AUTHORIZATION.md](docs/security/CHECKPOINT_AUTHORIZATION.md) | Signer and witness authorization, as stored |
-| [docs/LICENSING.md](docs/LICENSING.md) | Prepared Apache-2.0 text. Not applied |
+| [docs/LICENSING.md](docs/LICENSING.md) | Apache-2.0. Copyright 2026 SoloNerds LLC |
 | [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md) | Dependency attribution |
 | [evidence/acceptance/QUALIFICATION.md](evidence/acceptance/QUALIFICATION.md) | Product qualification and its limits |
 
@@ -62,4 +62,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Security reports go to [SECURITY.md](SEC
 
 ## License
 
-`UNLICENSED`. Apache-2.0 text is prepared in `release/pending-apache-2.0/` and is not applied. After the owner applies it, the public description is an open-source research preview for public financial accountability, not a certified audit. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+Apache License, Version 2.0. Copyright 2026 SoloNerds LLC. See [LICENSE](LICENSE) and [NOTICE](NOTICE). The package stays private and is not published to npm. This is an open-source research preview for public financial accountability, not a certified audit. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).

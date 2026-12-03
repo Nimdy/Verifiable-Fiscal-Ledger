@@ -25,4 +25,4 @@ The curated snapshot redistributes stored figures and citations. It does not inc
 
 A stored Treasury source string contains a space before the table token. That is the stored citation. It was not rewritten for this page.
 
-First-party code is not yet under a public license. The prepared Apache-2.0 text is in `release/pending-apache-2.0/` and is not applied.
+First-party code is Apache License, Version 2.0. Copyright 2026 SoloNerds LLC. The package stays private.
