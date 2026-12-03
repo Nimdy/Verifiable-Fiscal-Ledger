@@ -1,6 +1,6 @@
 # Fiscal ledger product qualification
 
-Date: 2026-12-03. Baseline: `2774c98164c907e2734fe4bfa9a88adc2a52478b`. The acceptance commit is the commit that adds this file. Confirm the deployed revision with `GET /api/health` after `npm run reader:ctl -- restart`. Health must equal `git rev-parse HEAD`. This file cannot contain its own hash.
+Date: 2026-12-03. Baseline: `2774c98164c907e2734fe4bfa9a88adc2a52478b`. Product acceptance is `72a2a5957d0189dd5ed0bfae1879b7b475c90842`. The commit that records this hash is its child. After `npm run reader:ctl -- restart`, `GET /api/health` must equal `git rev-parse HEAD`. This file cannot contain that child's hash.
 
 The machine-readable inventory is `evidence/acceptance/matrix.json`.
 
