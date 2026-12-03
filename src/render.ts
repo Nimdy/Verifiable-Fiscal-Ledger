@@ -1,3 +1,5 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { balanceOf } from './accounting.ts';
 import { demonstrate } from './adversary.ts';
 import { exploreBudgets, exploreChanges, exploreComparisons, exploreInvestigation, exploreMonitoring, exploreOverview, exploreVerification, exploreWorkspace, persistedJournals } from './explore-render.ts';
@@ -72,7 +74,7 @@ export function renderPage(pathname: string, snapshot: PublicSnapshot, query: UR
   input, select, textarea { font:inherit; padding:.5rem; min-height:44px; max-width:100%; min-width:0; border:1px solid var(--line); background:#fff; }
   p, li, td, th { overflow-wrap:break-word; }
   :focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
-  @media (max-width:720px) {
+  @media (max-width:900px) {
     header, main { padding:.8rem; }
     header { position:static; }
     nav { flex-wrap:nowrap; overflow-x:auto; padding-bottom:.15rem; }
@@ -121,9 +123,14 @@ function page(pathname: string, snapshot: PublicSnapshot, query: URLSearchParams
     const published = snapshot.explorer ? exploreWorkspace(snapshot, new URLSearchParams({ jurisdiction: 'us-federal', series: 'vendor' }), { heading: false }) : '';
     return snapshot.explorer ? `<h1>Vendors</h1>${published}${synthetic.replace('<h1>Vendors</h1>', '<h2>Synthetic and file-mode vendors</h2>')}` : synthetic;
   }
-  if (pathname === '/reconciliation') return snapshot.explorer
-    ? `<h1>Reconciliation</h1>${exploreComparisons(snapshot.explorer)}${reconciliation(snapshot).replace('<h1>Reconciliation</h1>', '<h2>Synthetic Harbor comparisons</h2>')}`
-    : reconciliation(snapshot);
+  if (pathname === '/reconciliation') {
+    const recorded = query.get('review') === 'recorded' && snapshot.reviews.length > 0
+      ? '<p class="alert">Review note recorded. Determination: investigation-lead. This note is stored only in this process. It is not a finding of fraud or illegality, and it is not written to the public log.</p>'
+      : '';
+    return snapshot.explorer
+      ? `<h1>Reconciliation</h1>${recorded}${exploreComparisons(snapshot.explorer)}${reconciliation(snapshot).replace('<h1>Reconciliation</h1>', '<h2>Synthetic Harbor comparisons</h2>')}`
+      : recorded + reconciliation(snapshot);
+  }
   if (pathname === '/investigation') return snapshot.explorer ? exploreInvestigation(snapshot.explorer) : '<h1>Investigation</h1><p>No PostgreSQL reader is connected. File mode does not invent an investigation.</p>';
   if (pathname === '/monitoring') return snapshot.explorer ? exploreMonitoring(snapshot.explorer, query) : '<h1>Monitoring</h1><p>No PostgreSQL reader is connected. File mode does not invent alerts.</p>';
   if (pathname === '/changes') return snapshot.explorer ? exploreChanges(snapshot.explorer) : '<h1>Changes</h1><p>No PostgreSQL reader is connected. File mode has no financial change log.</p>';
@@ -163,16 +170,29 @@ function overview(snapshot: PublicSnapshot, primary: boolean): string {
 function jurisdictions(snapshot: PublicSnapshot): string {
   const rows = snapshot.facts.filter((fact) => fact.kind === 'jurisdiction' || fact.jurisdictionId);
   const seen = new Set<string>();
-  const floridaStored = snapshot.explorer?.facts.some((fact) => fact.jurisdictionId.startsWith('us-fl-'));
+  const storedIds = snapshot.explorer
+    ? [...new Set(snapshot.explorer.facts.map((fact) => fact.jurisdictionId))].filter((id) => id !== 'harbor-city').sort()
+    : [];
+  const descriptions: Record<string, [string, string]> = {
+    'us-federal': ['observer', 'Treasury and USAspending records in the connected reader'],
+    'us-fl-seminole-county': ['observer', 'EDR county workbooks and budget PDFs in the connected reader'],
+    'us-fl-sanford': ['observer', 'EDR municipal workbooks and budget PDFs in the connected reader'],
+    'qualification-fixture': ['fixture', 'qualification fixture, not a government record'],
+  };
   const lines: string[] = [];
-  if (floridaStored) lines.push('<tr><td>us-fl-seminole-county</td><td>observer workbook</td><td>EDR county revenue and expenditure workbooks</td></tr><tr><td>us-fl-sanford</td><td>observer workbook</td><td>EDR municipal revenue and expenditure workbooks</td></tr>');
-  lines.push('<tr><td>harbor-city</td><td>synthetic municipal</td><td>FY2026, 1 October through 30 September</td></tr>');
+  for (const id of storedIds) {
+    seen.add(id);
+    const [mode, description] = descriptions[id] ?? ['observer', 'stored reader records'];
+    lines.push(`<tr><td>${escapeHtml(id)}</td><td>${escapeHtml(mode)}</td><td>${escapeHtml(description)}</td></tr>`);
+  }
+  seen.add('harbor-city');
+  lines.push('<tr><td>harbor-city</td><td>synthetic municipal</td><td>FY2026, 1 October through 30 September. Synthetic. Not a government record.</td></tr>');
   for (const fact of rows) {
     if (seen.has(fact.jurisdictionId)) continue;
     seen.add(fact.jurisdictionId);
     lines.push(`<tr><td>${escapeHtml(fact.jurisdictionId)}</td><td>observer</td><td>${escapeHtml(fact.period ?? 'period not supplied')}</td></tr>`);
   }
-  if (!seen.has('us-fl') && !floridaStored) lines.push('<tr><td>us-fl</td><td>not imported</td><td>No programmatic feed was identified from the public landing pages.</td></tr>');
+  if (!storedIds.some((id) => id.startsWith('us-fl')) && !seen.has('us-fl')) lines.push('<tr><td>us-fl</td><td>not imported</td><td>No programmatic feed was identified from the public landing pages.</td></tr>');
   return `<h1>Jurisdictions</h1><table><caption>Known jurisdictions in this process</caption><thead><tr><th>Id</th><th>Mode</th><th>Calendar or status</th></tr></thead><tbody>${lines.join('')}</tbody></table>`;
 }
 
@@ -235,7 +255,7 @@ function verification(snapshot: PublicSnapshot, query: URLSearchParams): string 
   <p>Checkpoint signature property: the final root is bound by an ed25519 signature in domain vfl-ledger-root-v1. That signature does not prove the ledger is complete.</p>
   <p>Witness property for the size-${harbor.early.checkpoint.size} checkpoint: ${escapeHtml(history.reason)}.</p>
   <p>Inclusion property for leaf ${escapeHtml(String(index))} of ${size}: ${inclusion ? 'the leaf is in this root' : 'the leaf index is not in this root'}.</p>
-  <form method="get" action="/verification"><label>Leaf index <input name="index" value="${escapeHtml(String(index))}"></label><button type="submit">Check inclusion</button></form>
+  <form method="get" action="/verification"><label>Synthetic leaf index <input name="index" value="${escapeHtml(String(index))}"></label><button type="submit">Check synthetic leaf</button></form>
   <p>Post-close general-fund cash, from the journal postings: ${cash ? escapeHtml(formatExact(cash)) : 'unavailable'}.</p>
   <p><a href="/api/evidence">Download the synthetic evidence bundle</a></p>`;
 }
@@ -255,12 +275,43 @@ function sources(snapshot: PublicSnapshot): string {
   ${snapshot.rejectedFiles.length ? `<p>Rejected files: ${snapshot.rejectedFiles.map((name) => escapeHtml(name)).join(', ')}</p>` : ''}`;
 }
 
+export type ResearchDisposition = {
+  file: string;
+  hypothesisId: string;
+  disposition: string;
+  activated: boolean;
+  note: string;
+};
+
+export function researchDispositions(): ResearchDisposition[] {
+  const names = ['H-ZETA-ENTROPY.json', 'H-COMPRESS-1.json', 'H-PQ-CHECKPOINT.json'];
+  return names.flatMap((name) => {
+    const path = join('evidence', 'research', name);
+    if (!existsSync(path)) return [];
+    const parsed = JSON.parse(readFileSync(path, 'utf8')) as { hypothesisId?: string; disposition?: string; activated?: boolean; note?: string };
+    return [{
+      file: name,
+      hypothesisId: parsed.hypothesisId ?? name,
+      disposition: parsed.disposition ?? '',
+      activated: parsed.activated === true,
+      note: parsed.note ?? '',
+    }];
+  });
+}
+
 function lab(): string {
   return `<h1>Mathematics and Cryptography Lab</h1>
   <p>The Lean model is an abstract integer model. A passing proof build does not prove the TypeScript or SQL implementation. refinesImplementation is false.</p>
   <p>Zeta ordinates are not used as signature entropy. The hybrid ML-DSA checkpoint profile is experimental and is not the ordinary verification path.</p>
   <p>Gzip was compared as a standard compressor. No Riemann audio codec is applied to financial records. Compression is not encryption.</p>
-  <p><a href="/api/lab">Read the research dispositions loaded from evidence, when a run has written them.</a></p>`;
+  ${researchTable()}
+  <p><a href="/api/lab">Download the same dispositions as JSON.</a></p>`;
+}
+
+function researchTable(): string {
+  const rows = researchDispositions().map((row) => `<tr><td>${escapeHtml(row.hypothesisId)}</td><td>${escapeHtml(row.disposition)}</td><td>${row.activated ? 'activated' : 'not activated'}</td><td>${escapeHtml(row.note)}</td></tr>`);
+  if (rows.length === 0) return '<p>No research evidence files are present in this process.</p>';
+  return `<h2>Recorded dispositions</h2><table><caption>Research evidence read from this repository</caption><thead><tr><th>Hypothesis</th><th>Disposition</th><th>Activation</th><th>What the measurement means</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
 }
 
 function adversary(query: URLSearchParams): string {

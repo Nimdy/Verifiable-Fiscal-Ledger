@@ -6,12 +6,11 @@ import { BUDGET_COMPARISON_GAP, readBudgetLine, type BudgetClass } from './budge
 import { prefixExtends, rootOf } from './continuity.ts';
 import { correctedPartition } from './investigate.ts';
 import { formatExact, escapeHtml } from './format.ts';
-import { inclusionProof } from './merkle.ts';
 import { buildAlerts, loadRules, outlayFindings, type Alert } from './monitoring.ts';
-import { explorerFactBytes, currentFacts, pooledReceiptTouchesAward, type ExplorerFact, type ExplorerView } from './semantics.ts';
+import { explorerFactBytes, currentFacts, pooledReceiptTouchesAward, type ExplorerFact, type ExplorerCheckpoint, type ExplorerView } from './semantics.ts';
 import type { PublicSnapshot } from './snapshot.ts';
 import { utf8ToBytes } from '@noble/hashes/utils';
-import { merkleHash, sha256Hex } from './merkle.ts';
+import { inclusionProof, merkleHash, sha256Hex } from './merkle.ts';
 import { checkInclusion } from './witness.ts';
 
 const LABELS: Record<string, string> = {
@@ -141,11 +140,10 @@ export function exploreVerification(view: ExplorerView, query: URLSearchParams):
   const canonicals = view.leafCanonicals && view.leafCanonicals.length > 0 ? view.leafCanonicals : orderedFacts.map((fact) => explorerFactBytes(fact));
   const leaves = canonicals.map((text) => utf8ToBytes(text));
   const root = Buffer.from(merkleHash(leaves)).toString('hex');
-  const index = Number(query.get('factIndex') ?? '0');
-  const leaf = leaves[index];
-  const included = leaf && index >= 0 && index < leaves.length
-    ? checkInclusion(leaf, index, inclusionProof(leaves, index), root, leaves.length)
-    : false;
+  const rawIndex = query.get('factIndex');
+  const index = rawIndex === null || rawIndex === '' ? 0 : Number(rawIndex);
+  const stored = view.checkpoints && view.checkpoints.length > 0 ? view.checkpoints : view.checkpoint ? [view.checkpoint] : [];
+  const leafSentence = publicLeafSentence(leaves, stored, index, rawIndex);
   const retained = view.checkpoint;
   const prefix = retained ? canonicals.slice(0, retained.size) : [];
   const prefixRoot = prefix.length ? rootOf(prefix) : '';
@@ -157,13 +155,18 @@ export function exploreVerification(view: ExplorerView, query: URLSearchParams):
   const chain = (view.checkpoints ?? (retained ? [retained] : [])).map((row) => {
     const witnessed = (view.witnesses ?? []).some((witness) => witness.size === row.size && witness.root === row.root);
     const anchored = view.anchors.some((anchor) => anchor.root === row.root && anchor.status === 'confirmed');
-    return `<li>Signed prefix of ${row.size} leaves. ${witnessed ? 'Independently witnessed.' : 'No independent witness is stored for this prefix.'} ${anchored ? 'A confirmed anchor commits to this root.' : 'No confirmed anchor is stored for this root.'}</li>`;
+    return `<li>Signed prefix of ${row.size} leaves. Root ${escapeHtml(row.root)}. ${witnessed ? 'Independently witnessed.' : 'No independent witness is stored for this prefix.'} ${anchored ? 'A confirmed anchor commits to this root.' : 'No confirmed anchor is stored for this root.'}</li>`;
   }).join('');
+  const continuity = prefixMatches
+    ? `The retained checkpoint covers ${retained?.size ?? 0} leaves and matches this prefix.`
+    : 'The retained checkpoint does not match this prefix, or no leaf log is loaded.';
   return `<h2>Observer checkpoint</h2>
-  <p>Continuity log root ${escapeHtml(root)}. Retained checkpoint ${escapeHtml(retained?.root ?? 'none')} covering ${retained?.size ?? 0} leaves. ${prefixMatches ? 'The retained checkpoint matches the prefix of this log.' : 'The retained checkpoint does not match this prefix, or no leaf log is loaded.'} ${extended ? 'The later leaves extend that prefix.' : 'Extension is not claimed.'}</p>
+  <p>${continuity} ${extended ? 'The later leaves extend that prefix.' : 'Extension is not claimed.'}</p>
+  <form method="get" action="/verification"><label>Public leaf index <input name="factIndex" value="${escapeHtml(query.get('factIndex') ?? '0')}"></label><button type="submit">Check public leaf</button></form>
+  <p>${leafSentence}</p>
+  <p class="note">This check uses a stored checkpoint root. A root hashed from the same leaves in this request is not treated as a signature.</p>
   <ul>${chain || '<li>No signed checkpoint is stored.</li>'}</ul>
-  <p>Leaf ${Number.isInteger(index) ? index : 'none'} is ${included ? 'inside the continuity log' : 'not inside the continuity log'}.</p>
-  <form method="get" action="/verification"><label>Leaf index <input name="factIndex" value="${escapeHtml(query.get('factIndex') ?? '0')}"></label><button type="submit">Check inclusion</button></form>
+  <p>Loaded log root ${escapeHtml(root)}.</p>
   <p><a href="/api/evidence?profile=observer">Export the retained observer bundle</a>. <a href="/api/continuity">Export the continuity summary</a>. The Python verifier checks a bundle without opening the database. Chain connectivity is not required.</p>
   <h2>Chain anchor</h2>
   <p class="note">An anchor proves commitment to specific bytes under the stated chain assumptions. It does not establish completeness or correctness of the government accounts. These pages render when the chain is down.</p>
@@ -211,23 +214,48 @@ export function exploreInvestigation(view: ExplorerView): string {
   const queue = view.comparisons.filter((row) => row.status === 'discrepancy');
   const findingRows = findings.slice(0, 30).map((finding) => {
     const match = finding.pairs.find((pair) => pair.matchesTotal);
-    return `<tr><td>${escapeHtml(finding.period)}</td><td><span class="pill">${escapeHtml(finding.classification)}</span></td><td>${escapeHtml(finding.totalLiteral ?? 'absent')}</td><td>${match ? `line ${escapeHtml(match.onLine ?? '')} + line ${escapeHtml(match.offLine ?? '')}` : 'no reproducing pair'}</td><td>${escapeHtml(finding.note)}</td></tr>`;
+    return `<tr><td>${escapeHtml(finding.period)}</td><td><span class="pill">${escapeHtml(finding.classification)}</span></td><td>${escapeHtml(groupedUsd(finding.totalLiteral, 'absent'))}</td><td>${match ? `line ${escapeHtml(match.onLine ?? '')} + line ${escapeHtml(match.offLine ?? '')}` : 'no reproducing pair'}</td><td>${escapeHtml(finding.note)}</td></tr>`;
   }).join('');
   const queueRows = queue.slice(0, 20).map((row) => `<tr><td>${escapeHtml(row.period)}</td><td>${escapeHtml(row.leftLabel)}</td><td>${escapeHtml(row.rightLabel)}</td><td>${escapeHtml(row.note)}</td></tr>`).join('');
-  const corrected = findings.slice(0, 12).map((finding) => {
-    const reading = correctedPartition(finding);
-    return `<li>${escapeHtml(finding.period)}: ${escapeHtml(reading.interpretation)}. Independent sum ${escapeHtml(reading.independentSum ?? 'not established')} against published total ${escapeHtml(reading.publishedTotal ?? 'absent')}. ${escapeHtml(reading.note)}</li>`;
-  }).join('');
+  const readings = findings.map((finding) => ({ finding, reading: correctedPartition(finding) }));
+  const uniqueNotes = [...new Set(readings.map((row) => row.reading.note))];
+  const correctedRows = readings.map(({ finding, reading }) => `<tr><td>${escapeHtml(finding.period)}</td><td>${escapeHtml(reading.interpretation)}</td><td>${escapeHtml(groupedUsd(reading.independentSum))}</td><td>${escapeHtml(groupedUsd(reading.publishedTotal, 'absent'))}</td></tr>`).join('');
+  const corrected = readings.length === 0
+    ? '<p>No mapping finding is loaded.</p>'
+    : `<table><caption>Corrected reading for each of the ${readings.length} stored mapping periods. The historical rows are unchanged.</caption><thead><tr><th>Period</th><th>Interpretation</th><th>Independent sum</th><th>Published total</th></tr></thead><tbody>${correctedRows}</tbody></table>${uniqueNotes.map((note) => `<p>${escapeHtml(note)}</p>`).join('')}`;
   return `<h1>Investigation</h1>
   <p class="note">Classifications are explained, ingestion defect, mapping defect, source inconsistency, or unresolved. Stored literals are not rewritten to force a match. None of these rows is labeled fraud or corruption.</p>
   <h2>Corrected mapping</h2>
-  <p>The corrected reading uses the line pair whose independent exact sum reproduces the published total. Historical discrepancy rows were not rewritten.</p>
-  <ul>${corrected || '<li>No mapping finding is loaded.</li>'}</ul>
+  <p>The corrected reading uses the line pair whose independent exact sum reproduces the published total. Thousands separators are added for reading. The stored literals are unchanged. Historical discrepancy rows were not rewritten. These figures are exact USD.</p>
+  ${corrected}
   <h2>Table 5 partition</h2>
   ${findings.length ? `<table><caption>Periods whose names do not identify a single pair</caption><thead><tr><th>Period</th><th>Class</th><th>Published total</th><th>Reproducing lines</th><th>Note</th></tr></thead><tbody>${findingRows}</tbody></table>` : '<p>Every stored Table 5 period has a single reproducing pair, or no Table 5 total is loaded.</p>'}
   <h2>Reconciliation queue</h2>
   ${queue.length ? `<table><caption>Stored discrepancy rows, kept as history</caption><thead><tr><th>Period</th><th>Left</th><th>Right</th><th>Note</th></tr></thead><tbody>${queueRows}</tbody></table>` : '<p>No stored discrepancy is in the queue.</p>'}
   <p><a href="/api/investigation">Export this queue</a></p>`;
+}
+
+function groupedUsd(value: string | null, empty = 'not established'): string {
+  if (!value) return empty;
+  const match = /^(-?)(\d+)(\.\d+)?$/.exec(value);
+  if (!match) return value;
+  const whole = match[2]!.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return `${match[1]}${whole}${match[3] ?? ''} USD`;
+}
+
+function publicLeafSentence(leaves: Uint8Array[], checkpoints: ExplorerCheckpoint[], index: number, rawIndex: string | null): string {
+  const loaded = leaves.length;
+  if (!Number.isInteger(index) || index < 0 || index >= loaded) {
+    return `Leaf ${escapeHtml(rawIndex ?? String(index))} is not inside the loaded log of ${loaded} leaves.`;
+  }
+  const covering = checkpoints.filter((row) => index < row.size).sort((left, right) => left.size - right.size);
+  const checkpoint = covering[0];
+  if (!checkpoint) return `Leaf ${index} is in the loaded log of ${loaded} leaves. No signed checkpoint covers this index.`;
+  const prefix = leaves.slice(0, checkpoint.size);
+  const matches = checkInclusion(prefix[index]!, index, inclusionProof(prefix, index), checkpoint.root, checkpoint.size);
+  return matches
+    ? `Leaf ${index} is inside the signed prefix of ${checkpoint.size} leaves. The proof reaches the stored root ${escapeHtml(checkpoint.root)}.`
+    : `Leaf ${index} does not match the stored prefix of ${checkpoint.size} leaves.`;
 }
 
 function receiptSummary(rows: ExplorerFact[]): string {

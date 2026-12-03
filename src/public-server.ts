@@ -2,8 +2,6 @@
 // A read-only database role may be opened. Review notes are local annotations.
 
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
-import { existsSync } from 'node:fs';
-import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import pg from 'pg';
 import { demonstrate } from './adversary.ts';
@@ -13,7 +11,7 @@ import { exploreAward, exploreFact } from './explore-render.ts';
 import { buildAlerts, outlayFindings } from './monitoring.ts';
 import { observerBundle } from './observer-evidence.ts';
 import { loadExplorer } from './operations-db.ts';
-import { renderPage } from './render.ts';
+import { renderPage, researchDispositions } from './render.ts';
 import { loadSnapshot, type PublicSnapshot, type Review } from './snapshot.ts';
 
 export type AppState = {
@@ -78,7 +76,12 @@ export function handle(state: AppState, request: IncomingMessage, response: Serv
         return;
       }
       state.snapshot.reviews.push(review);
-      send(response, 201, 'application/json', JSON.stringify(review));
+      if ((request.headers['content-type'] ?? '').includes('application/json')) {
+        send(response, 201, 'application/json', JSON.stringify(review));
+        return;
+      }
+      response.writeHead(303, { location: '/reconciliation?review=recorded', 'cache-control': 'no-store' });
+      response.end();
     }).catch(() => send(response, 400, 'application/json', JSON.stringify({ error: 'unreadable body' })));
     return;
   }
@@ -189,12 +192,23 @@ function observerApi(pathname: string, snapshot: PublicSnapshot): unknown {
 
 function apiPayload(pathname: string, snapshot: PublicSnapshot, query: URLSearchParams): unknown {
   const limit = Math.min(Number(query.get('limit') ?? '50') || 50, 100);
-  if (pathname === '/api/jurisdictions') return { jurisdictions: ['harbor-city', ...new Set(snapshot.facts.map((fact) => fact.jurisdictionId))] };
+  if (pathname === '/api/jurisdictions') {
+    const fileIds = [...new Set(snapshot.facts.map((fact) => fact.jurisdictionId))];
+    const stored = snapshot.explorer ? [...new Set(snapshot.explorer.facts.map((fact) => fact.jurisdictionId))].sort() : [];
+    const jurisdictions = ['harbor-city', ...fileIds.filter((id) => id !== 'harbor-city'), ...stored.filter((id) => id !== 'harbor-city' && !fileIds.includes(id))];
+    return { jurisdictions, synthetic: ['harbor-city'], stored, note: 'harbor-city is the synthetic ledger. stored lists jurisdictions in the connected reader. They are not added together.' };
+  }
   if (pathname === '/api/sources') return { observations: snapshot.observations.slice(0, limit), rejectedFiles: snapshot.rejectedFiles };
   if (pathname === '/api/expenditures') return { journals: snapshot.harbor.book.asOf('9999-12-31', '9999-12-31').slice(0, limit).map((row) => row.entry) };
   if (pathname === '/api/relationships') return { edges: snapshot.harbor.edges.slice(0, limit), label: snapshot.harbor.label };
   if (pathname === '/api/reconciliation') return { comparisons: snapshot.harbor.comparisons, anomalies: snapshot.harbor.anomalies, reviews: snapshot.reviews };
-  if (pathname === '/api/checkpoints') return { early: snapshot.harbor.early.checkpoint, final: snapshot.harbor.final.checkpoint };
+  if (pathname === '/api/checkpoints') return {
+    early: snapshot.harbor.early.checkpoint,
+    final: snapshot.harbor.final.checkpoint,
+    synthetic: true,
+    observer: snapshot.explorer?.checkpoints ?? [],
+    note: 'early and final are the synthetic Harbor checkpoints. observer lists signed prefixes of the public log. A Harbor checkpoint is not a government record.',
+  };
   if (pathname === '/api/monitoring' || pathname === '/api/changes' || pathname === '/api/investigation' || pathname === '/api/continuity') {
     return observerApi(pathname, snapshot);
   }
@@ -214,10 +228,9 @@ function evidenceBundle(snapshot: PublicSnapshot): unknown {
 }
 
 function labDispositions(): unknown {
-  const path = join('evidence', 'research');
-  if (!existsSync(path)) return { loaded: false, note: 'no research evidence directory is present' };
-  const files = ['H-ZETA-ENTROPY.json', 'H-COMPRESS-1.json', 'H-PQ-CHECKPOINT.json'].filter((name) => existsSync(join(path, name)));
-  return { loaded: files.length > 0, files };
+  const dispositions = researchDispositions();
+  if (dispositions.length === 0) return { loaded: false, dispositions, note: 'no research evidence files are present' };
+  return { loaded: true, dispositions };
 }
 
 function reviewFrom(body: string, contentType: string): Review | null {

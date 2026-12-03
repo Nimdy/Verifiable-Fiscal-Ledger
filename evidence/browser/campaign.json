@@ -190,12 +190,12 @@
     {
       "step": "inclusion leaf 3",
       "ok": true,
-      "detail": "Verification\n\nCheckpoint signature property: the final root is bound by an ed25519 signature in domain vfl-ledger-root-v1. That signature does not prove the ledger is complete.\n\nWitness property for the size-6 checkpoint: history extends th"
+      "detail": "Verification\nSynthetic Harbor checks\n\nCheckpoint signature property: the final root is bound by an ed25519 signature in domain vfl-ledger-root-v1. That signature does not prove the ledger is complete.\n\nWitness property for the size-6 checkp"
     },
     {
       "step": "inclusion leaf 99",
       "ok": true,
-      "detail": "Verification\n\nCheckpoint signature property: the final root is bound by an ed25519 signature in domain vfl-ledger-root-v1. That signature does not prove the ledger is complete.\n\nWitness property for the size-6 checkpoint: history extends th"
+      "detail": "Verification\nSynthetic Harbor checks\n\nCheckpoint signature property: the final root is bound by an ed25519 signature in domain vfl-ledger-root-v1. That signature does not prove the ledger is complete.\n\nWitness property for the size-6 checkp"
     },
     {
       "step": "source drill-down",
@@ -205,7 +205,7 @@
     {
       "step": "review note",
       "ok": true,
-      "detail": "{\"anomalyId\":\"duplicate-payment\",\"explanation\":\"same payee and amount on one date\",\"evidenceIds\":[],\"unresolved\":[],\"determination\":\"investigation-lead\"}"
+      "detail": "Review note recorded. Determination: investigation-lead. This note is stored only in this process. It is not a finding of fraud or illegality, and it is not written to the public log.\n\nReconciliation\nSynthetic comparisons\nStatus\tPeriod\tLeft"
     },
     {
       "step": "evidence export",
@@ -215,7 +215,7 @@
     {
       "step": "health refuses signing and database",
       "ok": true,
-      "detail": "{\"ok\":true,\"bind\":\"127.0.0.1\",\"signerKeyLoaded\":false,\"databaseOpenedByPublicProcess\":false,\"databaseRole\":\"none\",\"writerCredentialPresent\":false,\"databaseUrlPresent\":false,\"chainRequired\":false}"
+      "detail": "{\"ok\":true,\"bind\":\"127.0.0.1\",\"signerKeyLoaded\":false,\"databaseOpenedByPublicProcess\":false,\"databaseRole\":\"none\",\"writerCredentialPresent\":false,\"databaseUrlPresent\":false,\"chainRequired\":false,\"packageVersion\":\"0.1.0\",\"revision\":\"unidentified\",\"revisionSource\":\"unidentified\"}"
     },
     {
       "step": "missing route",

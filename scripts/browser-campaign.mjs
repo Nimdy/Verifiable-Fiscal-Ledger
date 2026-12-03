@@ -111,12 +111,12 @@ async function main() {
 
     await page.goto(`http://127.0.0.1:${loaded.port}/verification`);
     await page.locator('input[name=index]').fill('3');
-    await page.getByRole('button', { name: 'Check inclusion' }).click();
+    await page.getByRole('button', { name: 'Check synthetic leaf' }).click();
     await page.waitForURL(/index=3/);
     const included = await page.locator('main').innerText();
     note('inclusion leaf 3', included.includes('the leaf is in this root'), included.slice(0, 240));
     await page.locator('input[name=index]').fill('99');
-    await page.getByRole('button', { name: 'Check inclusion' }).click();
+    await page.getByRole('button', { name: 'Check synthetic leaf' }).click();
     const excluded = await page.locator('main').innerText();
     note('inclusion leaf 99', excluded.includes('not in this root'), excluded.slice(0, 240));
 
@@ -131,9 +131,9 @@ async function main() {
     await page.locator('input[name=anomalyId]').fill('duplicate-payment');
     await page.locator('input[name=explanation]').fill('same payee and amount on one date');
     await page.getByRole('button', { name: 'Record a review note' }).click();
-    await page.waitForURL(/\/api\/reviews/);
-    const review = await page.locator('body').innerText();
-    note('review note', review.includes('investigation-lead') && review.includes('duplicate-payment'), review.slice(0, 200));
+    await page.waitForURL(/\/reconciliation\?review=recorded/);
+    const review = await page.locator('main').innerText();
+    note('review note', review.includes('Review note recorded') && review.includes('investigation-lead') && review.includes('duplicate-payment') && review.includes('not a finding of fraud'), review.slice(0, 240));
 
     const evidence = await page.request.get(`http://127.0.0.1:${loaded.port}/api/evidence`);
     const bundle = await evidence.json();

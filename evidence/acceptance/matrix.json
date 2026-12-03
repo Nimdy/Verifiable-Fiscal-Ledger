@@ -1,0 +1,536 @@
+{
+  "application": "Verifiable Fiscal Ledger",
+  "baseline": "2774c98164c907e2734fe4bfa9a88adc2a52478b",
+  "acceptanceDate": "2026-12-03",
+  "dataset": {
+    "facts": 52309,
+    "leaves": 52309,
+    "checkpoints": 7,
+    "witnesses": 6
+  },
+  "summary": {
+    "inventoried": 63,
+    "tested": 56,
+    "passed": 51,
+    "passedWithLimitation": 5,
+    "failed": 0,
+    "untested": 1,
+    "deferred": 4,
+    "externallyBlocked": 1,
+    "researchOnly": 1,
+    "byDisposition": {
+      "passed": 51,
+      "passed-with-limitation": 5,
+      "deferred": 4,
+      "externally-blocked": 1,
+      "research-only": 1,
+      "untested": 1
+    }
+  },
+  "capabilities": [
+    {
+      "id": "page-overview",
+      "surface": "page",
+      "name": "Overview of published records and the separate Harbor ledger",
+      "disposition": "passed",
+      "evidence": "Live GET http://127.0.0.1:8890/; screenshots under evidence/acceptance/screenshots/ for five viewports",
+      "notes": "File-mode campaign also opened the workspaces that do not require PostgreSQL. scripts/browser-campaign.mjs passed 47 steps after these fixes."
+    },
+    {
+      "id": "page-jurisdictions",
+      "surface": "page",
+      "name": "Jurisdictions actually stored, with Harbor labeled synthetic",
+      "disposition": "passed",
+      "evidence": "Live GET http://127.0.0.1:8890/jurisdictions; screenshots under evidence/acceptance/screenshots/ for five viewports",
+      "notes": "File-mode campaign also opened the workspaces that do not require PostgreSQL. scripts/browser-campaign.mjs passed 47 steps after these fixes."
+    },
+    {
+      "id": "page-flows",
+      "surface": "page",
+      "name": "Follow the Money filters and fact links",
+      "disposition": "passed",
+      "evidence": "Live GET http://127.0.0.1:8890/flows; screenshots under evidence/acceptance/screenshots/ for five viewports",
+      "notes": "File-mode campaign also opened the workspaces that do not require PostgreSQL. scripts/browser-campaign.mjs passed 47 steps after these fixes."
+    },
+    {
+      "id": "page-revenue",
+      "surface": "page",
+      "name": "Revenue, with federal receipts distinct from the published total",
+      "disposition": "passed",
+      "evidence": "Live GET http://127.0.0.1:8890/revenue; screenshots under evidence/acceptance/screenshots/ for five viewports",
+      "notes": "File-mode campaign also opened the workspaces that do not require PostgreSQL. scripts/browser-campaign.mjs passed 47 steps after these fixes."
+    },
+    {
+      "id": "page-budgets",
+      "surface": "page",
+      "name": "Budget classes, millage, and the missing budget-to-actual join",
+      "disposition": "passed",
+      "evidence": "Live GET http://127.0.0.1:8890/budgets; screenshots under evidence/acceptance/screenshots/ for five viewports",
+      "notes": "File-mode campaign also opened the workspaces that do not require PostgreSQL. scripts/browser-campaign.mjs passed 47 steps after these fixes."
+    },
+    {
+      "id": "page-contracts",
+      "surface": "page",
+      "name": "Federal award obligations and award pages",
+      "disposition": "passed",
+      "evidence": "Live GET http://127.0.0.1:8890/contracts; screenshots under evidence/acceptance/screenshots/ for five viewports",
+      "notes": "File-mode campaign also opened the workspaces that do not require PostgreSQL. scripts/browser-campaign.mjs passed 47 steps after these fixes."
+    },
+    {
+      "id": "page-expenditures",
+      "surface": "page",
+      "name": "Federal outlays, Sanford expenditures, and synthetic journals",
+      "disposition": "passed",
+      "evidence": "Live GET http://127.0.0.1:8890/expenditures; screenshots under evidence/acceptance/screenshots/ for five viewports",
+      "notes": "File-mode campaign also opened the workspaces that do not require PostgreSQL. scripts/browser-campaign.mjs passed 47 steps after these fixes."
+    },
+    {
+      "id": "page-vendors",
+      "surface": "page",
+      "name": "Vendor rows linked to facts",
+      "disposition": "passed",
+      "evidence": "Live GET http://127.0.0.1:8890/vendors; screenshots under evidence/acceptance/screenshots/ for five viewports",
+      "notes": "File-mode campaign also opened the workspaces that do not require PostgreSQL. scripts/browser-campaign.mjs passed 47 steps after these fixes."
+    },
+    {
+      "id": "page-reconciliation",
+      "surface": "page",
+      "name": "Stored comparisons and process-local review notes",
+      "disposition": "passed",
+      "evidence": "Live GET http://127.0.0.1:8890/reconciliation; screenshots under evidence/acceptance/screenshots/ for five viewports",
+      "notes": "File-mode campaign also opened the workspaces that do not require PostgreSQL. scripts/browser-campaign.mjs passed 47 steps after these fixes."
+    },
+    {
+      "id": "page-investigation",
+      "surface": "page",
+      "name": "Table 5 mapping, with historical rows unchanged",
+      "disposition": "passed",
+      "evidence": "Live GET http://127.0.0.1:8890/investigation; screenshots under evidence/acceptance/screenshots/ for five viewports",
+      "notes": "File-mode campaign also opened the workspaces that do not require PostgreSQL. scripts/browser-campaign.mjs passed 47 steps after these fixes."
+    },
+    {
+      "id": "page-monitoring",
+      "surface": "page",
+      "name": "Rules, alerts, and sync runs",
+      "disposition": "passed",
+      "evidence": "Live GET http://127.0.0.1:8890/monitoring; screenshots under evidence/acceptance/screenshots/ for five viewports",
+      "notes": "File-mode campaign also opened the workspaces that do not require PostgreSQL. scripts/browser-campaign.mjs passed 47 steps after these fixes."
+    },
+    {
+      "id": "page-changes",
+      "surface": "page",
+      "name": "Change events with prior and later fact links",
+      "disposition": "passed",
+      "evidence": "Live GET http://127.0.0.1:8890/changes; screenshots under evidence/acceptance/screenshots/ for five viewports",
+      "notes": "File-mode campaign also opened the workspaces that do not require PostgreSQL. scripts/browser-campaign.mjs passed 47 steps after these fixes."
+    },
+    {
+      "id": "page-verification",
+      "surface": "page",
+      "name": "Stored-checkpoint inclusion and synthetic Harbor inclusion",
+      "disposition": "passed",
+      "evidence": "Live GET http://127.0.0.1:8890/verification; screenshots under evidence/acceptance/screenshots/ for five viewports",
+      "notes": "File-mode campaign also opened the workspaces that do not require PostgreSQL. scripts/browser-campaign.mjs passed 47 steps after these fixes."
+    },
+    {
+      "id": "page-sources",
+      "surface": "page",
+      "name": "Source limits and stored coverage",
+      "disposition": "passed",
+      "evidence": "Live GET http://127.0.0.1:8890/sources; screenshots under evidence/acceptance/screenshots/ for five viewports",
+      "notes": "File-mode campaign also opened the workspaces that do not require PostgreSQL. scripts/browser-campaign.mjs passed 47 steps after these fixes."
+    },
+    {
+      "id": "page-lab",
+      "surface": "page",
+      "name": "Research dispositions that are not activated",
+      "disposition": "passed",
+      "evidence": "Live GET http://127.0.0.1:8890/lab; screenshots under evidence/acceptance/screenshots/ for five viewports",
+      "notes": "File-mode campaign also opened the workspaces that do not require PostgreSQL. scripts/browser-campaign.mjs passed 47 steps after these fixes."
+    },
+    {
+      "id": "page-adversary",
+      "surface": "page",
+      "name": "Ephemeral adversary demonstrations",
+      "disposition": "passed",
+      "evidence": "Live GET http://127.0.0.1:8890/adversary; screenshots under evidence/acceptance/screenshots/ for five viewports",
+      "notes": "File-mode campaign also opened the workspaces that do not require PostgreSQL. scripts/browser-campaign.mjs passed 47 steps after these fixes."
+    },
+    {
+      "id": "page-system",
+      "surface": "page",
+      "name": "Public-process health",
+      "disposition": "passed",
+      "evidence": "Live GET http://127.0.0.1:8890/system; screenshots under evidence/acceptance/screenshots/ for five viewports",
+      "notes": "File-mode campaign also opened the workspaces that do not require PostgreSQL. scripts/browser-campaign.mjs passed 47 steps after these fixes."
+    },
+    {
+      "id": "visual-desktop",
+      "surface": "visual",
+      "name": "Desktop layouts at 1920\u00d71080, 1440\u00d7900, and 1280\u00d7800",
+      "disposition": "passed-with-limitation",
+      "evidence": "evidence/acceptance/screenshots/",
+      "notes": "At 1440 the header is two rows and 156px. At 1280 the full labels wrap to three rows because the compact scroller starts at 900px. Words are not split. Page overflow is not hidden on the body."
+    },
+    {
+      "id": "visual-tablet-phone",
+      "surface": "visual",
+      "name": "Layouts at 768\u00d71024 and 390\u00d7844",
+      "disposition": "passed-with-limitation",
+      "evidence": "evidence/acceptance/screenshots/768x1024-overview-after.png; 390x844-public-leaf-stored.png; 390x844-jurisdictions-stored.png",
+      "notes": "Header is 102px. Navigation is one scrolling row with 44px targets. Tables scroll horizontally. The phone investigation caption scrolls with the table."
+    },
+    {
+      "id": "figure-sanford-revenue",
+      "surface": "workflow",
+      "name": "Sanford general-fund total revenues drill to a fact",
+      "disposition": "passed",
+      "evidence": "Live flows query and fact page; evidence/acceptance/screenshots/1440x900-fact-after.png",
+      "notes": "85,590,488.00 USD. Source sanford-fy2026.pdf page 71. The fact is not labeled Harbor."
+    },
+    {
+      "id": "figure-sanford-expenditure",
+      "surface": "workflow",
+      "name": "Sanford general-fund total expenditures",
+      "disposition": "passed",
+      "evidence": "GET /expenditures?jurisdiction=us-fl-sanford&fy=2026&series=adopted-budget:general-fund:expenditure&role=total&period=2026-09-30",
+      "notes": "75,186,717.00 USD. role=total is required. Omitting role on a Florida jurisdiction defaults to parent."
+    },
+    {
+      "id": "figure-federal-receipts",
+      "surface": "workflow",
+      "name": "Latest stored federal individual income-tax and receipt total",
+      "disposition": "passed",
+      "evidence": "GET /flows and /revenue",
+      "notes": "Statement date 2026-10-31. Individual income tax parent 186,376,346,288.16. FY2025-09-30 Total Receipts 5,234,616,386,315.43 USD. Category rows are not added to invent that total."
+    },
+    {
+      "id": "figure-federal-outlays",
+      "surface": "workflow",
+      "name": "Published Total Outlays",
+      "disposition": "passed",
+      "evidence": "GET /expenditures and /investigation",
+      "notes": "FY2025-09-30 Total Outlays 7,009,973,667,049.30 USD. The investigation table groups the corrected reading and labels it USD."
+    },
+    {
+      "id": "budget-gap",
+      "surface": "workflow",
+      "name": "Budget page states the comparison gap, millage, and tentative basis",
+      "disposition": "passed",
+      "evidence": "GET /budgets",
+      "notes": "The sentence is present: EDR workbook actuals and these PDF lines do not share an account-level key. Millage is not dollars. The tentative column is not an adopted budget."
+    },
+    {
+      "id": "budget-to-actual",
+      "surface": "limit",
+      "name": "Account-level budget-to-actual comparison",
+      "disposition": "deferred",
+      "evidence": "docs/engineering/FEATURE_MATRIX.json budget-to-actual; src/budget-monitor.ts",
+      "notes": "No such edge is stored. comparisonEstablished stays false."
+    },
+    {
+      "id": "awards",
+      "surface": "workflow",
+      "name": "Award page does not invent a vendor payment",
+      "disposition": "passed",
+      "evidence": "GET /contracts has 25 /awards/ links; GET /awards/CONT_AWD_TIRWR18P00020_2050_-NONE-_-NONE-",
+      "notes": "Obligations, deobligations, and outlays are not added. No vendor payment is stored or invented."
+    },
+    {
+      "id": "vendors",
+      "surface": "workflow",
+      "name": "Vendor rows link to facts",
+      "disposition": "passed",
+      "evidence": "GET /vendors fact link count in the live inventory",
+      "notes": "A vendor name is not a payment."
+    },
+    {
+      "id": "changes",
+      "surface": "workflow",
+      "name": "Change rows link the prior and later facts",
+      "disposition": "passed",
+      "evidence": "GET /changes",
+      "notes": "A revision is not a second execution. The effective period is not the observation time."
+    },
+    {
+      "id": "monitoring",
+      "surface": "workflow",
+      "name": "Monitoring rules, alerts, and sync runs",
+      "disposition": "passed-with-limitation",
+      "evidence": "GET /monitoring",
+      "notes": "Alerts name a rule and say they are not findings of fraud. They do not link a fact id. A published figure still drills to its fact from Follow the Money."
+    },
+    {
+      "id": "reconciliation-review",
+      "surface": "form",
+      "name": "Review note is an investigation lead and is not durable",
+      "disposition": "passed",
+      "evidence": "test/server.test.ts; scripts/browser-campaign.mjs review note; live GET /reconciliation?review=recorded after restart",
+      "notes": "A form POST returns 303 and the banner only when a note is stored. A bare query with an empty list does not say a note was recorded. determination fraud is rejected. Notes die with the process."
+    },
+    {
+      "id": "investigation-caption",
+      "surface": "page",
+      "name": "Corrected mapping covers each stored mapping period",
+      "disposition": "passed",
+      "evidence": "GET /investigation; evidence/acceptance/screenshots/1440x900-investigation-all-periods.png",
+      "notes": "Caption says each of the 25 stored mapping periods. Amounts are grouped USD for reading. The historical note still quotes the ungrouped literal. Rows are not labeled fraud."
+    },
+    {
+      "id": "public-leaf",
+      "surface": "verification",
+      "name": "Public leaf inclusion uses a stored checkpoint root",
+      "disposition": "passed",
+      "evidence": "GET /verification?factIndex=0 and factIndex=50000 and factIndex=999999; test/server.test.ts",
+      "notes": "Leaf 0 matches the retained root 62b4f24a\u2026 at size 44511. Leaf 50000 matches the signed prefix of 52272. Leaf 999999 is not in the loaded log of 52309. A same-leaf self-hash is not described as a signature."
+    },
+    {
+      "id": "synthetic-leaf",
+      "surface": "verification",
+      "name": "Harbor inclusion stays labeled synthetic",
+      "disposition": "passed",
+      "evidence": "scripts/browser-campaign.mjs inclusion leaf 3 and leaf 99; evidence/acceptance/screenshots/1440x900-synthetic-leaf.png",
+      "notes": "The button is Check synthetic leaf. Leaf 3 is in the Harbor root. Leaf 99 is not."
+    },
+    {
+      "id": "checkpoints",
+      "surface": "verification",
+      "name": "Observer checkpoints stay distinct from Harbor",
+      "disposition": "passed",
+      "evidence": "GET /api/checkpoints; GET /verification",
+      "notes": "Sizes 44511, 46172, 52272, 52280, 52283, 52306, 52309. Only 44511 has a confirmed anchor. Later prefixes are witnessed and unanchored. early and final are synthetic."
+    },
+    {
+      "id": "jurisdictions-stored",
+      "surface": "page",
+      "name": "Jurisdictions list only stored ids",
+      "disposition": "passed",
+      "evidence": "GET /jurisdictions; test/server.test.ts",
+      "notes": "Live rows: qualification-fixture as a fixture, us-federal, us-fl-sanford, us-fl-seminole-county, and harbor-city as synthetic. A Sanford-only snapshot does not invent Seminole. File mode says Florida is not imported."
+    },
+    {
+      "id": "harbor-separation",
+      "surface": "page",
+      "name": "Harbor City cannot be read as a government",
+      "disposition": "passed",
+      "evidence": "GET /jurisdictions; overview Harbor section",
+      "notes": "The row says synthetic and not a government record. Published figures are not added to Harbor."
+    },
+    {
+      "id": "lab-json",
+      "surface": "api",
+      "name": "Lab JSON matches the disposition table",
+      "disposition": "passed",
+      "evidence": "GET /api/lab; GET /lab; test/server.test.ts",
+      "notes": "H-ZETA-ENTROPY unsupported and not activated. H-COMPRESS-1 and H-PQ-CHECKPOINT measured and not activated. The page does not run an experiment."
+    },
+    {
+      "id": "adversary-unbalanced",
+      "surface": "workflow",
+      "name": "Adversary demonstration unbalanced",
+      "disposition": "passed",
+      "evidence": "GET /adversary?kind=unbalanced on the live reader",
+      "notes": "Rejected. journal is not balanced. Ephemeral keys. Not a finding of fraud and not written to the public log."
+    },
+    {
+      "id": "adversary-replay",
+      "surface": "workflow",
+      "name": "Adversary demonstration replay",
+      "disposition": "passed",
+      "evidence": "GET /adversary?kind=replay on the live reader",
+      "notes": "Rejected. idempotency key reused with a different payload. Ephemeral keys. Not a finding of fraud and not written to the public log."
+    },
+    {
+      "id": "adversary-unauthorized",
+      "surface": "workflow",
+      "name": "Adversary demonstration unauthorized",
+      "disposition": "passed",
+      "evidence": "GET /adversary?kind=unauthorized on the live reader",
+      "notes": "Rejected. signer is not authorized for this operation. Ephemeral keys. Not a finding of fraud and not written to the public log."
+    },
+    {
+      "id": "adversary-same-person-approval",
+      "surface": "workflow",
+      "name": "Adversary demonstration same-person-approval",
+      "disposition": "passed",
+      "evidence": "GET /adversary?kind=same-person-approval on the live reader",
+      "notes": "Rejected. separation of duties rejected this signer. Ephemeral keys. Not a finding of fraud and not written to the public log."
+    },
+    {
+      "id": "adversary-bad-signature",
+      "surface": "workflow",
+      "name": "Adversary demonstration bad-signature",
+      "disposition": "passed",
+      "evidence": "GET /adversary?kind=bad-signature on the live reader",
+      "notes": "Rejected. checkpoint signature rejected. Ephemeral keys. Not a finding of fraud and not written to the public log."
+    },
+    {
+      "id": "adversary-omitted",
+      "surface": "workflow",
+      "name": "Adversary demonstration omitted",
+      "disposition": "passed",
+      "evidence": "GET /adversary?kind=omitted on the live reader",
+      "notes": "Rejected. accepted payload is absent from the held leaves. Ephemeral keys. Not a finding of fraud and not written to the public log."
+    },
+    {
+      "id": "adversary-truncation",
+      "surface": "workflow",
+      "name": "Adversary demonstration truncation",
+      "disposition": "passed",
+      "evidence": "GET /adversary?kind=truncation on the live reader",
+      "notes": "Rejected. truncation against a witnessed checkpoint. Ephemeral keys. Not a finding of fraud and not written to the public log."
+    },
+    {
+      "id": "adversary-conflict",
+      "surface": "workflow",
+      "name": "Adversary demonstration conflict",
+      "disposition": "passed",
+      "evidence": "GET /adversary?kind=conflict on the live reader",
+      "notes": "Rejected. same size produced a different root. Ephemeral keys. Not a finding of fraud and not written to the public log."
+    },
+    {
+      "id": "adversary-not-a-demonstration",
+      "surface": "workflow",
+      "name": "Adversary demonstration not-a-demonstration",
+      "disposition": "passed",
+      "evidence": "GET /adversary?kind=not-a-demonstration on the live reader",
+      "notes": "Rejected. unknown demonstration. Ephemeral keys. Not a finding of fraud and not written to the public log."
+    },
+    {
+      "id": "sources-live",
+      "surface": "page",
+      "name": "Live reader source page",
+      "disposition": "passed-with-limitation",
+      "evidence": "GET /sources",
+      "notes": "The public process uses an empty VFL_DATA, so no observation file link is present. Stored coverage and the public-page limits are shown. File-mode campaign drilled into contentSha256 and coverageGap."
+    },
+    {
+      "id": "sources-file",
+      "surface": "workflow",
+      "name": "File-mode source drill-down, empty directory, and rejected file",
+      "disposition": "passed",
+      "evidence": "scripts/browser-campaign.mjs source drill-down, empty sources, failed import",
+      "notes": "bad.json is listed. An empty directory is not a complete import."
+    },
+    {
+      "id": "continuity",
+      "surface": "api",
+      "name": "Continuity summary",
+      "disposition": "passed",
+      "evidence": "GET /api/continuity and /api/health",
+      "notes": "retainedSize 44511, signedThrough 52309, witnessedThrough 52309, checkpointCount 7, leafCount 52309, prefixMatches true, chainRequired false, role reader, signerKeyLoaded false."
+    },
+    {
+      "id": "health-identity",
+      "surface": "api",
+      "name": "Health revision comes from VFL_REVISION",
+      "disposition": "passed-with-limitation",
+      "evidence": "GET /api/health during this acceptance",
+      "notes": "Until the acceptance commit is deployed, health reports 2774c98164c907e2734fe4bfa9a88adc2a52478b while the process serves the working tree. The qualification report records the commit that follows."
+    },
+    {
+      "id": "unit-gate",
+      "surface": "gate",
+      "name": "npm test",
+      "disposition": "passed",
+      "evidence": "33 passed after the leaf, jurisdiction, review, lab, and investigation fixes",
+      "notes": "evidence/research/H-PQ-CHECKPOINT.json elapsedMs was reverted and is not part of the commit."
+    },
+    {
+      "id": "python-gate",
+      "surface": "gate",
+      "name": "npm run test:python",
+      "disposition": "passed",
+      "evidence": "2 passed after remediation",
+      "notes": "Fresh bundle and observer bundle. A bad leaf and a bad anchor are rejected. The observer bundle file was not regenerated."
+    },
+    {
+      "id": "formal-gate",
+      "surface": "gate",
+      "name": "npm run test:formal",
+      "disposition": "passed",
+      "evidence": "1 passed after remediation",
+      "notes": "Abstract Lean builds. Invalid fixtures are rejected. refinesImplementation stays false."
+    },
+    {
+      "id": "pg-gate",
+      "surface": "gate",
+      "name": "npm run test:pg",
+      "disposition": "passed",
+      "evidence": "1 passed on vfl-disposable-pg-test port 5437",
+      "notes": "The test creates and removes that container. It does not open vfl-postgres and it does not use port 5433."
+    },
+    {
+      "id": "browser-campaign",
+      "surface": "gate",
+      "name": "File-mode browser campaign",
+      "disposition": "passed",
+      "evidence": "scripts/browser-campaign.mjs; evidence/browser/campaign.json",
+      "notes": "47 steps passed after the acceptance fixes, on its own ephemeral servers."
+    },
+    {
+      "id": "operational-dataset",
+      "surface": "limit",
+      "name": "Accepted operational dataset was not modified",
+      "disposition": "passed",
+      "evidence": "Continuity counts unchanged: 52309 facts, 52309 leaves, 7 checkpoints, 6 witnesses",
+      "notes": "No operational sync, no admit:suffix, no qualify:phase2, and no dump overwrite."
+    },
+    {
+      "id": "backups",
+      "surface": "limit",
+      "name": "Three operational dumps remain",
+      "disposition": "passed",
+      "evidence": "docs and evidence/phase4 backup manifests",
+      "notes": "The dumps under data/backups/ are gitignored and were not overwritten or committed."
+    },
+    {
+      "id": "live-resync",
+      "surface": "limit",
+      "name": "Live Treasury resync of the operational database",
+      "disposition": "deferred",
+      "evidence": "docs/engineering/FEATURE_MATRIX.json live-treasury-resync",
+      "notes": "Implemented and not run against the operational database in this acceptance."
+    },
+    {
+      "id": "new-root-anchor",
+      "surface": "limit",
+      "name": "Chain anchors for the six new roots",
+      "disposition": "deferred",
+      "evidence": "GET /verification",
+      "notes": "Only the retained 44511 root has a confirmed local anchor. chainRequired is false."
+    },
+    {
+      "id": "separate-witness",
+      "surface": "limit",
+      "name": "Witness on a separate machine",
+      "disposition": "deferred",
+      "evidence": "docs/engineering/FEATURE_MATRIX.json separate-machine-witness",
+      "notes": "The witness key is different and local. It is not a second organization. The retained prefix has no witness row."
+    },
+    {
+      "id": "external-blockers",
+      "surface": "limit",
+      "name": "Audited statements, procurement line items, nationwide corpus, government adoption, external audit, and production certification",
+      "disposition": "externally-blocked",
+      "evidence": "docs/engineering/FEATURE_MATRIX.json",
+      "notes": "Landing pages that were HTML or HTTP 404 were not turned into line items. None of these are marked complete."
+    },
+    {
+      "id": "research-limits",
+      "surface": "limit",
+      "name": "Post-quantum, zeta entropy, compression, and privacy proofs",
+      "disposition": "research-only",
+      "evidence": "GET /api/lab; formal/claims.json",
+      "notes": "None are activated. Privacy proofs are not started. refinesImplementation is false."
+    },
+    {
+      "id": "bench",
+      "surface": "gate",
+      "name": "scripts/bench.ts",
+      "disposition": "untested",
+      "evidence": "Not re-run in this acceptance",
+      "notes": "Page payload sizes were recorded. A new benchmark number was not produced."
+    }
+  ]
+}
