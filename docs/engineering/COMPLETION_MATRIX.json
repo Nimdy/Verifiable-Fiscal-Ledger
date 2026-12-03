@@ -1,0 +1,32 @@
+{
+  "refinesImplementation": false,
+  "trustBoundary": "shared-host",
+  "certification": false,
+  "items": [
+    {"id": "exact-money", "status": "qualified", "evidence": "npm test"},
+    {"id": "canonical-json", "status": "qualified", "evidence": "npm test"},
+    {"id": "observer-not-journal", "status": "qualified", "evidence": "npm test"},
+    {"id": "harbor-balances", "status": "qualified", "evidence": "service expenditure 450000 minor before close"},
+    {"id": "treasury-sample", "status": "partial", "evidence": "2 of 8445 Debt to the Penny rows, six exact stock facts"},
+    {"id": "usaspending-sample", "status": "partial", "evidence": "5 award literals for October 2024 type A"},
+    {"id": "census-xlsx", "status": "partial", "evidence": "54 numeric literals preserved, B4 not converted to cents"},
+    {"id": "florida-bulk-api", "status": "unavailable", "evidence": "HTML landing pages only, zero facts"},
+    {"id": "ocds-1.1", "status": "pinned-not-mapped", "evidence": "schema pages HTTP 200, no release mapper"},
+    {"id": "restricted-bytes", "status": "qualified", "evidence": "SSN fixture publicBytes null"},
+    {"id": "python-verifier", "status": "qualified", "evidence": "fresh bundle accepted, changed leaf rejected"},
+    {"id": "lean-abstract-model", "status": "qualified", "evidence": "lake build, refinesImplementation false"},
+    {"id": "postgres-qualification", "status": "qualified", "evidence": "test/pg.test.ts on 127.0.0.1:5436"},
+    {"id": "public-ui-reads-postgres", "status": "not-started", "evidence": "public process does not open the database"},
+    {"id": "browser-campaign", "status": "qualified", "evidence": "evidence/browser/campaign.json 47 steps"},
+    {"id": "in-memory-benchmark", "status": "measured", "evidence": "1000 journals 48 ms, 5000 journals 176 ms"},
+    {"id": "national-scale-capacity", "status": "not-claimed", "evidence": "benchmark note"},
+    {"id": "blockchain-anchor", "status": "not-started", "evidence": "no local chain client or cached image"},
+    {"id": "privacy-proofs", "status": "not-started", "evidence": "no proof system implemented"},
+    {"id": "hybrid-ml-dsa", "status": "measured", "evidence": "1952 byte key, 3309 byte signature, activated false"},
+    {"id": "zeta-entropy", "status": "unsupported", "evidence": "evidence/research/H-ZETA-ENTROPY.json"},
+    {"id": "sqlite", "status": "not-shipped", "evidence": "no SQLite adapter and no equivalence claim"},
+    {"id": "rust-wasm", "status": "not-shipped", "evidence": "verifiers are TypeScript and Python"},
+    {"id": "nextjs-ui", "status": "not-adopted", "evidence": "docs/adr/0001-public-surface.md"},
+    {"id": "voting-code-reuse", "status": "excluded", "evidence": "docs/architecture/DONOR_MATRIX.md"}
+  ]
+}

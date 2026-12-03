@@ -1,0 +1,8 @@
+{
+  "hypothesisId": "H-ZETA-ENTROPY",
+  "specSha256": "d6b0d4b526cb1258dd0777699e170b81097a969b1e4d937640affecfbae9ef3e",
+  "disposition": "unsupported",
+  "note": "Zeta ordinates and prime samples are not secret entropy and are not inputs to fiscal signatures.",
+  "metrics": {},
+  "activated": false
+}

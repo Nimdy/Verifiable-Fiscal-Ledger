@@ -1,0 +1,10 @@
+{
+  "hypothesisId": "H-PQ-CHECKPOINT",
+  "disposition": "measured",
+  "activated": false,
+  "algorithm": "vfl-hybrid-ed25519-ml-dsa65-1",
+  "publicKeyBytes": 1952,
+  "signatureBytes": 3309,
+  "elapsedMs": 31,
+  "note": "Experimental only. Ordinary fiscal verification does not require this signature, and the measurement is not a claim that financial records are quantum-resistant."
+}

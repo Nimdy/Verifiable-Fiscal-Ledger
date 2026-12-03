@@ -1,0 +1,33 @@
+{
+  "schema": "vfl-source-observation-v1",
+  "id": "4de046e129510b45ee5eb7c892e72d11b5fccfa8316b7ff75616a24bd0bd5900",
+  "publisher": "USAspending.gov",
+  "origin": "https://api.usaspending.gov/api/v2/search/spending_by_award/",
+  "datasetId": "usaspending-spending-by-award",
+  "retrievedAt": "2026-12-03T02:04:06.364Z",
+  "period": "2024-10",
+  "request": {
+    "limit": "5",
+    "page": "1",
+    "start_date": "2024-10-01",
+    "end_date": "2024-10-31",
+    "award_type_codes": "A"
+  },
+  "pagination": {
+    "page": 1,
+    "pageSize": 5,
+    "totalCount": null,
+    "fetchedCount": 5
+  },
+  "sourceVersion": "api-v2",
+  "contentSha256": "4de046e129510b45ee5eb7c892e72d11b5fccfa8316b7ff75616a24bd0bd5900",
+  "byteLength": 1434,
+  "parserVersion": "vfl-ingest-1",
+  "mappingVersion": "usaspending-award-v1",
+  "status": "partial",
+  "recordCount": 5,
+  "rejectedCount": 0,
+  "coverageGap": "limit 5 for one award type and one month. Award amounts are not disbursements. The page does not establish dataset completeness. Amount literals were taken from the raw JSON text.",
+  "publication": "public",
+  "mode": "observer"
+}

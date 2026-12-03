@@ -1,0 +1,17 @@
+{
+  "note": "In-memory canonical journals and one Merkle root after the appends. PostgreSQL qualification used two committed journals plus one conflicting attempt, not this volume.",
+  "rows": [
+    {
+      "count": 1000,
+      "elapsedMs": 48,
+      "rootBytes": 32,
+      "inclusionNodes": 8
+    },
+    {
+      "count": 5000,
+      "elapsedMs": 176,
+      "rootBytes": 32,
+      "inclusionNodes": 7
+    }
+  ]
+}

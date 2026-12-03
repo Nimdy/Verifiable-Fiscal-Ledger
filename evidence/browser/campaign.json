@@ -1,0 +1,246 @@
+{
+  "passed": true,
+  "viewports": [
+    "1280x800",
+    "390x844"
+  ],
+  "bind": "127.0.0.1",
+  "dataDir": "data",
+  "findings": [
+    {
+      "step": "desktop /",
+      "ok": true,
+      "detail": "status 200 title Overview current 1"
+    },
+    {
+      "step": "desktop /jurisdictions",
+      "ok": true,
+      "detail": "status 200 title Jurisdictions current 1"
+    },
+    {
+      "step": "desktop /flows",
+      "ok": true,
+      "detail": "status 200 title Follow the Money current 1"
+    },
+    {
+      "step": "desktop /revenue",
+      "ok": true,
+      "detail": "status 200 title Revenue current 1"
+    },
+    {
+      "step": "desktop /budgets",
+      "ok": true,
+      "detail": "status 200 title Budgets current 1"
+    },
+    {
+      "step": "desktop /contracts",
+      "ok": true,
+      "detail": "status 200 title Contracts and procurement current 1"
+    },
+    {
+      "step": "desktop /expenditures",
+      "ok": true,
+      "detail": "status 200 title Expenditures current 1"
+    },
+    {
+      "step": "desktop /vendors",
+      "ok": true,
+      "detail": "status 200 title Vendors current 1"
+    },
+    {
+      "step": "desktop /reconciliation",
+      "ok": true,
+      "detail": "status 200 title Reconciliation current 1"
+    },
+    {
+      "step": "desktop /verification",
+      "ok": true,
+      "detail": "status 200 title Verification current 1"
+    },
+    {
+      "step": "desktop /sources",
+      "ok": true,
+      "detail": "status 200 title Data sources current 1"
+    },
+    {
+      "step": "desktop /lab",
+      "ok": true,
+      "detail": "status 200 title Mathematics and Cryptography Lab current 1"
+    },
+    {
+      "step": "desktop /adversary",
+      "ok": true,
+      "detail": "status 200 title Adversary Lab current 1"
+    },
+    {
+      "step": "desktop /system",
+      "ok": true,
+      "detail": "status 200 title System current 1"
+    },
+    {
+      "step": "desktop nav target",
+      "ok": true,
+      "detail": "height 44"
+    },
+    {
+      "step": "mobile /",
+      "ok": true,
+      "detail": "status 200 title Overview current 1"
+    },
+    {
+      "step": "mobile /jurisdictions",
+      "ok": true,
+      "detail": "status 200 title Jurisdictions current 1"
+    },
+    {
+      "step": "mobile /flows",
+      "ok": true,
+      "detail": "status 200 title Follow the Money current 1"
+    },
+    {
+      "step": "mobile /revenue",
+      "ok": true,
+      "detail": "status 200 title Revenue current 1"
+    },
+    {
+      "step": "mobile /budgets",
+      "ok": true,
+      "detail": "status 200 title Budgets current 1"
+    },
+    {
+      "step": "mobile /contracts",
+      "ok": true,
+      "detail": "status 200 title Contracts and procurement current 1"
+    },
+    {
+      "step": "mobile /expenditures",
+      "ok": true,
+      "detail": "status 200 title Expenditures current 1"
+    },
+    {
+      "step": "mobile /vendors",
+      "ok": true,
+      "detail": "status 200 title Vendors current 1"
+    },
+    {
+      "step": "mobile /reconciliation",
+      "ok": true,
+      "detail": "status 200 title Reconciliation current 1"
+    },
+    {
+      "step": "mobile /verification",
+      "ok": true,
+      "detail": "status 200 title Verification current 1"
+    },
+    {
+      "step": "mobile /sources",
+      "ok": true,
+      "detail": "status 200 title Data sources current 1"
+    },
+    {
+      "step": "mobile /lab",
+      "ok": true,
+      "detail": "status 200 title Mathematics and Cryptography Lab current 1"
+    },
+    {
+      "step": "mobile /adversary",
+      "ok": true,
+      "detail": "status 200 title Adversary Lab current 1"
+    },
+    {
+      "step": "mobile /system",
+      "ok": true,
+      "detail": "status 200 title System current 1"
+    },
+    {
+      "step": "mobile nav target",
+      "ok": true,
+      "detail": "height 44"
+    },
+    {
+      "step": "overview separates synthetic and publisher figures",
+      "ok": true,
+      "detail": "expected both figures and the separation sentence"
+    },
+    {
+      "step": "water fund filter",
+      "ok": true,
+      "detail": "filtered journals should mention the water fund"
+    },
+    {
+      "step": "unmatched expenditure filter",
+      "ok": true,
+      "detail": "Expenditures\nFund \nany\ngeneral\nwater\nText \nFilter\n\nNo synthetic journal matches that filter.\n\nPublisher facts\nRecords\nId\tMode\tAuthority\tLabel\tFigure\nusaspending-w91zlk25f0002-4\tobs"
+    },
+    {
+      "step": "hostile query is escaped",
+      "ok": true,
+      "detail": "raw script tag was present"
+    },
+    {
+      "step": "adversary truncation",
+      "ok": true,
+      "detail": "Adversary Lab\n\nunbalanced replay unauthorized same-person-approval bad-signature omitted truncation conflict\n\nResult for truncation: rejected. truncation against a witnessed checkpoint"
+    },
+    {
+      "step": "unknown adversary",
+      "ok": true,
+      "detail": "Adversary Lab\n\nunbalanced replay unauthorized same-person-approval bad-signature omitted truncation conflict\n\nResult for not-a-demonstration: rejected. unknown "
+    },
+    {
+      "step": "inclusion leaf 3",
+      "ok": true,
+      "detail": "Verification\n\nCheckpoint signature property: the final root is bound by an ed25519 signature in domain vfl-ledger-root-v1. That signature does not prove the ledger is complete.\n\nWitness property for the size-6 checkpoint: history extends th"
+    },
+    {
+      "step": "inclusion leaf 99",
+      "ok": true,
+      "detail": "Verification\n\nCheckpoint signature property: the final root is bound by an ed25519 signature in domain vfl-ledger-root-v1. That signature does not prove the ledger is complete.\n\nWitness property for the size-6 checkpoint: history extends th"
+    },
+    {
+      "step": "source drill-down",
+      "ok": true,
+      "detail": "href /sources/9b7cdc9c2495004606291a7f5e546162394b0e3b4ef5bdb33d0b98640f6ebceb"
+    },
+    {
+      "step": "review note",
+      "ok": true,
+      "detail": "{\"anomalyId\":\"duplicate-payment\",\"explanation\":\"same payee and amount on one date\",\"evidenceIds\":[],\"unresolved\":[],\"determination\":\"investigation-lead\"}"
+    },
+    {
+      "step": "evidence export",
+      "ok": true,
+      "detail": "status 200 leaves 10"
+    },
+    {
+      "step": "health refuses signing and database",
+      "ok": true,
+      "detail": "{\"ok\":true,\"bind\":\"127.0.0.1\",\"signerKeyLoaded\":false,\"databaseOpenedByPublicProcess\":false,\"databaseUrlPresent\":false}"
+    },
+    {
+      "step": "missing route",
+      "ok": true,
+      "detail": "status 404"
+    },
+    {
+      "step": "empty data directory",
+      "ok": true,
+      "detail": "Overview\n\nHarbor City is fictional. No bank, tax authority, or vendor was contacted. Observer records and this synthetic ledger are shown separately and are not added together.\n\nSy"
+    },
+    {
+      "step": "empty sources",
+      "ok": true,
+      "detail": "Data sources\n\nNo observation file is loaded. A successful empty directory is not a complete import of any government.\n\nLimits found from the public pages\nUS Tre"
+    },
+    {
+      "step": "failed import is listed",
+      "ok": true,
+      "detail": "Data sources\n\nNo observation file is loaded. A successful empty directory is not a complete import of any government.\n\nLimits found from the public pages\nUS Treasury Fiscal Data and USAspending have p"
+    },
+    {
+      "step": "console",
+      "ok": true,
+      "detail": "no console errors"
+    }
+  ]
+}

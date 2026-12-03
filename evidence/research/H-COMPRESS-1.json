@@ -1,0 +1,11 @@
+{
+  "hypothesisId": "H-COMPRESS-1",
+  "specSha256": "baa9d905b4b6c876eae80959e89e3045648e8999c3a3687564a52394f76d52c3",
+  "disposition": "measured",
+  "note": "gzip is a standard compressor. No Riemann-derived codec was applied. Compression is not encryption.",
+  "metrics": {
+    "rawBytes": 2190,
+    "gzipBytes": 103
+  },
+  "activated": false
+}

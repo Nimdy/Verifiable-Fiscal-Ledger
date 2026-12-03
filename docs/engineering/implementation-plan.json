@@ -1,0 +1,131 @@
+{
+  "frozenNote": "Criteria come from the master directive. They were recorded after the first qualification attempts. They were not rewritten to turn a failure into a pass.",
+  "phases": [
+    {
+      "id": "F00",
+      "name": "Architecture and scope",
+      "acceptance": "Threat model, source inventory, donor reconciliation, accounting definitions, deployment profiles, and privacy boundaries exist and match the code.",
+      "status": "partial",
+      "evidence": ["docs/ARCHITECTURE.md", "docs/THREAT_MODEL.md", "docs/SOURCE_REGISTRY.md", "docs/PRIVACY.md", "docs/architecture/DONOR_MATRIX.md"]
+    },
+    {
+      "id": "F01",
+      "name": "Repository foundation",
+      "acceptance": "Local repository, pinned Node toolchain, package boundaries, tests, and a loopback-only Compose profile.",
+      "status": "partial",
+      "evidence": ["package.json", "package-lock.json", "tsconfig.json", "docker-compose.yml"]
+    },
+    {
+      "id": "F02",
+      "name": "Financial domain contracts",
+      "acceptance": "Versioned schemas, exact money, and canonical serialization reject floats, scaled-unit promotion, and JSON numbers.",
+      "status": "qualified",
+      "evidence": ["src/money.ts", "src/canonical.ts", "src/domain.ts", "test/core.test.ts"]
+    },
+    {
+      "id": "F03",
+      "name": "Source ingestion",
+      "acceptance": "Real Treasury and USAspending responses are parsed from source text. Florida is file-import when no bulk API is public. A page is not completeness.",
+      "status": "partial",
+      "evidence": ["evidence/public-sources/attempts.json", "docs/SOURCE_REGISTRY.md"]
+    },
+    {
+      "id": "F04",
+      "name": "Evidence storage",
+      "acceptance": "Content hashes, coverage gaps, and refusal of restricted bytes.",
+      "status": "qualified",
+      "evidence": ["src/evidence.ts", "test/core.test.ts"]
+    },
+    {
+      "id": "F05",
+      "name": "Accounting engine",
+      "acceptance": "Balanced journals, reversals, as-of dates, and no historical overwrite. Harbor balances match the fixtures.",
+      "status": "qualified",
+      "evidence": ["src/accounting.ts", "src/harbor.ts", "test/core.test.ts"]
+    },
+    {
+      "id": "F06",
+      "name": "Financial relationship graph",
+      "acceptance": "Edges keep a classification and a rule. Suggested matches are not promoted to verified. Duplicate disbursements are not double-counted.",
+      "status": "qualified",
+      "evidence": ["src/graph.ts", "test/core.test.ts"]
+    },
+    {
+      "id": "F07",
+      "name": "Reconciliation",
+      "acceptance": "Comparisons name basis and period. Different bases are not missing money. Anomalies stay investigation leads.",
+      "status": "qualified",
+      "evidence": ["src/reconcile.ts", "test/server.test.ts"]
+    },
+    {
+      "id": "F08",
+      "name": "Cryptographic ledger",
+      "acceptance": "Ed25519 domain separation, Merkle inclusion and consistency, and a second verifier that does not open the database.",
+      "status": "qualified",
+      "evidence": ["src/merkle.ts", "src/sign.ts", "verifier/vfl_verify.py", "docs/engineering/LEDGER.md"]
+    },
+    {
+      "id": "F09",
+      "name": "Witnesses and optional anchors",
+      "acceptance": "Witness checks bind ledger, sequence, size, root, and profile. A chain adapter is optional.",
+      "status": "partial",
+      "evidence": ["src/witness.ts", "docs/adr/0004-chain-anchor-is-optional-and-absent.md"]
+    },
+    {
+      "id": "F10",
+      "name": "Public application",
+      "acceptance": "Every workspace performs a real action. Figures come from records or are labeled synthetic. Desktop and mobile layouts were exercised.",
+      "status": "qualified",
+      "evidence": ["evidence/browser/campaign.json", "src/render.ts"]
+    },
+    {
+      "id": "F11",
+      "name": "Native ledger profile",
+      "acceptance": "Synthetic institution with revenue, funds, procurement, partial payment, refund, reversal, transfer, reconciliation, and period close. No funds transmitted.",
+      "status": "qualified",
+      "evidence": ["src/harbor.ts", "test/core.test.ts"]
+    },
+    {
+      "id": "F12",
+      "name": "Formal mathematics",
+      "acceptance": "Lean model builds, invalid fixtures fail the checker, and refinesImplementation stays false.",
+      "status": "qualified",
+      "evidence": ["formal/claims.json", "docs/engineering/LEDGER.md"]
+    },
+    {
+      "id": "F13",
+      "name": "Riemann and cryptographic research",
+      "acceptance": "Experiments have dispositions. Zeta is not entropy. Hybrid signatures and compression are not activated. No new Riemann cipher.",
+      "status": "partial",
+      "evidence": ["evidence/research/H-ZETA-ENTROPY.json", "evidence/research/H-COMPRESS-1.json", "evidence/research/H-PQ-CHECKPOINT.json"]
+    },
+    {
+      "id": "F14",
+      "name": "Adversarial qualification",
+      "acceptance": "Synthetic mutation, replay, unauthorized approval, truncation, and bad signatures are rejected.",
+      "status": "qualified",
+      "evidence": ["src/adversary.ts", "evidence/browser/campaign.json"]
+    },
+    {
+      "id": "F15",
+      "name": "Deployment and operational security",
+      "acceptance": "PostgreSQL atomicity, restart, backup restore, and least privilege on 127.0.0.1:5436. Public process has no signing key.",
+      "status": "partial",
+      "evidence": ["test/pg.test.ts", "docker-compose.yml", "docs/OPERATOR.md"]
+    },
+    {
+      "id": "F16",
+      "name": "Comprehensive acceptance",
+      "acceptance": "Real-source sample, synthetic accounting, cryptographic checks, Postgres qualification, browser journeys, and research runs.",
+      "status": "partial",
+      "evidence": ["docs/engineering/LEDGER.md", "docs/engineering/COMPLETION_MATRIX.json"]
+    },
+    {
+      "id": "F17",
+      "name": "Engineering closure",
+      "acceptance": "Evidence, gaps, and external blockers are written. Closure is not a certification.",
+      "status": "partial",
+      "evidence": ["docs/engineering/CLOSURE.md"]
+    }
+  ]
+}

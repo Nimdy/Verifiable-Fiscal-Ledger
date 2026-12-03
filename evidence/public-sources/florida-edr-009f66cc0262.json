@@ -1,0 +1,27 @@
+{
+  "schema": "vfl-source-observation-v1",
+  "id": "009f66cc02629791d5cfdb604b7b3b648ee13b09724cf3cb87682904a7507e8e",
+  "publisher": "Florida Office of Economic and Demographic Research",
+  "origin": "https://edr.state.fl.us/Content/local-government/data/revenues-expenditures/",
+  "datasetId": "florida-edr",
+  "retrievedAt": "2026-12-03T02:04:06.364Z",
+  "period": null,
+  "request": {},
+  "pagination": {
+    "page": 1,
+    "pageSize": null,
+    "totalCount": null,
+    "fetchedCount": 0
+  },
+  "sourceVersion": null,
+  "contentSha256": "009f66cc02629791d5cfdb604b7b3b648ee13b09724cf3cb87682904a7507e8e",
+  "byteLength": 20828,
+  "parserVersion": "vfl-ingest-1",
+  "mappingVersion": "html-landing-v1",
+  "status": "unavailable",
+  "recordCount": 0,
+  "rejectedCount": 0,
+  "coverageGap": "The public page is HTML and describes a download interface. No stable bulk file URL was identified from this response.",
+  "publication": "public",
+  "mode": "observer"
+}

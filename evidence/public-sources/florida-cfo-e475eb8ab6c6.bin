@@ -1,0 +1,619 @@
+ <!DOCTYPE html> <html lang="en" > <head> <meta charset="utf-8" /> <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes"> <title>
+	Transparency | Florida Department of Financial Services | MyFloridaCFO.com
+</title> <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" /> <!--Google Tag (MPT 3/15/23)--> <script defer>
+        (function (w, d, s, l, i) {
+            w[l] = w[l] || []; w[l].push({
+                'gtm.start':
+                    new Date().getTime(), event: 'gtm.js'
+            }); var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-MPDK8ZC');</script> <!-- End Google Tag Manager --> <link href="/ResourcePackages/Bootstrap5/assets/dist/css/main.min.css?package=Bootstrap5" rel="stylesheet" type="text/css" /><link href="/ResourcePackages/FLDFS/css/FLDFS.min.css" rel="stylesheet" type="text/css" /><link href="/ResourcePackages/FLDFS/css/CardExt.min.css?v2" rel="stylesheet" type="text/css" /><link href="/ResourcePackages/FLDFS/css/MiniCSS.css" rel="stylesheet" type="text/css" /><link href="/ResourcePackages/FLDFS/css/FLDFS-Icons.min.css" rel="stylesheet" type="text/css" /><link href="/ResourcePackages/FLDFS/css/FLDFS-Fonts.css?v3" rel="stylesheet" type="text/css" /><link href="/ResourcePackages/FontAwesome/css/all.min.css" rel="stylesheet" type="text/css" />  <meta property="og:title" content="Transparency | Florida Department of Financial Services | MyFloridaCFO.com" /><meta property="og:description" content="Transparency promotes accountability. Our goal is to provide Floridians means to scrutinize state budgets, payments, and contracts, and hold their government accountable for how every dollar is spent." /><meta property="og:url" content="" /><meta property="og:type" content="website" /><meta property="og:site_name" content="FLDFS" /><style type="text/css" media="all">.grid {
+	display:grid;
+}
+
+.block {
+	display:block;
+}
+
+.block.centered {
+	display:block;
+	margin:0 auto;
+	text-align:center;
+}
+
+ul.top-bull, .top-bull ul {
+	list-style-type: none; /* Hide default */
+	padding-left: 20px;
+}
+
+.top-bull li {
+	position: relative;
+	padding-left: 15px; /* Space for custom bullet */
+}
+
+.top-bull li::before {
+	content: "\2022";
+	position: absolute;
+	left: 0;
+	top: 0; /* Stays at top */
+	font-size: 1.5rem;
+	line-height: .75;
+}
+
+.top-bull li li::before {
+	content: "\25E6";
+}
+
+.top-bull li li li::before {
+	content: "\25AA";
+}
+
+.top-bull li li li li::before {
+	content: "\25AB";
+	font-size: 1rem;
+}
+
+/*SET GRID TRACKS*/
+.grid-6x2 {
+	grid-template-columns: repeat(6 minmax(200px, 1fr));
+}
+
+.grid-5x2 {
+	grid-template-columns: repeat(5 minmax(200px, 1fr));
+}
+
+.grid-4x3 {
+	grid-template-columns: repeat(4 minmax(200px, 1fr));
+}
+
+.grid-3x4 {
+	grid-template-columns: repeat(3 minmax(200px, 1fr));
+}
+
+.grid-2x6 {
+	grid-template-columns: repeat(2 minmax(200px, 1fr));
+}
+
+.HTML5-ELM, .HTML5-BANNER {
+ width: 100%;
+ position: relative;
+ margin-bottom:.5rem;
+}
+
+.HTML5-ELM a, .HTML5-BANNER a{
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	position: absolute;
+	z-index: 1;
+}
+
+.BANNER a, a.BANNER {
+	border: .25rem solid transparent;
+}
+
+.grid-repeat {
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.square {aspect-ratio: 1 / 1}
+.contained {
+    background-size: contain;
+    background-position: center;
+}
+
+.covered {
+    background-size: cover;
+    background-position: center;
+}
+
+.center {
+	text-align: center;
+	margin: 0 auto;
+}
+
+.sticky-centered {
+    position: sticky;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 100;
+}
+
+/*MODALS*/
+
+.modal-wrap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100vw;
+    z-index: 99;
+}
+
+.modal-backblur {
+    background-color: rgba(0,0,0,.75);
+}
+
+.modal-closer {
+    display:flex;
+    gap:.25rem;
+    padding:.25rem;
+    align-items:center;
+}
+
+.modal-closer:hover, .modal-closer:focus {
+    background-color:#fff;
+    color:#000;
+}
+
+.sfEditMode #dynamicmodal, .rdContent #dynamicmodal {
+display:none!important;
+}
+
+.sfAuthorMessage {
+display:none;
+}
+
+.rdContent .sfAuthorMessage {
+display:block;
+}</style><link href="/ResourcePackages/FLDFS/css/FLDFS-Fonts.css" media="all" rel="stylesheet" type="text/css" /><style type="text/css" media="all">.pink {background-color:pink}</style><meta name="Generator" content="Sitefinity 15.4.8622.0 DX" /><meta name="description" content="Transparency promotes accountability. Our goal is to provide Floridians means to scrutinize state budgets, payments, and contracts, and hold their government accountable for how every dollar is spent." /></head> <body> <!-- Google Tag Manager (noscript) --> <noscript> <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MPDK8ZC"
+                height="0" width="0" style="display:none;visibility:hidden"></iframe> </noscript> <!-- End Google Tag Manager (noscript) --> <script src="https://code.jquery.com/jquery-3.7.1.min.js" type="text/javascript"></script><script src="https://code.jquery.com/jquery-migrate-3.5.2.min.js" type="text/javascript"></script><script src="/ResourcePackages/Bootstrap5/assets/dist/js/popper.min.js" type="text/javascript"></script><script src="/ResourcePackages/Bootstrap5/assets/dist/js/bootstrap.min.js" type="text/javascript"></script> <div id="truebody"> <!-- ADA Skip Button--><a href="#MainContent" id="skip-link" tabindex="1">Skip To Main Content</a> <header>
+<div id="Header_TFA6246D5009_Col00" class="sf_colsIn supernav" data-sf-element="Container" data-placeholder-label="Supernav">
+<div class="CFOSeal mobile-hide" >
+    <div ><a href="/"><img src="/sitefinity-images/default-source/default-album/cfo-ingoglia-seal.png" loading="lazy" title="CFO Ingoglia Seal" alt="Official Seal of CFO Blaise Ingoglia" /></a></div>    
+</div>
+<div >
+    <div ><div class="super-menu revcol"><div class="text-logo"><a class="navbar-brand" href="/about/meet-the-cfo"><span style="font-size:1.05rem;">Meet Your Chief&nbsp;Financial&nbsp;Officer</span><br /><strong>Blaise Ingoglia</strong></a>
+ </div><div class="socials"><a href="/news/pressreleases"><em class="far fa-newspaper" title="Press Releases"></em></a> <a href="/search/search"><em class="fas fa-search" title="Search"></em></a>
+ </div><div id="google_translate_element" style="margin-left:10px;"></div></div></div>    
+</div><div id="Header_TFA6246D5010_Col00" class="sf_colsIn nav-bar" data-sf-element="Container" data-placeholder-label="Navigation">
+<nav class="navbar-expand-lg" id="top-menu">
+        <a class="navbar-brand HN" href="/transparency" data-sf-ec-immutable="">Transparency</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><em class="fas fa-bars" style="color:#fff;"></em></button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav">
+                            <li class="nav-item"><a class="nav-link" href="/about/about-dfs">About</a></li>
+                    <li class="nav-item dropdown">
+                                <a class="nav-link" data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">
+Divisions &amp; Offices<i class="fa-solid fa-caret-down"alt="Down Arrow"aria-label="Down Arrow"></i>                                </a>
+
+                        <div class="dropdown-menu">
+                                <span class="h6">Divisions</span>
+                                        <a class="dropdown-item" href="/division/aa/home">Accounting &amp; Auditing</a>
+                                        <a class="dropdown-item" href="/division/administration/home">Administration</a>
+                                        <a class="dropdown-item" href="/division/consumers/home">Consumer Services</a>
+                                        <a class="dropdown-item" href="/division/cid/home">Criminal Investigations Division</a>
+                                        <a class="dropdown-item" href="/division/funeralcemetery/home">Funeral, Cemetery, And Consumer Services</a>
+                                        <a class="dropdown-item" href="/division/agents/home">Insurance Agent &amp; Agency Services</a>
+                                        <a class="dropdown-item" href="/division/receiver/home">Rehab &amp; Liquidation</a>
+                                        <a class="dropdown-item" href="/division/risk/home">Risk Management</a>
+                                        <a class="dropdown-item" href="/division/sfm/home">State Fire Marshal</a>
+                                        <a class="dropdown-item" href="/division/treasury/home">Treasury</a>
+                                        <a class="dropdown-item" href="https://claimyourcashfl.gov">Unclaimed Property</a>
+                                        <a class="dropdown-item" href="/division/wc/home">Workers&#39; Compensation</a>
+                                <span class="h6">Offices</span>
+                                        <a class="dropdown-item" href="/division/generalcounsel/home">General Counsel</a>
+                                        <a class="dropdown-item" href="/division/oig/home">Inspector General</a>
+                                        <a class="dropdown-item" href="/division/ica/home">Insurance Consumer Advocate</a>
+                                <span class="h6">Financial Services Commission</span>
+                                        <a class="dropdown-item" href="https://floir.gov/">Office of Insurance Regulation</a>
+                                        <a class="dropdown-item" href="https://flofr.gov/">Office of Financial Regulation</a>
+                        </div>
+                    </li>
+                            <li class="nav-item"><a class="nav-link" href="/ask-fldfs">Contact</a></li>
+                            <li class="nav-item"><a class="nav-link" href="/news">News</a></li>
+                            <li class="nav-item"><a class="nav-link" href="/sitemap">Site Map</a></li>
+                    </ul>
+    </div>
+</nav>
+</div>
+
+</div>
+
+
+</header> <main id="MainContent"> <div> 
+
+<div class="sf-edit-only container">
+                <div>
+                    <h1 class="sr-only">Our Transparency Mission</h1>
+                    <p class="sr-only">#OLDTEMPLATETOREPLACE</p>
+                </div>
+</div>
+
+<div class="sf-edit-only container">
+</div>
+ </div> <!-- MOVE THINGS HERE --> <div> 
+
+<hero>
+    <div style="background: url( /sitefinity-images/default-source/transparency/capitol-focus-pan2.jpg ) center center; background-size:cover">
+        <div class="container text-box">
+        <h2 class="h-1">Our Transparency Mission</h2>
+        <p>Transparency promotes accountability. Our goal is to provide a website that allows Floridians to scrutinize state budgets, payments, and contracts, and hold their government accountable for how every dollar is spent.</p>
+        </div>
+    </div>
+</hero><div id="MainContent_T2563E9C8013_Col00" class="sf_colsIn container" data-sf-element="Container" data-placeholder-label="Main Content"><div id="MainContent_C059_Col00" class="sf_colsIn" data-sf-element="Container" data-placeholder-label="Full Width Container"><div class="row" data-sf-element="Row">
+    <div id="MainContent_C049_Col00" class="sf_colsIn col-lg-3" data-sf-element="Column 1" data-placeholder-label="Column 1">
+    <div class="cards full-height mb-3">
+            <card-wrapper class="full-height flat-card grid-sm">
+                <card-base class="default-card">
+                        <div>
+                                <img loading="lazy" class="card-img-top" src="/sitefinity-images/default-source/assets/gifts-grants.png" title="gifts-grants" alt="Report Foreign gift, donation, or grant" />
+                        </div>
+                            <card-body class="custom-card card-body">
+                                <div>
+                                                                            <card-text>
+                                            <p style="margin-top:0">Report interest, contract, gift, grant, donation or other foreign disclosures</p>
+                                        </card-text>
+                                </div>
+                                    <div><a class="btn" target="" href="https://app.smartsheet.com/b/form/58dc4cd01f9c4e21bc43e5181315ecb4" title="">Report Foreign Disclosures </a></div>
+                            </card-body>
+                </card-base>
+            </card-wrapper>
+    </div>
+
+
+    </div>
+     <div id="MainContent_C049_Col01" class="sf_colsIn col-lg-3" data-sf-element="Column 2" data-placeholder-label="Column 2">
+    <div class="cards full-height mb-3">
+            <card-wrapper class="full-height flat-card grid-sm">
+                <card-base class="default-card">
+                        <div>
+                                <img loading="lazy" class="card-img-top" src="/sitefinity-images/default-source/transparency/contractseb45cfabdfbc4ab4bdd5398fdc3425b0.jpg" title="contracts" alt="contracts" />
+                        </div>
+                            <card-body class="custom-card card-body">
+                                <div>
+                                                                            <card-text>
+                                            <p style="margin-top:0">Florida Accountability Contract Tracking System</p>
+                                        </card-text>
+                                </div>
+                                    <div><a class="btn" target="" href="https://facts.fldfs.com/Search/ContractSearch.aspx" title="">Contracts </a></div>
+                            </card-body>
+                </card-base>
+            </card-wrapper>
+    </div>
+
+
+    </div>
+     <div id="MainContent_C049_Col02" class="sf_colsIn col-lg-3" data-sf-element="Column 3" data-placeholder-label="Column 3">
+    <div class="cards full-height mb-3">
+            <card-wrapper class="full-height flat-card grid-sm">
+                <card-base class="default-card">
+                        <div>
+                                <img loading="lazy" class="card-img-top" src="/sitefinity-images/default-source/transparency/quasi-spending.jpg" title="quasi-spending" alt="quasi-spending" />
+                        </div>
+                            <card-body class="custom-card card-body">
+                                <div>
+                                                                            <card-text>
+                                            <p style="margin-top:0">Local government reporting</p>
+                                        </card-text>
+                                </div>
+                                    <div><a class="btn" target="" href="https://logerx.myfloridacfo.gov/LogerX/PublicReportsMenu" title="">Financial Reports </a></div>
+                            </card-body>
+                </card-base>
+            </card-wrapper>
+    </div>
+
+
+    </div>
+     <div id="MainContent_C049_Col03" class="sf_colsIn col-lg-3" data-sf-element="Column 4" data-placeholder-label="Column 4">
+    <div class="cards full-height mb-3">
+            <card-wrapper class="full-height flat-card grid-sm">
+                <card-base class="default-card">
+                        <div>
+                                <img loading="lazy" class="card-img-top" src="/sitefinity-images/default-source/transparency/payments.jpg" title="payments" alt="payments" />
+                        </div>
+                            <card-body class="custom-card card-body">
+                                <div>
+                                                                            <card-text>
+                                            <p style="margin-top:0">State payments by type</p>
+                                        </card-text>
+                                </div>
+                                    <div><a class="btn" target="" href="https://fs.fldfs.com/dispub2/cvphsrch.htm" title="">Payments </a></div>
+                            </card-body>
+                </card-base>
+            </card-wrapper>
+    </div>
+
+
+    </div>
+</div>
+<div class="row" data-sf-element="Row">
+    <div id="MainContent_C050_Col00" class="sf_colsIn col-lg-3" data-sf-element="Column 1" data-placeholder-label="Column 1">
+    <div class="cards full-height mb-3">
+            <card-wrapper class="full-height flat-card grid-sm">
+                <card-base class="default-card">
+                        <div>
+                                <img loading="lazy" class="card-img-top" src="/sitefinity-images/default-source/transparency/financials.jpg" title="financials" alt="financials" />
+                        </div>
+                            <card-body class="custom-card card-body">
+                                <div>
+                                                                            <card-text>
+                                            <p style="margin-top:0">State financial reports, grant expenditures, Component Units, Public-Private Partnerships, and Florida Fiscal Portal</p>
+                                        </card-text>
+                                </div>
+                                    <div><a class="btn" target="" href="/transparency/state-financial-reports" title="">State Financial Reports </a></div>
+                            </card-body>
+                </card-base>
+            </card-wrapper>
+    </div>
+
+
+    </div>
+     <div id="MainContent_C050_Col01" class="sf_colsIn col-lg-3" data-sf-element="Column 2" data-placeholder-label="Column 2">
+    <div class="cards full-height mb-3">
+            <card-wrapper class="full-height flat-card grid-sm">
+                <card-base class="default-card">
+                        <div>
+                                <img loading="lazy" class="card-img-top" src="/sitefinity-images/default-source/transparency/employee-data.jpg" title="employee-data" alt="employee-data" />
+                        </div>
+                            <card-body class="custom-card card-body">
+                                <div>
+                                                                            <card-text>
+                                            <p style="margin-top:0">State employees' salaries and regulations</p>
+                                        </card-text>
+                                </div>
+                                    <div><a class="btn" target="" href="https://www.floridahasarighttoknow.myflorida.com/" title="">Employee Data </a></div>
+                            </card-body>
+                </card-base>
+            </card-wrapper>
+    </div>
+
+
+    </div>
+     <div id="MainContent_C050_Col02" class="sf_colsIn col-lg-3" data-sf-element="Column 3" data-placeholder-label="Column 3">
+    <div class="cards full-height mb-3">
+            <card-wrapper class="full-height flat-card grid-sm">
+                <card-base class="default-card">
+                        <div>
+                                <img loading="lazy" class="card-img-top" src="/sitefinity-images/default-source/transparency/economic-incentives.jpg" title="economic-incentives" alt="economic-incentives" />
+                        </div>
+                            <card-body class="custom-card card-body">
+                                <div>
+                                                                            <card-text>
+                                            <p style="margin-top:0">Competitive state incentives for job creation and retention</p>
+                                        </card-text>
+                                </div>
+                                    <div><a class="btn" target="" href="/transparency/economic-incentives" title="">Economic Incentives </a></div>
+                            </card-body>
+                </card-base>
+            </card-wrapper>
+    </div>
+
+
+    </div>
+     <div id="MainContent_C050_Col03" class="sf_colsIn col-lg-3" data-sf-element="Column 4" data-placeholder-label="Column 4">
+    <div class="cards full-height mb-3">
+            <card-wrapper class="full-height flat-card grid-sm">
+                <card-base class="default-card">
+                        <div>
+                                <img loading="lazy" class="card-img-top" src="/sitefinity-images/default-source/transparency/get-info.jpg" title="get-info" alt="get-info" />
+                        </div>
+                            <card-body class="custom-card card-body">
+                                <div>
+                                                                            <card-text>
+                                            <p style="margin-top:0">Elected Officials and Florida law</p>
+                                        </card-text>
+                                </div>
+                                    <div><a class="btn" target="" href="/transparency/state-government-info" title="">General Information </a></div>
+                            </card-body>
+                </card-base>
+            </card-wrapper>
+    </div>
+
+
+    </div>
+</div>
+<div class="row" data-sf-element="Row">
+    <div id="MainContent_C053_Col00" class="sf_colsIn col-lg-3" data-sf-element="Column 1" data-placeholder-label="Column 1">
+    <div class="cards full-height mb-3">
+            <card-wrapper class="full-height flat-card grid-sm">
+                <card-base class="default-card">
+                        <div>
+                                <img loading="lazy" class="card-img-top" src="/sitefinity-images/default-source/transparency/waste.jpg" title="waste" alt="waste" />
+                        </div>
+                            <card-body class="custom-card card-body">
+                                <div>
+                                                                            <card-text>
+                                            <p style="margin-top:0">Making State Government Run More Efficiently</p>
+                                        </card-text>
+                                </div>
+                                    <div><a class="btn" target="" href="https://www.getleanflorida.gov/" title="">Report Fraud/Waste </a></div>
+                            </card-body>
+                </card-base>
+            </card-wrapper>
+    </div>
+
+
+    </div>
+     <div id="MainContent_C053_Col01" class="sf_colsIn col-lg-3" data-sf-element="Column 2" data-placeholder-label="Column 2">
+    </div>
+     <div id="MainContent_C053_Col02" class="sf_colsIn col-lg-3" data-sf-element="Column 3" data-placeholder-label="Column 3">
+    </div>
+     <div id="MainContent_C053_Col03" class="sf_colsIn col-lg-3" data-sf-element="Column 4" data-placeholder-label="Column 4">
+    </div>
+</div>
+
+</div>
+
+</div>
+ </div> <div> 
+
+<div class="my-4" >
+    <div ></div>    
+</div> </div> <div>
+<div id="BottomBar_C056_Col00" class="sf_colsIn bg-lightgrey p-4" data-sf-element="Container" data-placeholder-label="Gray Box">
+<div >
+    <div ><div class="h4" style="text-align:center;"><strong>Need Help Finding Information?</strong> Send us an <a href="mailto:Transparency@myfloridacfo.com">email</a>.</div></div>    
+</div>
+</div>
+</div> </main> 
+ <button id="scrolltotop" title="Go to top" onclick="topFunction()"><em class="fas fa-chevron-up"></em></button> </div> <footer class="footer"> 
+<div class="row px-5 footer-cols" data-sf-element="Row">
+    <div id="CphFooter_TFA6246D5004_Col00" class="sf_colsIn col-md-4 col-sm col-12 col" data-sf-element="Column 1" data-placeholder-label="Column 1">
+<div >
+    <div ><div class="h-3">FLORIDA DEPARTMENT OF FINANCIAL SERVICES</div><p class="mb10">Our department manages the financial responsibilities for the State of Florida. </p><p><a target="_blank" style="text-decoration:underline;color:#fff;" href="https://www.google.com/maps/place/J.+Edwin+Larson+Building,+200+E+Gaines+St,+Tallahassee,+FL+32301/@30.4351414,-84.2801365,17z/data=!3m1!4b1!4m5!3m4!1s0x88ecf5657b200879:0x7877e3b57a76058d!8m2!3d30.4351414!4d-84.2801365" data-sf-ec-immutable=""><em class="fa fa-location-arrow"></em>&nbsp;200 East Gaines Street, Tallahassee, FL 32399</a></p><p>Send Us a Message: <a style="text-decoration:underline;color:#fff;" href="https://myfloridacfo.com/askFLDFS/" data-sf-ec-immutable="">ASK FLDFS</a></p><!-- <p><em class="fa fa-phone"></em><a href="tel:877-693-5236">&nbsp;1-877-MY-FL-CFO</a> (1-877-693-5236)
+<p>&nbsp;</p>
+<p><strong>Monday - Friday</strong></p>
+<ul class="list" style="margin-top:0px;font-size:13px;color:#cccccc;">
+    <li><strong>Insurance Assistance</strong> available 9:00 AM - 3:00 PM</li>
+    <li><strong>Insurance Agent &amp; Agency Licensing </strong> available 8:00 AM - 4:45 PM</li>
+    <li>To avoid hold times, please visit the <a href="https://www.myfloridacfo.com/Division/Consumers/"><span style="text-decoration:underline;">Division of Consumer Services</span></a></li>
+</ul> --></div>    
+</div>
+    </div>
+     <div id="CphFooter_TFA6246D5004_Col01" class="sf_colsIn col-md-2 col-sm col-6 col" data-sf-element="Column 2" data-placeholder-label="Column 2">
+<div >
+    <div ><div class="h-3">MOST POPULAR</div><ul><li><a href="/fraudfreeflorida">Fraud Free Florida</a></li><li><a href="/Division/Consumers/storm/" data-sf-ec-immutable="">Prepare Florida</a></li><li><a href="https://claimyourcashfl.gov/" data-sf-ec-immutable="">Unclaimed Property</a></li><li><a href="/Division/Consumers/needourhelp" data-sf-ec-immutable="">Consumer Helpline</a></li><li><a href="/news/pressreleases" data-sf-ec-immutable="">Press Releases</a></li><li><a href="/publicrecords">Public Records Request</a></li><li><a href="/sitemap">My Florida CFO Site Map</a></li></ul></div>    
+</div>
+    </div>
+     <div id="CphFooter_TFA6246D5004_Col02" class="sf_colsIn col-md-3 col-sm col-6" data-sf-element="Column 3" data-placeholder-label="Column 3">
+<div >
+    <div ><div class="h-3">EMPLOYEE RESOURCES</div><ul><li><a href="https://jobs.myflorida.com/go/Department-of-Financial-Services/2815400/">Search Career Opportunities</a></li><li><a href="https://apps.fldfs.com/EIC/EmployeeInfoCenter/">Employee' Information Center</a></li><li><a href="/deferredcomp">Florida Deferred Compensation</a></li><li><a href="/dfsemployee">Employee Emergency Notifications</a></li></ul></div>    
+</div>
+    </div>
+     <div id="CphFooter_TFA6246D5004_Col03" class="sf_colsIn col-md-3 col-sm col-12 col" data-sf-element="Column 4" data-placeholder-label="Column 4">
+    </div>
+</div>
+
+<div >
+    <div ><div class="nav-footer"><ul><li><a target="_blank" href="/lrpp-redirect">Long-Range Program</a></li><li><a href="/rulemaking-regulatory-plans">Rule Making Regulatory Plans</a></li><li><a href="/required">Legal Notices/Accessibility</a></li><li><a href="/required/privacy">Privacy Policy</a></li></ul></div><div class="social-footer"><p class="text-center">Copyright&nbsp;<span id="CopyYear">&nbsp;</span>&nbsp;Florida Department of Financial Services</p><ul><li><a href="https://www.facebook.com/FLDFS" data-sf-ec-immutable=""><em class="fab fa-facebook-f" title="Facebook Icon" style="padding:0 .18rem 0 .11rem;" aria-label="Florida Department of Financial Services Facebook Page"></em></a></li><li><a href="https://twitter.com/FLDFS" data-sf-ec-immutable=""><em class="fa-brands fa-x-twitter" title="X formerly known as Twitter Icon" aria-label="Florida Department of Financial Services Twitter Account"></em></a> </li><li><a href="/ask-fldfs"><em class="fas fa-envelope" title="E-Mail Icon" aria-label="Contacts The Florida Department of Financial Services"></em></a> </li></ul></div></div>    
+</div>
+
+
+
+
+
+
+
+ <script type="text/javascript">
+            const httpcollection = document.getElementsByTagName("a");
+            for (let i = 0; i < httpcollection.length; i++) {
+                let http = httpcollection[i].outerHTML;
+                if (http.includes("http://www.myfloridacfo.com")) {
+                    let wwwhttps = http.replace("http://www.myfloridacfo.com", "https://myfloridacfo.com");
+                    httpcollection[i].outerHTML = wwwhttps;
+                } else if (http.includes("https://www.myfloridacfo.com")) {
+                    let www = http.replace("https://www.myfloridacfo.com", "https://myfloridacfo.com");
+                    httpcollection[i].outerHTML = www;
+                } else if (http.includes("http://myfloridacfo.com")) {
+                    let https = http.replace("http:", "https:");
+                    httpcollection[i].outerHTML = https;
+                }
+            }
+
+            const linkcollect = document.getElementsByTagName("link");
+            for (let i = 0; i < linkcollect.length; i++) {
+                let link = linkcollect[i].outerHTML;
+                if (link.includes("http://www.myfloridacfo.com")) {
+                    let wwwhttps = link.replace("http://www.myfloridacfo.com", "https://myfloridacfo.com");
+                    linkcollect[i].outerHTML = wwwhttps;
+                } else if (link.includes("https://www.myfloridacfo.com")) {
+                    let www = link.replace("https://www.myfloridacfo.com", "https://myfloridacfo.com");
+                    linkcollection[i].outerHTML = www;
+                } else if (link.includes("http://myfloridacfo.com")) {
+                    let https = link.replace("http:", "https:");
+                    linkcollect[i].outerHTML = https;
+                }
+            }
+
+            const imgcollect = document.getElementsByTagName("img");
+            for (let i = 0; i < imgcollect.length; i++) {
+                let img = imgcollect[i].outerHTML;
+                if (img.includes("http://www.myfloridacfo.com")) {
+                    let wwwhttps = img.replace("http://www.myfloridacfo.com", "https://myfloridacfo.com");
+                    imgcollect[i].outerHTML = wwwhttps;
+                } else if (img.includes("https://www.myfloridacfo.com")) {
+                    let www = img.replace("https://www.myfloridacfo.com", "https://myfloridacfo.com");
+                    imgcollect[i].outerHTML = www;
+                } else if (img.includes("http://myfloridacfo.com")) {
+                    let https = img.replace("http:", "https:");
+                    imgcollect[i].outerHTML = https;
+                }
+            }
+        </script> </footer> <script src="/ResourcePackages/FLDFS/js/CollapsePanels5.js" type="text/javascript"></script><script src="/ResourcePackages/FLDFS/js/ScrollToTop.js" type="text/javascript"></script>     <!-- Google Translate Scripts--> <script nonce="rAnd0m" defer type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script> <script nonce="rAnd0m" defer type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({ pageLanguage: 'en' }, 'google_translate_element');
+        }
+    </script> <script nonce="rAnd0m" async src="https://siteimproveanalytics.com/js/siteanalyze_6296374.js"></script> <script type="text/javascript">
+        if (window.location.pathname.includes("/Action/Edit/")) {
+            // Load your CSS file
+            const link = document.createElement("link");
+            link.rel = "stylesheet";
+            link.href = "/ResourcePackages/Admin/editor-custom.css";
+            document.head.appendChild(link);
+            console.log("PathJS is running")
+        }
+    </script> <script type="application/json" id="PersonalizationTracker">
+	{"IsPagePersonalizationTarget":false,"IsUrlPersonalizationTarget":false,"PageId":"4311b65d-49dd-4ff9-8393-6e95d46edb9b"}
+</script><script type="text/javascript" src="/WebResource.axd?d=NjxTqR2bqTw1rewxxlkHPrr65EvZZkC0v2T_Ete9pTEyhNAhLfpzxVj3LAEV2xMr8awpn2jpgHwfSLURkjfzPftVpBMOatjX_sGdkh0GCZk8kj8IaqvKyyrMdrqjLZg1bcW62Ey7DlZnjg5zLJszwKqJkV7vKHyTmugqHPA1cFiks0GJCLpUbznuf2bD9j0ov8QRu_7lH6hm41nfA2KpvAlPui4QuVnfGjj1_1wQJiU1&amp;t=639013727760000000">
+
+</script><script type="text/javascript">
+    (function ($) {
+
+        function fixSchedulerAccessibility() {
+            $('[data-sf-role="scheduler"]').each(function () {
+
+                var scheduler = $(this).data("kendoScheduler");
+
+                if (!scheduler) {
+                    return;
+                }
+
+                $(this).find('.k-event[role="button"]').each(function () {
+                    $(this)
+                        .removeAttr('role')
+                        .removeAttr('aria-label');
+                });
+            });
+        }
+
+        fixSchedulerAccessibility();
+
+        // Catch Sitefinity/Kendo rendering the Scheduler after this script runs.
+        var observer = new MutationObserver(function () {
+            fixSchedulerAccessibility();
+        });
+
+        $('[data-sf-role="scheduler-wrapper"]').each(function () {
+            observer.observe(this, {
+                childList: true,
+                subtree: true
+            });
+        });
+
+    })(jQuery);
+</script><script type="text/javascript">
+const d = new Date();
+console.log(d);
+let year = d.getFullYear();
+console.log(year);
+document.getElementById("CopyYear").innerHTML = year;
+</script><script type="text/javascript">
+if (document.querySelector('#dynamicmodal')) {
+    console.log('Dynamic Modal Exists');
+    const script = document.createElement("script");
+    script.src = "/ResourcePackages/FLDFS/js/GlobalModalCode.js";
+    document.body.appendChild(script);
+};
+</script><script type="text/javascript">
+const elements = document.getElementsByClassName('busted');
+var busted = Array.from(elements)
+console.log(busted)
+busted.forEach(link => {
+    const linkID = link.dataset.url;
+    link.setAttribute('href', linkID);
+});
+
+const busts = document.getElementsByClassName('busted-imgs');
+var bustedimgs = Array.from(busts)
+console.log(bustedimgs)
+
+bustedimgs.forEach(img => {
+    const imgid = img.dataset.url;
+    img.setAttribute('src', imgid);
+});
+</script> </body> </html>

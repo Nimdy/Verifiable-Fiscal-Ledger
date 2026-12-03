@@ -1,0 +1,31 @@
+{
+  "schema": "vfl-source-observation-v1",
+  "id": "0ca560914dddf89c1f6550925541405eac3a8ae36f28218bec4e099a14cdfd53",
+  "publisher": "U.S. Department of the Treasury, Fiscal Data",
+  "origin": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?sort=-record_date&page[number]=1&page[size]=2",
+  "datasetId": "treasury-debt-to-the-penny",
+  "retrievedAt": "2026-12-03T02:04:06.364Z",
+  "period": null,
+  "request": {
+    "page[number]": "1",
+    "page[size]": "2",
+    "sort": "-record_date"
+  },
+  "pagination": {
+    "page": 1,
+    "pageSize": 2,
+    "totalCount": 8445,
+    "fetchedCount": 2
+  },
+  "sourceVersion": "v2",
+  "contentSha256": "0ca560914dddf89c1f6550925541405eac3a8ae36f28218bec4e099a14cdfd53",
+  "byteLength": 2136,
+  "parserVersion": "vfl-ingest-1",
+  "mappingVersion": "treasury-debt-v1",
+  "status": "partial",
+  "recordCount": 6,
+  "rejectedCount": 0,
+  "coverageGap": "fetched 2 of 8445 source rows on this page. Field names inside meta labels and format samples are not amounts. The response is not the whole dataset. Amounts are source-reported stocks, not expenditures.",
+  "publication": "public",
+  "mode": "observer"
+}
