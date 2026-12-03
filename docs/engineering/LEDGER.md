@@ -21,8 +21,16 @@ Commands below were run in `/home/nimda/projects/Verifiable-Fiscal-Ledger` on th
 | `npx tsx scripts/bench.ts` | 1000 journals in 48 ms, 5000 journals in 176 ms, root length 32 bytes |
 | `node scripts/browser-campaign.mjs` | `browser campaign passed steps=47` at 1280×800 and 390×844 |
 
-OCDS schema pages for 1.1 and `latest` returned HTTP 200 `text/html` when requested on 2026-12-03. No mapper was built.
+OCDS schema pages for 1.1 and `latest` returned HTTP 200 `text/html` when requested on 2026-12-03. The baseline tree did not map releases. Phase II adds a partial projection for the frozen award set only.
 
-## Not run
+## Not run for the baseline
 
-No chain client was started. Compose was not the runner for the PostgreSQL test. A second host was not installed. The full Debt to the Penny series (8445 rows) was not downloaded. Privacy-proof systems were not executed because they are not implemented.
+No chain client was started for the baseline commits. Compose was not the runner for the PostgreSQL test. A second host was not installed. The full Debt to the Penny series (8445 rows) was not downloaded. Privacy-proof systems were not executed because they are not implemented.
+
+## Phase II
+
+`npx tsx scripts/qualify-phase2.ts` finished at 2026-12-03T03:23:33.393Z with 46 findings and 0 failures. It recorded 44,511 facts, 9,956 Seminole County facts, 5,820 Sanford facts, and 25 award obligations. PostgreSQL was restarted, the public reader reopened as `vfl_reader` with `signerKeyLoaded` false, `writerCredentialPresent` false, and `chainRequired` false, and a dump restored 44,511 rows into `vfl_restore`. The Python verifier accepted `evidence/phase2/observer-bundle.json` and rejected a bad anchor. That bundle is gitignored. Its sha256 is `2381574cfbb42dd783ce6d91a2e5977bc3f55ebb30068c99448b90f513943bb6` in `evidence/phase2/observer-bundle.sha256`. The file is 118,061,667 bytes.
+
+The same run anchored root `62b4f24a49edc59902893e033295048adfeef522b6c58f031730a883a517d3ba` on local chain id 845845, then stopped Anvil. Reads still returned the facts. Chromium opened the federal receipt page and a Seminole fact at 1280×800 and 390×844. Screenshots are `evidence/browser/phase2-desktop.png` and `evidence/browser/phase2-mobile.png`.
+
+`npm test` remains the offline gate. It includes `test/phase2.test.ts` and does not open PostgreSQL, the network, or Lean. A later run of that command passed 21 tests. `node scripts/browser-campaign.mjs` passed 47 file-mode steps with no reader URL. Health in that mode kept `databaseOpenedByPublicProcess` false. `npm run test:formal` still requires `refinesImplementation` false. Lean statements include `Vfl.monthly_not_fytd` and `Vfl.transfer_conserves`. Those named checks are not a refinement proof.

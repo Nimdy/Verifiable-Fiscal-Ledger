@@ -33,3 +33,11 @@ A comparison names both sides, their bases, the period, and the status: matched,
 ## PostgreSQL
 
 One transaction inserts the idempotency row, the journal row, and the Merkle leaf. The signing secret is not a column. A repeated key with the same body returns the stored position. A repeated key with a different body throws. Concurrent use of one key created one leaf in the qualification. Rolling back an open transaction left `rolled-back` absent. Killing the client during an open insert left `killed-row` absent. After `docker restart`, the journal count was still 2. A `pg_dump` restored into `vfl_restore` on the same instance with the same count, and the dump did not contain the proposer secret or `killed-row`.
+
+## Phase II facts
+
+An explorer fact carries jurisdiction, entity, fiscal period, basis, unit, category, category role, series, event type, source location, literal, revision link, and verification status. The original literal is kept. `sumExactFacts` refuses mixed series and mixed category roles, so a monthly figure is not added to a fiscal-year-to-date figure and a child line is not added to its parent.
+
+The operator posts balanced synthetic journals to ledger `operator-lab`. A repeated idempotency key replays. A reversal swaps the cash and revenue sides and names the original journal. The same payee, effective date, and cash debit under a different journal id is stored as anomaly `duplicate-payment` with determination `investigation-lead`. That lead is not a finding of fraud or corruption. Spending above the encoded appropriation is rejected as outside the encoded amount and is not a legal conclusion.
+
+The Phase II database also holds 113 matched comparisons and 13 discrepancies. Twelve discrepancies say that Table 5 `Total On-Budget` plus `Total Off-Budget` differs from published `Total Outlays` for the same basis and period. The explorer does not replace the published total with that sum. One discrepancy is the synthetic revision fixture `10.00` then `10.50` on jurisdiction `qualification-fixture`. Its note says it is not a publisher revision and not a fraud finding. A source revision is a new row for the same natural key and a different observation. It is not labeled fraud.

@@ -215,7 +215,7 @@
     {
       "step": "health refuses signing and database",
       "ok": true,
-      "detail": "{\"ok\":true,\"bind\":\"127.0.0.1\",\"signerKeyLoaded\":false,\"databaseOpenedByPublicProcess\":false,\"databaseUrlPresent\":false}"
+      "detail": "{\"ok\":true,\"bind\":\"127.0.0.1\",\"signerKeyLoaded\":false,\"databaseOpenedByPublicProcess\":false,\"databaseRole\":\"none\",\"writerCredentialPresent\":false,\"databaseUrlPresent\":false,\"chainRequired\":false}"
     },
     {
       "step": "missing route",

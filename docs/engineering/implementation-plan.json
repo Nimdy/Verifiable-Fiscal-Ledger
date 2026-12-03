@@ -5,7 +5,7 @@
       "id": "F00",
       "name": "Architecture and scope",
       "acceptance": "Threat model, source inventory, donor reconciliation, accounting definitions, deployment profiles, and privacy boundaries exist and match the code.",
-      "status": "partial",
+      "status": "qualified",
       "evidence": ["docs/ARCHITECTURE.md", "docs/THREAT_MODEL.md", "docs/SOURCE_REGISTRY.md", "docs/PRIVACY.md", "docs/architecture/DONOR_MATRIX.md"]
     },
     {
@@ -26,8 +26,8 @@
       "id": "F03",
       "name": "Source ingestion",
       "acceptance": "Real Treasury and USAspending responses are parsed from source text. Florida is file-import when no bulk API is public. A page is not completeness.",
-      "status": "partial",
-      "evidence": ["evidence/public-sources/attempts.json", "docs/SOURCE_REGISTRY.md"]
+      "status": "qualified",
+      "evidence": ["evidence/public-sources/attempts.json", "evidence/phase2/qualification.json", "docs/SOURCE_REGISTRY.md"]
     },
     {
       "id": "F04",
@@ -68,15 +68,15 @@
       "id": "F09",
       "name": "Witnesses and optional anchors",
       "acceptance": "Witness checks bind ledger, sequence, size, root, and profile. A chain adapter is optional.",
-      "status": "partial",
-      "evidence": ["src/witness.ts", "docs/adr/0004-chain-anchor-is-optional-and-absent.md"]
+      "status": "qualified",
+      "evidence": ["src/witness.ts", "src/anchor.ts", "docs/adr/0004-chain-anchor-is-optional-and-absent.md", "evidence/phase2/qualification.json"]
     },
     {
       "id": "F10",
       "name": "Public application",
       "acceptance": "Every workspace performs a real action. Figures come from records or are labeled synthetic. Desktop and mobile layouts were exercised.",
       "status": "qualified",
-      "evidence": ["evidence/browser/campaign.json", "src/render.ts"]
+      "evidence": ["evidence/browser/campaign.json", "evidence/browser/phase2-desktop.png", "evidence/browser/phase2-mobile.png", "src/render.ts", "src/explore-render.ts"]
     },
     {
       "id": "F11",
@@ -110,8 +110,8 @@
       "id": "F15",
       "name": "Deployment and operational security",
       "acceptance": "PostgreSQL atomicity, restart, backup restore, and least privilege on 127.0.0.1:5436. Public process has no signing key.",
-      "status": "partial",
-      "evidence": ["test/pg.test.ts", "docker-compose.yml", "docs/OPERATOR.md"]
+      "status": "qualified",
+      "evidence": ["test/pg.test.ts", "scripts/qualify-phase2.ts", "docker-compose.yml", "docs/OPERATOR.md"]
     },
     {
       "id": "F16",

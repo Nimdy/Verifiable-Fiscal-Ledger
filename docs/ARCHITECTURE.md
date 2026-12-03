@@ -8,7 +8,7 @@ Observer mode reads public files and HTTP responses. It stores the response byte
 
 Native mode is the in-memory Harbor City profile: a fictional municipality, ephemeral keys, double-entry journals, and simulated settlement. The settlement object says `simulated: true` and `no funds were transmitted`.
 
-PostgreSQL is a separate persistence qualification for signed journals. The public HTTP process does not open the database and does not load a signing key. Harbor journals shown in the browser are not the rows in `vfl-postgres`.
+PostgreSQL stores signed native journals and the observer facts behind Follow the Money. The public HTTP process does not load a signing key. It refuses `VFL_WRITER_URL` and a reader URL whose user is `vfl` or `vfl_writer`. With no `VFL_READER_URL`, it serves the in-memory Harbor scenario and any file snapshot, and health keeps `databaseOpenedByPublicProcess` false. When `VFL_READER_URL` names the `vfl_reader` role, the process loads stored facts at startup. Harbor journals shown in the browser are not the `operator-lab` rows.
 
 ## Modules
 
@@ -19,7 +19,10 @@ PostgreSQL is a separate persistence qualification for signed journals. The publ
 | `src/ingest.ts`, `src/evidence.ts` | Source literals, observations, publication class |
 | `src/graph.ts`, `src/reconcile.ts` | Classified relationships and comparisons |
 | `src/merkle.ts`, `src/sign.ts`, `src/ledger.ts`, `src/witness.ts` | Commitments, append-only roots, witness checks |
-| `src/pg-ledger.ts`, `db/` | Transactional journal, idempotency row, and leaf |
+| `src/pg-ledger.ts`, `src/operations-db.ts`, `db/` | Transactional journals, observer facts, and least-privilege reads |
+| `src/mts.ts`, `src/spend.ts`, `src/edr-workbook.ts`, `src/xlsx.ts`, `src/phase2-ingest.ts` | Monthly Treasury Statement, bounded USAspending, and Florida workbook facts |
+| `src/semantics.ts`, `src/ocds.ts`, `src/explore-render.ts` | Series rules, a partial OCDS projection, and the Follow the Money HTML |
+| `src/anchor.ts`, `src/operator-server.ts` | Optional local checkpoint anchor and the synthetic journal operator |
 | `src/public-server.ts`, `src/render.ts` | Loopback HTML and JSON reads |
 | `verifier/vfl_verify.py` | Second implementation of bundle checks |
 | `formal/` | Abstract Lean model. `refinesImplementation` is false |
@@ -29,7 +32,7 @@ Ordinary operation does not need a blockchain, a GPU, an AI service, or the Riem
 
 ## What was evaluated and not adopted
 
-Next.js, React, and Tailwind were not used. The public surface is server-rendered HTML. Rust and WASM were not shipped. SQLite was not shipped, and no SQLite equivalence is claimed. A blockchain adapter was not started: this workstation had no local chain client and no cached chain image. A file was not invented to stand in for a chain. Privacy-preserving proof systems were not implemented.
+Next.js, React, and Tailwind were not used. The public surface is server-rendered HTML, including Follow the Money. Rust and WASM were not shipped. SQLite was not shipped, and no SQLite equivalence is claimed. A local Anvil checkpoint experiment is recorded in ADR 0004. It is optional, and ordinary reads do not call it. Privacy-preserving proof systems were not implemented. Riemann-derived cryptography is not on the production path.
 
 ## Deployment
 

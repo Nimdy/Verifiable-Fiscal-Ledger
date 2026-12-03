@@ -11,3 +11,5 @@ Status values mean:
 - `unsupported` — the hypothesis was run and rejected.
 
 `docs/engineering/CLOSURE.md` is a record of that evidence. It is not an audit, a legal certification, a government adoption, or a production security certification.
+
+Phase II records a bounded real-data qualification in `evidence/phase2/qualification.json`. A `qualified` row means the cited local command passed for the cited behavior. It does not mean the full historical corpus was ingested, and it does not mean `refinesImplementation` became true.

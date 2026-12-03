@@ -33,11 +33,11 @@ Leaf prefix `0x00`, node prefix `0x01`, SHA-256. The split is the largest power 
 
 A witness message is `vfl-witness-checkpoint-v1|ledgerId|seq|size|root|profile`. The witness signs that string. Verification checks the signature, then checks consistency between the witnessed size and the supplied leaves. Truncation, a replaced prefix, and a conflicting root fail in the Harbor tests and in the adversary page.
 
-No second machine witnessed a checkpoint in this repository. The Harbor witness key is created inside `buildHarbor` and is not returned. Detecting equivocation requires a retained earlier signed root. A blockchain outage cannot block ordinary ingestion or browsing because no chain client is on the ordinary path. No chain anchor was created.
+No second machine witnessed a checkpoint in this repository. The Harbor witness key is created inside `buildHarbor` and is not returned. Detecting equivocation requires a retained earlier signed root. A blockchain outage cannot block ordinary ingestion or browsing. The optional local anchor in `src/anchor.ts` is a transaction payload, not one of the eight signature domains. ADR 0004 records the Anvil experiment. The public export does not sign.
 
 ## Experimental hybrid signatures
 
-`src/research-pq.ts` measures ML-DSA-65 with Ed25519 under the label `vfl-hybrid-ed25519-ml-dsa65-1`. The evidence file records a public key of 1952 bytes, a signature of 3309 bytes, and 29 ms. `activated` is false. `public-server.ts` and `sign.ts` do not import it. The measurement is not a claim that financial records are quantum-resistant.
+`src/research-pq.ts` measures ML-DSA-65 with Ed25519 under the label `vfl-hybrid-ed25519-ml-dsa65-1`. `evidence/research/H-PQ-CHECKPOINT.json` records a public key of 1952 bytes and a signature of 3309 bytes. `activated` is false. `public-server.ts` and `sign.ts` do not import it. The measurement is not a claim that financial records are quantum-resistant. Riemann-derived cryptography is not used to anchor or to sign fiscal records.
 
 ## What a signature does not mean
 

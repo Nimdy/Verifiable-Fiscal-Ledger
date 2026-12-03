@@ -23,7 +23,7 @@ A public reader, a native proposer, a native approver, a database superuser used
 - Journal postings must balance with exact integer minor units. Binary floats are not accepted.
 - A signature is checked with its domain, ledger id, schema, and body hash. The signer's public key must be authorized for that operation. The same key cannot both propose and approve when the policy separates those operations.
 - An idempotency key returns the earlier result for the same payload and rejects a different payload.
-- The writer role used in qualification has `INSERT` and `SELECT` only. `UPDATE` and `DELETE` on journals were rejected. The reader role's `INSERT` was rejected. A wrong password was rejected.
+- The writer role used for journals has `INSERT` and `SELECT`. `UPDATE` and `DELETE` on journals were rejected. The Phase II writer may also `UPDATE` anchor status and may not `UPDATE` or `DELETE` facts. The reader role's `INSERT` was rejected. A wrong password was rejected. The public process refuses a writer URL.
 - Appends take a transaction advisory lock. The writer is not granted the table privilege required by `LOCK TABLE ... IN EXCLUSIVE MODE`.
 - Witness verification checks the checkpoint signature, then inclusion or consistency against the supplied leaves. A shorter leaf list than a witnessed size fails. Two roots at the same size conflict.
 - Research entry points refuse an operational signing key, a seed used as a secret, financial-state mutation, and activation.
@@ -37,4 +37,4 @@ Equivocation detection assumes someone retains an earlier signed root and compar
 
 ## Out of scope for this tree
 
-Network exposure beyond loopback, production key ceremony, hardware security modules, a real chain anchor, and protection from a malicious operating-system administrator.
+Network exposure beyond loopback, production key ceremony, hardware security modules, a production-network chain anchor, real funds, and protection from a malicious operating-system administrator. The local Anvil experiment in ADR 0004 is disposable and is not that production anchor.

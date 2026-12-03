@@ -18,7 +18,9 @@ npm test
 npm start
 ```
 
-The process binds `127.0.0.1` and port `VFL_PORT` or 8890. `VFL_DATA` defaults to `data`. If `VFL_SIGNING_KEY` is set, the process exits. It does not connect to PostgreSQL even when `VFL_DATABASE_URL` is present. Health is `GET /api/health`.
+The process binds `127.0.0.1` and port `VFL_PORT` or 8890. `VFL_DATA` defaults to `data`. If `VFL_SIGNING_KEY` or `VFL_WRITER_URL` is set, the process exits. A `VFL_READER_URL` whose user is `vfl` or `vfl_writer` is also refused. With no reader URL, the process does not open PostgreSQL. Health is `GET /api/health`.
+
+To serve the stored Follow the Money facts, an administrator first migrates, then places a `vfl_reader` URL in mode `0600` `/tmp/vfl-reader.url`. Export that file into `VFL_READER_URL` without printing it. Use an empty `VFL_DATA` directory when Harbor should stay the built-in scenario. The reader password is not in git. `chainRequired` stays false.
 
 Do not point this server at `127.0.0.1:5433` or any voting-platform port. The fiscal database port is `127.0.0.1:5436`, container name `vfl-postgres`.
 
@@ -29,6 +31,10 @@ npm run ingest:treasury
 ```
 
 This fetches the Treasury page, a five-row USAspending sample, the Census unit-response workbook, and the two Florida landing pages. It writes `data/` (gitignored) and `evidence/public-sources/`.
+
+`npm run ingest:phase2` loads Monthly Treasury Statement tables, the frozen USAspending qualification set, and the four Florida EDR workbooks. It needs the writer role. `npm run qualify:phase2` is the destructive local qualification: it removes the container named `vfl-postgres`, ingests again, and writes `evidence/phase2/`. Do not run it, or `npm run test:pg`, against a database you intend to keep.
+
+The operator listens on `127.0.0.1:8891` when started with `npm run operator` and `VFL_WRITER_URL`. It does not migrate. The writer cannot create tables. A mode `0600` writer URL may live at `/tmp/vfl-writer.url`. The operator holds the synthetic journal keys. The public server does not.
 
 ## Other gates
 
@@ -48,7 +54,7 @@ The browser campaign uses the Chromium binary at `~/.cache/ms-playwright/chromiu
 
 ## Database profile
 
-`docker-compose.yml` is the documented PostgreSQL profile. Set `POSTGRES_PASSWORD` in the environment. Do not commit it. The passing qualification used `docker run` rather than Compose. Writer and reader roles are created by the test, not by the SQL files. The public server is not a client of this database.
+`docker-compose.yml` is the documented PostgreSQL profile. Set `POSTGRES_PASSWORD` in the environment. Do not commit it. The passing qualifications used `docker run` rather than Compose. Writer and reader roles are created by the test or by `qualify:phase2`, not by the SQL files. The public server may open only `vfl_reader`. The writer may insert facts and update anchor status. The writer may not update or delete facts. Grants are applied by the administrator, not by a `GRANT` in the committed SQL.
 
 ## Stop
 

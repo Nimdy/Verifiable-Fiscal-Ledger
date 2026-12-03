@@ -1,0 +1,377 @@
+{
+  "generatedAt": "2026-12-03T03:23:33.393Z",
+  "factCount": 44511,
+  "seminole": 9956,
+  "sanford": 5820,
+  "awardCount": 25,
+  "firstImport": [
+    {
+      "datasetId": "mts_table_4",
+      "status": "created",
+      "facts": 7836,
+      "observationId": "19fc3c19c3c70f8444e1d03d5e8f5fd8c65445f9567e4a83406f5f451b22c05a"
+    },
+    {
+      "datasetId": "mts_table_5",
+      "status": "created",
+      "facts": 16692,
+      "observationId": "7b2b294088ac2af01d3caa26d4dc304f4c60b20104c58c8009fd779d3bb1e0dc"
+    },
+    {
+      "datasetId": "mts_table_9",
+      "status": "created",
+      "facts": 2325,
+      "observationId": "8cb3e9d5e0186ce580a55b1e2f19ec45442a88d09f063769809120edd45093b3"
+    },
+    {
+      "datasetId": "mts_table_1",
+      "status": "created",
+      "facts": 1571,
+      "observationId": "539baf8c2f96bc2cf293209dd5d5a495bea9837ebfac2847aea7c8e65d75d192"
+    },
+    {
+      "datasetId": "seminole-rev.xlsx",
+      "status": "created",
+      "facts": 5766,
+      "observationId": "1b6d1ec87a3293f8bbf0fcdae5f88ee1580fb19058416302a2dbfdcdbcc4a461"
+    },
+    {
+      "datasetId": "seminole-exp.xlsx",
+      "status": "created",
+      "facts": 4190,
+      "observationId": "1dbcd201936558fa4fe5a1188603df9426db58942661b738b964cb826f60b857"
+    },
+    {
+      "datasetId": "sanford-rev.xlsx",
+      "status": "created",
+      "facts": 3771,
+      "observationId": "c7bafb8c8a30f65191bf6ed1aae95e0efa5e72e71611a5bd6e653c524c8ec08f"
+    },
+    {
+      "datasetId": "sanford-exp.xlsx",
+      "status": "created",
+      "facts": 2049,
+      "observationId": "0f9f1bd804b47ff8c77c2a6a3748e33db5bf151452fe5a07f900a25de1bda456"
+    },
+    {
+      "datasetId": "usaspending-qualification",
+      "status": "created",
+      "facts": 309,
+      "observationId": "71c3bb295339fb0a6c0a197cce968c8636c1e5390339e37f1c9e60e3c6739742"
+    },
+    {
+      "datasetId": "qualification-revision",
+      "status": "created",
+      "facts": 1,
+      "observationId": "73e7ae18ef98104aedee48bb8b06acf2c1e2c04d24d0066a7a159a3307f94fcb"
+    },
+    {
+      "datasetId": "local-source-probes",
+      "status": "created",
+      "facts": 0,
+      "observationId": "cbbbe4be32c8f419cbc400de3dac8db7cf5588540819ca695107a33bb19557b5"
+    }
+  ],
+  "secondImport": [
+    {
+      "datasetId": "mts_table_4",
+      "status": "duplicate",
+      "facts": 7836,
+      "observationId": "19fc3c19c3c70f8444e1d03d5e8f5fd8c65445f9567e4a83406f5f451b22c05a"
+    },
+    {
+      "datasetId": "mts_table_5",
+      "status": "duplicate",
+      "facts": 16692,
+      "observationId": "7b2b294088ac2af01d3caa26d4dc304f4c60b20104c58c8009fd779d3bb1e0dc"
+    },
+    {
+      "datasetId": "mts_table_9",
+      "status": "duplicate",
+      "facts": 2325,
+      "observationId": "8cb3e9d5e0186ce580a55b1e2f19ec45442a88d09f063769809120edd45093b3"
+    },
+    {
+      "datasetId": "mts_table_1",
+      "status": "duplicate",
+      "facts": 1571,
+      "observationId": "539baf8c2f96bc2cf293209dd5d5a495bea9837ebfac2847aea7c8e65d75d192"
+    },
+    {
+      "datasetId": "seminole-rev.xlsx",
+      "status": "duplicate",
+      "facts": 5766,
+      "observationId": "1b6d1ec87a3293f8bbf0fcdae5f88ee1580fb19058416302a2dbfdcdbcc4a461"
+    },
+    {
+      "datasetId": "seminole-exp.xlsx",
+      "status": "duplicate",
+      "facts": 4190,
+      "observationId": "1dbcd201936558fa4fe5a1188603df9426db58942661b738b964cb826f60b857"
+    },
+    {
+      "datasetId": "sanford-rev.xlsx",
+      "status": "duplicate",
+      "facts": 3771,
+      "observationId": "c7bafb8c8a30f65191bf6ed1aae95e0efa5e72e71611a5bd6e653c524c8ec08f"
+    },
+    {
+      "datasetId": "sanford-exp.xlsx",
+      "status": "duplicate",
+      "facts": 2049,
+      "observationId": "0f9f1bd804b47ff8c77c2a6a3748e33db5bf151452fe5a07f900a25de1bda456"
+    },
+    {
+      "datasetId": "usaspending-qualification",
+      "status": "duplicate",
+      "facts": 309,
+      "observationId": "71c3bb295339fb0a6c0a197cce968c8636c1e5390339e37f1c9e60e3c6739742"
+    },
+    {
+      "datasetId": "qualification-revision",
+      "status": "duplicate",
+      "facts": 1,
+      "observationId": "73e7ae18ef98104aedee48bb8b06acf2c1e2c04d24d0066a7a159a3307f94fcb"
+    },
+    {
+      "datasetId": "local-source-probes",
+      "status": "duplicate",
+      "facts": 0,
+      "observationId": "cbbbe4be32c8f419cbc400de3dac8db7cf5588540819ca695107a33bb19557b5"
+    }
+  ],
+  "table4PageOneSha256": "3813ac0e1c36fc2d5f197b2de4518642088b014079e26abc74b9bd4eefe852c3",
+  "refetchSha256": "3813ac0e1c36fc2d5f197b2de4518642088b014079e26abc74b9bd4eefe852c3",
+  "findings": [
+    {
+      "step": "clean postgres install",
+      "ok": true,
+      "detail": "vfl-postgres on 127.0.0.1:5436"
+    },
+    {
+      "step": "denied UPDATE facts SET literal = literal",
+      "ok": true,
+      "detail": "permission denied for table facts"
+    },
+    {
+      "step": "denied DELETE FROM facts",
+      "ok": true,
+      "detail": "permission denied for table facts"
+    },
+    {
+      "step": "denied UPDATE anchors SET root = root",
+      "ok": true,
+      "detail": "permission denied for table anchors"
+    },
+    {
+      "step": "denied INSERT INTO reviews (id, anomaly_id, exp",
+      "ok": true,
+      "detail": "permission denied for table reviews"
+    },
+    {
+      "step": "least privilege",
+      "ok": true,
+      "detail": "writer cannot update facts; reader cannot insert"
+    },
+    {
+      "step": "first import fact count",
+      "ok": true,
+      "detail": "44511"
+    },
+    {
+      "step": "seminole facts",
+      "ok": true,
+      "detail": "9956"
+    },
+    {
+      "step": "sanford facts",
+      "ok": true,
+      "detail": "5820"
+    },
+    {
+      "step": "award obligations",
+      "ok": true,
+      "detail": "25"
+    },
+    {
+      "step": "import created rows",
+      "ok": true,
+      "detail": "mts_table_4:created:7836 mts_table_5:created:16692 mts_table_9:created:2325 mts_table_1:created:1571 seminole-rev.xlsx:created:5766 seminole-exp.xlsx:created:4190 sanford-rev.xlsx:created:3771 sanford-exp.xlsx:created:2049 usaspending-qualification:created:309 qualification-revision:created:1 local-source-probes:created:0"
+    },
+    {
+      "step": "chain identity",
+      "ok": true,
+      "detail": "845845"
+    },
+    {
+      "step": "chain identity mismatch",
+      "ok": true,
+      "detail": "chain identity mismatch"
+    },
+    {
+      "step": "reorg drops the later transaction",
+      "ok": true,
+      "detail": "absent"
+    },
+    {
+      "step": "original anchor survives the revert",
+      "ok": true,
+      "detail": "vfl-anchor-v1|845845|observer-us|62b4f24a49edc59902893e033295048adfeef522b6c58f031730a883a517d3ba"
+    },
+    {
+      "step": "invalid root is rejected",
+      "ok": true,
+      "detail": "vfl-anchor-v1|845845|observer-us|2222222222222222222222222222222222222222222222222222222222222222"
+    },
+    {
+      "step": "chain is not required for a read",
+      "ok": true,
+      "detail": "facts 44511"
+    },
+    {
+      "step": "journal created",
+      "ok": true,
+      "detail": "<!doctype html><html><body><p>Journal created. Position 0. No funds were transmitted.</p><p><a href=\"/\">Back</a></p></bo"
+    },
+    {
+      "step": "journal replay",
+      "ok": true,
+      "detail": "<!doctype html><html><body><p>Journal replay. Position 0. No funds were transmitted.</p><p><a href=\"/\">Back</a></p></bod"
+    },
+    {
+      "step": "duplicate-payment lead",
+      "ok": true,
+      "detail": "<!doctype html><html><body><p>Journal created. Position 1. No funds were transmitted.</p><p>Investigation lead: Journals op-browser-2 and op-browser-1 debit cash for the same payee"
+    },
+    {
+      "step": "reversal",
+      "ok": true,
+      "detail": "<!doctype html><html><body><p>Journal created. Position 2. No funds were transmitted.</p><p>This reversal swaps the cash and revenue sides. The two journals net"
+    },
+    {
+      "step": "desktop overview",
+      "ok": true,
+      "detail": "harbor and reader text present"
+    },
+    {
+      "step": "desktop federal receipts",
+      "ok": true,
+      "detail": "categories visible"
+    },
+    {
+      "step": "desktop seminole",
+      "ok": true,
+      "detail": "county workspace visible"
+    },
+    {
+      "step": "desktop seminole fact",
+      "ok": true,
+      "detail": "stored general-fund literal"
+    },
+    {
+      "step": "desktop award drill-down",
+      "ok": true,
+      "detail": "Award CONT_AWD_TPDARC13K0012_2036_GS33FY0026_4732\n\nObligations, deobligations, and outlays are different series. They are not added together. No vendor payment "
+    },
+    {
+      "step": "desktop no pooled-tax edge",
+      "ok": true,
+      "detail": "relationship sentence checked"
+    },
+    {
+      "step": "desktop persisted journal",
+      "ok": true,
+      "detail": "lead visible"
+    },
+    {
+      "step": "desktop tap target",
+      "ok": true,
+      "detail": "height 44"
+    },
+    {
+      "step": "mobile overview",
+      "ok": true,
+      "detail": "harbor and reader text present"
+    },
+    {
+      "step": "mobile federal receipts",
+      "ok": true,
+      "detail": "categories visible"
+    },
+    {
+      "step": "mobile seminole",
+      "ok": true,
+      "detail": "county workspace visible"
+    },
+    {
+      "step": "mobile seminole fact",
+      "ok": true,
+      "detail": "stored general-fund literal"
+    },
+    {
+      "step": "mobile award drill-down",
+      "ok": true,
+      "detail": "Award CONT_AWD_TPDARC13K0012_2036_GS33FY0026_4732\n\nObligations, deobligations, and outlays are different series. They are not added together. No vendor payment "
+    },
+    {
+      "step": "mobile no pooled-tax edge",
+      "ok": true,
+      "detail": "relationship sentence checked"
+    },
+    {
+      "step": "mobile persisted journal",
+      "ok": true,
+      "detail": "lead visible"
+    },
+    {
+      "step": "mobile tap target",
+      "ok": true,
+      "detail": "height 44"
+    },
+    {
+      "step": "restart health",
+      "ok": true,
+      "detail": "{\"ok\":true,\"bind\":\"127.0.0.1\",\"signerKeyLoaded\":false,\"databaseOpenedByPublicProcess\":true,\"databaseRole\":\"reader\",\"writerCredentialPresent\":false,\"databaseUrlPresent\":false,\"chainRequired\":false}"
+    },
+    {
+      "step": "journal survived restart",
+      "ok": true,
+      "detail": "visible"
+    },
+    {
+      "step": "federal total survived restart",
+      "ok": true,
+      "detail": "reader reopened"
+    },
+    {
+      "step": "federal receipt still visible",
+      "ok": true,
+      "detail": "total visible"
+    },
+    {
+      "step": "dump restore count",
+      "ok": true,
+      "detail": "44511 dumped, 44511 restored"
+    },
+    {
+      "step": "python observer verify",
+      "ok": true,
+      "detail": "verified: observer checkpoint signature and root binding. A signature does not make the figures true or complete. This profile does not require a witness.\n"
+    },
+    {
+      "step": "table 4 page 1 refetch",
+      "ok": true,
+      "detail": "matches the stored first page"
+    },
+    {
+      "step": "second import dedup",
+      "ok": true,
+      "detail": "mts_table_4:duplicate mts_table_5:duplicate mts_table_9:duplicate mts_table_1:duplicate seminole-rev.xlsx:duplicate seminole-exp.xlsx:duplicate sanford-rev.xlsx:duplicate sanford-exp.xlsx:duplicate usaspending-qualification:duplicate qualification-revision:duplicate local-source-probes:duplicate"
+    },
+    {
+      "step": "fact count stable when sources match",
+      "ok": true,
+      "detail": "44511 then 44511"
+    }
+  ]
+}
