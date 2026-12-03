@@ -1,0 +1,28 @@
+{
+  "rules": [
+    {
+      "id": "table5-partition",
+      "name": "Table 5 on-budget and off-budget partition",
+      "comparisonRule": "Exactly one pair of Total On-Budget and Total Off-Budget lines must reproduce published Total Outlays in USD scale 2. Same-named lines that do not belong to that pair stay visible and are not added.",
+      "explanation": "Duplicate category names made a name-only selector ambiguous. This alert keeps the stored literals and shows which line codes reproduce the published total."
+    },
+    {
+      "id": "stored-discrepancy",
+      "name": "Stored reconciliation difference",
+      "comparisonRule": "A stored comparison whose status is discrepancy remains in the queue until a later investigation classifies it. The original amounts are not rewritten.",
+      "explanation": "The stored comparison reports a difference between two figures. That is not a finding of fraud or corruption."
+    },
+    {
+      "id": "coverage-gap",
+      "name": "Reporting coverage gap",
+      "comparisonRule": "Omitted source rows are counted. They are not treated as zero and they are not withdrawn from earlier verified rows.",
+      "explanation": "The import recorded rows it did not store, or a dataset whose total is unknown. The gap stays visible."
+    },
+    {
+      "id": "freshness",
+      "name": "Source freshness",
+      "comparisonRule": "Freshness is the newest stored statement date compared with the source cadence. A stale date is not a missing payment.",
+      "explanation": "The newest stored federal statement date is shown against the monthly publication cadence."
+    }
+  ]
+}

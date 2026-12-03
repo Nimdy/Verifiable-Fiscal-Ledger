@@ -1,0 +1,669 @@
+{
+  "generatedAt": "2026-12-03T12:43:49.091Z",
+  "mode": "postgresql-reader",
+  "distinguishedFrom": "evidence/browser file-mode campaign in commit 14887d1",
+  "base": "http://127.0.0.1:8890",
+  "continuity": {
+    "chainRequired": false,
+    "retainedRoot": "62b4f24a49edc59902893e033295048adfeef522b6c58f031730a883a517d3ba",
+    "retainedSize": 44511,
+    "leafCount": 52309,
+    "prefixMatches": true,
+    "extended": true,
+    "anchorNote": "An anchor commits to bytes under the stated chain assumptions. It does not establish completeness or correctness of the publisher accounts."
+  },
+  "inventory": [
+    {
+      "path": "/",
+      "nav": [
+        "Overview",
+        "Jurisdictions",
+        "Follow the Money",
+        "Revenue",
+        "Budgets",
+        "Contracts",
+        "Expenditures",
+        "Vendors",
+        "Reconciliation",
+        "Investigation",
+        "Monitoring",
+        "Changes",
+        "Verification",
+        "Data Sources",
+        "Mathematics and Cryptography Lab",
+        "Adversary Lab",
+        "System"
+      ],
+      "buttons": [],
+      "fields": 0,
+      "links": 1
+    },
+    {
+      "path": "/jurisdictions",
+      "nav": [
+        "Overview",
+        "Jurisdictions",
+        "Follow the Money",
+        "Revenue",
+        "Budgets",
+        "Contracts",
+        "Expenditures",
+        "Vendors",
+        "Reconciliation",
+        "Investigation",
+        "Monitoring",
+        "Changes",
+        "Verification",
+        "Data Sources",
+        "Mathematics and Cryptography Lab",
+        "Adversary Lab",
+        "System"
+      ],
+      "buttons": [],
+      "fields": 0,
+      "links": 0
+    },
+    {
+      "path": "/flows?jurisdiction=us-federal&fy=2027&series=fytd:net-receipt:t4&period=2026-10-31",
+      "nav": [
+        "Overview",
+        "Jurisdictions",
+        "Follow the Money",
+        "Revenue",
+        "Budgets",
+        "Contracts",
+        "Expenditures",
+        "Vendors",
+        "Reconciliation",
+        "Investigation",
+        "Monitoring",
+        "Changes",
+        "Verification",
+        "Data Sources",
+        "Mathematics and Cryptography Lab",
+        "Adversary Lab",
+        "System"
+      ],
+      "buttons": [
+        "Apply"
+      ],
+      "fields": 6,
+      "links": 77
+    },
+    {
+      "path": "/flows?jurisdiction=us-federal&fy=2025&series=fytd:net-outlay:t5&role=total&period=2025-09-30",
+      "nav": [
+        "Overview",
+        "Jurisdictions",
+        "Follow the Money",
+        "Revenue",
+        "Budgets",
+        "Contracts",
+        "Expenditures",
+        "Vendors",
+        "Reconciliation",
+        "Investigation",
+        "Monitoring",
+        "Changes",
+        "Verification",
+        "Data Sources",
+        "Mathematics and Cryptography Lab",
+        "Adversary Lab",
+        "System"
+      ],
+      "buttons": [
+        "Apply"
+      ],
+      "fields": 6,
+      "links": 30
+    },
+    {
+      "path": "/flows?jurisdiction=us-federal&fy=2025&series=fytd:net-receipt:t4&role=total&period=2025-09-30",
+      "nav": [
+        "Overview",
+        "Jurisdictions",
+        "Follow the Money",
+        "Revenue",
+        "Budgets",
+        "Contracts",
+        "Expenditures",
+        "Vendors",
+        "Reconciliation",
+        "Investigation",
+        "Monitoring",
+        "Changes",
+        "Verification",
+        "Data Sources",
+        "Mathematics and Cryptography Lab",
+        "Adversary Lab",
+        "System"
+      ],
+      "buttons": [
+        "Apply"
+      ],
+      "fields": 6,
+      "links": 27
+    },
+    {
+      "path": "/revenue",
+      "nav": [
+        "Overview",
+        "Jurisdictions",
+        "Follow the Money",
+        "Revenue",
+        "Budgets",
+        "Contracts",
+        "Expenditures",
+        "Vendors",
+        "Reconciliation",
+        "Investigation",
+        "Monitoring",
+        "Changes",
+        "Verification",
+        "Data Sources",
+        "Mathematics and Cryptography Lab",
+        "Adversary Lab",
+        "System"
+      ],
+      "buttons": [
+        "Apply"
+      ],
+      "fields": 6,
+      "links": 77
+    },
+    {
+      "path": "/expenditures",
+      "nav": [
+        "Overview",
+        "Jurisdictions",
+        "Follow the Money",
+        "Revenue",
+        "Budgets",
+        "Contracts",
+        "Expenditures",
+        "Vendors",
+        "Reconciliation",
+        "Investigation",
+        "Monitoring",
+        "Changes",
+        "Verification",
+        "Data Sources",
+        "Mathematics and Cryptography Lab",
+        "Adversary Lab",
+        "System"
+      ],
+      "buttons": [
+        "Filter",
+        "Apply"
+      ],
+      "fields": 8,
+      "links": 104
+    },
+    {
+      "path": "/budgets",
+      "nav": [
+        "Overview",
+        "Jurisdictions",
+        "Follow the Money",
+        "Revenue",
+        "Budgets",
+        "Contracts",
+        "Expenditures",
+        "Vendors",
+        "Reconciliation",
+        "Investigation",
+        "Monitoring",
+        "Changes",
+        "Verification",
+        "Data Sources",
+        "Mathematics and Cryptography Lab",
+        "Adversary Lab",
+        "System"
+      ],
+      "buttons": [],
+      "fields": 0,
+      "links": 37
+    },
+    {
+      "path": "/flows?jurisdiction=us-fl-sanford&fy=2026&series=adopted-budget:general-fund:revenue&role=total",
+      "nav": [
+        "Overview",
+        "Jurisdictions",
+        "Follow the Money",
+        "Revenue",
+        "Budgets",
+        "Contracts",
+        "Expenditures",
+        "Vendors",
+        "Reconciliation",
+        "Investigation",
+        "Monitoring",
+        "Changes",
+        "Verification",
+        "Data Sources",
+        "Mathematics and Cryptography Lab",
+        "Adversary Lab",
+        "System"
+      ],
+      "buttons": [
+        "Apply"
+      ],
+      "fields": 6,
+      "links": 12
+    },
+    {
+      "path": "/flows?jurisdiction=us-fl-seminole-county&fy=2024&series=row-total&role=parent",
+      "nav": [
+        "Overview",
+        "Jurisdictions",
+        "Follow the Money",
+        "Revenue",
+        "Budgets",
+        "Contracts",
+        "Expenditures",
+        "Vendors",
+        "Reconciliation",
+        "Investigation",
+        "Monitoring",
+        "Changes",
+        "Verification",
+        "Data Sources",
+        "Mathematics and Cryptography Lab",
+        "Adversary Lab",
+        "System"
+      ],
+      "buttons": [
+        "Apply"
+      ],
+      "fields": 6,
+      "links": 29
+    },
+    {
+      "path": "/flows?jurisdiction=us-federal&series=award:obligation&fy=2025&view=relationships",
+      "nav": [
+        "Overview",
+        "Jurisdictions",
+        "Follow the Money",
+        "Revenue",
+        "Budgets",
+        "Contracts",
+        "Expenditures",
+        "Vendors",
+        "Reconciliation",
+        "Investigation",
+        "Monitoring",
+        "Changes",
+        "Verification",
+        "Data Sources",
+        "Mathematics and Cryptography Lab",
+        "Adversary Lab",
+        "System"
+      ],
+      "buttons": [
+        "Apply"
+      ],
+      "fields": 6,
+      "links": 26
+    },
+    {
+      "path": "/contracts",
+      "nav": [
+        "Overview",
+        "Jurisdictions",
+        "Follow the Money",
+        "Revenue",
+        "Budgets",
+        "Contracts",
+        "Expenditures",
+        "Vendors",
+        "Reconciliation",
+        "Investigation",
+        "Monitoring",
+        "Changes",
+        "Verification",
+        "Data Sources",
+        "Mathematics and Cryptography Lab",
+        "Adversary Lab",
+        "System"
+      ],
+      "buttons": [
+        "Apply"
+      ],
+      "fields": 6,
+      "links": 84
+    },
+    {
+      "path": "/reconciliation",
+      "nav": [
+        "Overview",
+        "Jurisdictions",
+        "Follow the Money",
+        "Revenue",
+        "Budgets",
+        "Contracts",
+        "Expenditures",
+        "Vendors",
+        "Reconciliation",
+        "Investigation",
+        "Monitoring",
+        "Changes",
+        "Verification",
+        "Data Sources",
+        "Mathematics and Cryptography Lab",
+        "Adversary Lab",
+        "System"
+      ],
+      "buttons": [
+        "Record a review note"
+      ],
+      "fields": 2,
+      "links": 0
+    },
+    {
+      "path": "/investigation",
+      "nav": [
+        "Overview",
+        "Jurisdictions",
+        "Follow the Money",
+        "Revenue",
+        "Budgets",
+        "Contracts",
+        "Expenditures",
+        "Vendors",
+        "Reconciliation",
+        "Investigation",
+        "Monitoring",
+        "Changes",
+        "Verification",
+        "Data Sources",
+        "Mathematics and Cryptography Lab",
+        "Adversary Lab",
+        "System"
+      ],
+      "buttons": [],
+      "fields": 0,
+      "links": 1
+    },
+    {
+      "path": "/monitoring",
+      "nav": [
+        "Overview",
+        "Jurisdictions",
+        "Follow the Money",
+        "Revenue",
+        "Budgets",
+        "Contracts",
+        "Expenditures",
+        "Vendors",
+        "Reconciliation",
+        "Investigation",
+        "Monitoring",
+        "Changes",
+        "Verification",
+        "Data Sources",
+        "Mathematics and Cryptography Lab",
+        "Adversary Lab",
+        "System"
+      ],
+      "buttons": [
+        "Apply watch"
+      ],
+      "fields": 1,
+      "links": 1
+    },
+    {
+      "path": "/changes",
+      "nav": [
+        "Overview",
+        "Jurisdictions",
+        "Follow the Money",
+        "Revenue",
+        "Budgets",
+        "Contracts",
+        "Expenditures",
+        "Vendors",
+        "Reconciliation",
+        "Investigation",
+        "Monitoring",
+        "Changes",
+        "Verification",
+        "Data Sources",
+        "Mathematics and Cryptography Lab",
+        "Adversary Lab",
+        "System"
+      ],
+      "buttons": [],
+      "fields": 0,
+      "links": 8
+    },
+    {
+      "path": "/verification",
+      "nav": [
+        "Overview",
+        "Jurisdictions",
+        "Follow the Money",
+        "Revenue",
+        "Budgets",
+        "Contracts",
+        "Expenditures",
+        "Vendors",
+        "Reconciliation",
+        "Investigation",
+        "Monitoring",
+        "Changes",
+        "Verification",
+        "Data Sources",
+        "Mathematics and Cryptography Lab",
+        "Adversary Lab",
+        "System"
+      ],
+      "buttons": [
+        "Check inclusion",
+        "Check inclusion"
+      ],
+      "fields": 2,
+      "links": 3
+    },
+    {
+      "path": "/sources",
+      "nav": [
+        "Overview",
+        "Jurisdictions",
+        "Follow the Money",
+        "Revenue",
+        "Budgets",
+        "Contracts",
+        "Expenditures",
+        "Vendors",
+        "Reconciliation",
+        "Investigation",
+        "Monitoring",
+        "Changes",
+        "Verification",
+        "Data Sources",
+        "Mathematics and Cryptography Lab",
+        "Adversary Lab",
+        "System"
+      ],
+      "buttons": [],
+      "fields": 0,
+      "links": 0
+    },
+    {
+      "path": "/monitoring?watch=us-fl-sanford",
+      "nav": [
+        "Overview",
+        "Jurisdictions",
+        "Follow the Money",
+        "Revenue",
+        "Budgets",
+        "Contracts",
+        "Expenditures",
+        "Vendors",
+        "Reconciliation",
+        "Investigation",
+        "Monitoring",
+        "Changes",
+        "Verification",
+        "Data Sources",
+        "Mathematics and Cryptography Lab",
+        "Adversary Lab",
+        "System"
+      ],
+      "buttons": [
+        "Apply watch"
+      ],
+      "fields": 1,
+      "links": 1
+    }
+  ],
+  "consoleErrors": [],
+  "findings": [
+    {
+      "step": "health reader",
+      "ok": true,
+      "detail": "{\"ok\":true,\"bind\":\"127.0.0.1\",\"signerKeyLoaded\":false,\"databaseOpenedByPublicProcess\":true,\"databaseRole\":\"reader\",\"writerCredentialPresent\":false,\"databaseUrlPresent\":false,\"chainRequired\":false}"
+    },
+    {
+      "step": "continuity prefix",
+      "ok": true,
+      "detail": "size 44511 leaves 52309 prefix true extended true"
+    },
+    {
+      "step": "anchor is not correctness",
+      "ok": true,
+      "detail": "An anchor commits to bytes under the stated chain assumptions. It does not establish completeness or correctness of the publisher accounts."
+    },
+    {
+      "step": "desktop /",
+      "ok": true,
+      "detail": "status 200 current 1"
+    },
+    {
+      "step": "desktop /jurisdictions",
+      "ok": true,
+      "detail": "status 200 current 1"
+    },
+    {
+      "step": "desktop /flows?jurisdiction=us-federal&fy=2027&series=fytd:net-receipt:t4&period=2026-10-31",
+      "ok": true,
+      "detail": "status 200 current 1"
+    },
+    {
+      "step": "desktop /flows?jurisdiction=us-federal&fy=2025&series=fytd:net-outlay:t5&role=total&period=2025-09-30",
+      "ok": true,
+      "detail": "status 200 current 1"
+    },
+    {
+      "step": "desktop /flows?jurisdiction=us-federal&fy=2025&series=fytd:net-receipt:t4&role=total&period=2025-09-30",
+      "ok": true,
+      "detail": "status 200 current 1"
+    },
+    {
+      "step": "desktop /revenue",
+      "ok": true,
+      "detail": "status 200 current 1"
+    },
+    {
+      "step": "desktop /expenditures",
+      "ok": true,
+      "detail": "status 200 current 1"
+    },
+    {
+      "step": "desktop /budgets",
+      "ok": true,
+      "detail": "status 200 current 1"
+    },
+    {
+      "step": "desktop /flows?jurisdiction=us-fl-sanford&fy=2026&series=adopted-budget:general-fund:revenue&role=total",
+      "ok": true,
+      "detail": "status 200 current 1"
+    },
+    {
+      "step": "desktop /flows?jurisdiction=us-fl-seminole-county&fy=2024&series=row-total&role=parent",
+      "ok": true,
+      "detail": "status 200 current 1"
+    },
+    {
+      "step": "desktop /flows?jurisdiction=us-federal&series=award:obligation&fy=2025&view=relationships",
+      "ok": true,
+      "detail": "status 200 current 1"
+    },
+    {
+      "step": "desktop /contracts",
+      "ok": true,
+      "detail": "status 200 current 1"
+    },
+    {
+      "step": "desktop /reconciliation",
+      "ok": true,
+      "detail": "status 200 current 1"
+    },
+    {
+      "step": "desktop /investigation",
+      "ok": true,
+      "detail": "status 200 current 1"
+    },
+    {
+      "step": "desktop /monitoring",
+      "ok": true,
+      "detail": "status 200 current 1"
+    },
+    {
+      "step": "desktop /changes",
+      "ok": true,
+      "detail": "status 200 current 1"
+    },
+    {
+      "step": "desktop /verification",
+      "ok": true,
+      "detail": "status 200 current 1"
+    },
+    {
+      "step": "desktop /sources",
+      "ok": true,
+      "detail": "status 200 current 1"
+    },
+    {
+      "step": "desktop /monitoring?watch=us-fl-sanford",
+      "ok": true,
+      "detail": "status 200 current 1"
+    },
+    {
+      "step": "desktop nav target",
+      "ok": true,
+      "detail": "height 44"
+    },
+    {
+      "step": "award drill-down",
+      "ok": true,
+      "detail": "award page"
+    },
+    {
+      "step": "fact provenance",
+      "ok": true,
+      "detail": "/facts/f035aea93f56e110ac887c855"
+    },
+    {
+      "step": "historical comparison",
+      "ok": true,
+      "detail": "year comparison"
+    },
+    {
+      "step": "mobile budgets",
+      "ok": true,
+      "detail": "height 44"
+    },
+    {
+      "step": "mobile sanford drill-down",
+      "ok": true,
+      "detail": "sanford ad valorem"
+    },
+    {
+      "step": "console errors",
+      "ok": true,
+      "detail": "none"
+    }
+  ],
+  "passed": true
+}

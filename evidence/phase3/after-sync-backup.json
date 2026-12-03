@@ -1,0 +1,15 @@
+{
+  "generatedAt": "2026-12-03T12:52:18.301Z",
+  "dump": "data/backups/vfl-operational-2026-12-03-after-sync.dump",
+  "sha256": "ac526f0fc500048633f6956a42745e2dbcd34c12b22d7f78fe2d06251da87bdf",
+  "bytes": 34136584,
+  "format": "pg_dump custom",
+  "container": "vfl-postgres",
+  "bind": "127.0.0.1:5436",
+  "facts": 52309,
+  "leaves": 52309,
+  "changeEvents": 7799,
+  "gitignored": true,
+  "doesNotReplace": "data/backups/vfl-operational-2026-12-03.dump",
+  "note": "Read-only dump after Monthly Treasury Statement tables 2 and 6 and the printed budget admission. The container was not removed. This file is not committed."
+}

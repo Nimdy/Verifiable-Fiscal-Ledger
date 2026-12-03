@@ -1,0 +1,13 @@
+{
+  "generatedAt": "2026-12-03T12:19:26.839Z",
+  "dump": "data/backups/vfl-operational-2026-12-03.dump",
+  "sha256": "69e425971a7d82670573606563c5972d72d352908b9871f5aec760edfd9d66a4",
+  "bytes": 9946968,
+  "format": "pg_dump custom",
+  "container": "vfl-postgres",
+  "bind": "127.0.0.1:5436",
+  "facts": 44511,
+  "gitignored": true,
+  "restore": "evidence/phase3/restore-qualification.json",
+  "note": "The dump is not committed. Restoration was qualified in a disposable database named vfl-disposable-restore. The operational container was not removed."
+}

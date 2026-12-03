@@ -13,3 +13,5 @@ Status values mean:
 `docs/engineering/CLOSURE.md` is a record of that evidence. It is not an audit, a legal certification, a government adoption, or a production security certification.
 
 Phase II records a bounded real-data qualification in `evidence/phase2/qualification.json`. A `qualified` row means the cited local command passed for the cited behavior. It does not mean the full historical corpus was ingested, and it does not mean `refinesImplementation` became true.
+
+Phase III keeps that boundary. Isolated qualification, the Table 5 investigation, governed sync for Treasury tables 2 and 6, the printed local budget lines, and the PostgreSQL browser pass are recorded in `docs/engineering/CLOSURE.md` and `evidence/phase3/`. They do not certify the ledger and they do not claim nationwide coverage.

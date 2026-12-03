@@ -1,0 +1,12 @@
+{
+  "generatedAt": "2026-12-03T12:52:00Z",
+  "ledgerId": "observer-us",
+  "retainedRoot": "62b4f24a49edc59902893e033295048adfeef522b6c58f031730a883a517d3ba",
+  "retainedSize": 44511,
+  "leafCount": 52309,
+  "prefixMatches": true,
+  "extended": true,
+  "phase2BundleSha256": "2381574cfbb42dd783ce6d91a2e5977bc3f55ebb30068c99448b90f513943bb6",
+  "phase2BundleBytes": 118061667,
+  "note": "The phase2 observer bundle was not regenerated and its sidecar hash was not replaced. The retained signature covers the first 44511 leaves. Later leaves extend that prefix and do not carry a new signature. An anchor commits to bytes. It does not prove publisher completeness or correctness."
+}

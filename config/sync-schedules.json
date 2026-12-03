@@ -1,0 +1,52 @@
+{
+  "sources": [
+    {
+      "id": "mts-table-2",
+      "table": "mts_table_2",
+      "tableNumber": "2",
+      "cadence": "monthly",
+      "minIntervalHours": 24,
+      "pageSize": 500,
+      "enabled": true,
+      "keyPrefix": "mts|t2|",
+      "expectedAmountFields": ["current_month_budget_amt", "current_fytd_budget_amt", "prior_fytd_budget_amt", "current_year_budget_est_amt", "next_year_budget_est_amt"],
+      "note": "Monthly Treasury Statement Table 2 budget columns for fiscal years 2025, 2026, and 2027. Bounded to that filter. Not added to Table 4 or Table 5."
+    },
+    {
+      "id": "mts-table-6",
+      "table": "mts_table_6",
+      "tableNumber": "6",
+      "cadence": "monthly",
+      "minIntervalHours": 24,
+      "pageSize": 500,
+      "enabled": true,
+      "keyPrefix": "mts|t6|",
+      "expectedAmountFields": ["current_month_net_txn_amt", "fytd_net_txn_amt", "prior_fytd_net_txn_amt", "begin_year_acct_bal_amt", "begin_month_acct_bal_amt", "close_month_acct_bal_amt"],
+      "note": "Monthly Treasury Statement Table 6 means of financing for the same fiscal-year filter. Balances are not period flows."
+    },
+    {
+      "id": "mts-table-4",
+      "table": "mts_table_4",
+      "tableNumber": "4",
+      "cadence": "monthly",
+      "minIntervalHours": 24,
+      "pageSize": 500,
+      "enabled": false,
+      "keyPrefix": "mts|t4|",
+      "expectedAmountFields": [],
+      "note": "Already stored. Manual sync stays available. A failed run must not replace the stored receipts."
+    },
+    {
+      "id": "mts-table-5",
+      "table": "mts_table_5",
+      "tableNumber": "5",
+      "cadence": "monthly",
+      "minIntervalHours": 24,
+      "pageSize": 500,
+      "enabled": false,
+      "keyPrefix": "mts|t5|",
+      "expectedAmountFields": [],
+      "note": "Already stored through level 1 and named totals. Deeper program lines remain omitted and counted. Do not enable a national refetch from this schedule."
+    }
+  ]
+}

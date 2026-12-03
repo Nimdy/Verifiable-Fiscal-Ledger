@@ -32,7 +32,7 @@ npm run ingest:treasury
 
 This fetches the Treasury page, a five-row USAspending sample, the Census unit-response workbook, and the two Florida landing pages. It writes `data/` (gitignored) and `evidence/public-sources/`.
 
-`npm run ingest:phase2` loads Monthly Treasury Statement tables, the frozen USAspending qualification set, and the four Florida EDR workbooks. It needs the writer role. `npm run qualify:phase2` is the destructive local qualification: it removes the container named `vfl-postgres`, ingests again, and writes `evidence/phase2/`. Do not run it, or `npm run test:pg`, against a database you intend to keep.
+`npm run ingest:phase2` loads Monthly Treasury Statement tables, the frozen USAspending qualification set, and the four Florida EDR workbooks. It needs the writer role. `npm run qualify:phase2` now refuses to destroy the container named `vfl-postgres` and does not rewrite its password file. It is not the way to refresh a populated database. `npm run sync:once` fetches the enabled schedules in `config/sync-schedules.json`. A failed or incomplete sync does not delete facts. `npm run import:budgets` admits printed budget lines from local PDFs and leaves an unchanged observation on the same bytes. `npm run investigate:table5` is read-only.
 
 The operator listens on `127.0.0.1:8891` when started with `npm run operator` and `VFL_WRITER_URL`. It does not migrate. The writer cannot create tables. A mode `0600` writer URL may live at `/tmp/vfl-writer.url`. The operator holds the synthetic journal keys. The public server does not.
 
@@ -46,7 +46,7 @@ npx tsx scripts/bench.ts
 node scripts/browser-campaign.mjs
 ```
 
-`test:pg` deletes and recreates a container named exactly `vfl-postgres`, writes a mode `0600` password file at `/tmp/vfl-pg.env`, and does not print the password. The Docker administrator can still see the container environment.
+`test:pg` creates and removes only a container whose name starts with `vfl-disposable-`. The current test container is `vfl-disposable-pg-test` on `127.0.0.1:5437`. It does not remove `vfl-postgres` and it does not write `/tmp/vfl-pg.env`. `npm run backup:operational` writes a new gitignored custom dump and refuses to overwrite an existing file. `npm run restore:check` restores the pre-sync dump into `vfl-disposable-restore` on `127.0.0.1:5438`, then removes that disposable container and volume. `npm run restore:check -- --manifest evidence/phase3/after-sync-backup.json` restores the later dump into that same disposable database. Either restore fails if `vfl-postgres` is not still running. Do not point either command at the operational database.
 
 `test:python` expects `verifier/.venv` with `PyNaCl==1.5.0` from `verifier/requirements.txt`. Create it with `python3 -m venv verifier/.venv && verifier/.venv/bin/pip install -r verifier/requirements.txt`. This virtualenv is not the voting verifier.
 
@@ -58,4 +58,4 @@ The browser campaign uses the Chromium binary at `~/.cache/ms-playwright/chromiu
 
 ## Stop
 
-Stop the fiscal server you started. Do not stop unrelated voting-platform processes. To remove only the fiscal database container after a local lab: `docker rm -f vfl-postgres`.
+Stop the fiscal server you started. Do not stop unrelated voting-platform processes. Do not run `docker rm` against `vfl-postgres` while it holds the operational dataset. A restart of that container is `docker restart vfl-postgres`. Disposable qualification containers use the `vfl-disposable-` prefix and are the only containers the tests remove.

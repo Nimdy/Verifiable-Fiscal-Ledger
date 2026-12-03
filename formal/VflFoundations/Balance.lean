@@ -49,4 +49,10 @@ theorem monthly_not_fytd : seriesCompatible "monthly" "fytd" = false := by
 theorem transfer_conserves (sent : Int) : sent + (-sent) = 0 := by
   omega
 
+/-- A correction reverses the recorded integer and posts the revised integer.
+The net equals the revised integer. This does not mention stored rows. -/
+theorem correction_restores (original revised : Int) :
+    (original + (-original)) + revised = revised := by
+  omega
+
 end Vfl

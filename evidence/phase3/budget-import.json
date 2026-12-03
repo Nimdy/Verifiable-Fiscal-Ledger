@@ -1,0 +1,98 @@
+{
+  "generatedAt": "2026-12-03T12:38:06.643Z",
+  "identities": [
+    {
+      "name": "seminole-amendment-absolute-identity",
+      "holds": true
+    },
+    {
+      "name": "seminole-taxes-variance-identity",
+      "holds": true
+    },
+    {
+      "name": "seminole-general-fund-variance-identity",
+      "holds": true
+    },
+    {
+      "name": "sanford-ad-valorem-share-not-forced",
+      "holds": true
+    }
+  ],
+  "documents": [
+    {
+      "datasetId": "sanford-fy2026-adopted-budget",
+      "status": "unchanged",
+      "facts": 8,
+      "sha256": "73d25ad4a9e55a1e1db1afbbbc53cb4986d455a405340ee59d946d6c831451c3",
+      "bytes": 14915235
+    },
+    {
+      "datasetId": "sanford-fy2027-adopted-budget",
+      "status": "unchanged",
+      "facts": 3,
+      "sha256": "a4326096eb7c32e6ac0443de8fba3349e63838bf6829a69d68b2fb1402cea563",
+      "bytes": 789309
+    },
+    {
+      "datasetId": "seminole-fy2026-tentative-budget",
+      "status": "unchanged",
+      "facts": 23,
+      "sha256": "7e55cc76602fd2dc0a15a2350b4240b8cb6c31b3f21a19f2d5cdaf30a102fc84",
+      "bytes": 1995476
+    },
+    {
+      "datasetId": "seminole-fy2025-budget-amendments",
+      "status": "unchanged",
+      "facts": 3,
+      "sha256": "79e13d017da72a448c3f0484a0826a56b7b52407931301683775e6dc615410d1",
+      "bytes": 898638
+    }
+  ],
+  "probes": [
+    {
+      "url": "https://flauditor.gov/",
+      "jurisdictionId": "us-fl",
+      "label": "Florida Auditor General",
+      "status": "200",
+      "classification": "html-landing-not-a-dataset"
+    },
+    {
+      "url": "https://www.myfloridacfo.com/division/aa/reports",
+      "jurisdictionId": "us-fl",
+      "label": "Florida CFO agency reports",
+      "status": "200",
+      "classification": "html-landing-not-a-dataset"
+    },
+    {
+      "url": "https://facts.fldfs.com/",
+      "jurisdictionId": "us-fl",
+      "label": "Florida FACTS",
+      "status": "200",
+      "classification": "html-landing-not-a-dataset"
+    },
+    {
+      "url": "https://logerx.myfloridacfo.gov/LogerX/PublicReportsMenu",
+      "jurisdictionId": "us-fl",
+      "label": "LogerX public reports menu",
+      "status": "200",
+      "classification": "html-landing-not-a-dataset"
+    },
+    {
+      "url": "https://sanfordfl.gov/government/departments/financial-services/",
+      "jurisdictionId": "us-fl-sanford",
+      "label": "Sanford financial services page",
+      "status": "404",
+      "classification": "unavailable"
+    },
+    {
+      "url": "https://www.seminolecountyfl.gov/departments-services/county-managers-office/finance/",
+      "jurisdictionId": "us-fl-seminole-county",
+      "label": "Seminole finance page",
+      "status": "404",
+      "classification": "unavailable"
+    }
+  ],
+  "facts": 52309,
+  "leaves": 52309,
+  "note": "PDF bytes are not committed. Parenthetical literals were not rewritten. Millage was not stored as USD. Millions were not stored as cents. No budget-to-actual edge was created. No vendor payment was invented."
+}

@@ -17,7 +17,7 @@
     {"id": "restricted-bytes", "status": "qualified", "evidence": "SSN fixture publicBytes null"},
     {"id": "python-verifier", "status": "qualified", "evidence": "fresh bundle accepted, changed leaf rejected"},
     {"id": "lean-abstract-model", "status": "qualified", "evidence": "lake build, refinesImplementation false"},
-    {"id": "postgres-qualification", "status": "qualified", "evidence": "test/pg.test.ts on 127.0.0.1:5436"},
+    {"id": "postgres-qualification", "status": "qualified", "evidence": "test/pg.test.ts on vfl-disposable-pg-test port 5437; operational vfl-postgres on 5436 is not removed"},
     {"id": "public-ui-reads-postgres", "status": "qualified", "evidence": "vfl_reader on 127.0.0.1:8890; writer credential absent; Harbor file mode unchanged"},
     {"id": "browser-campaign", "status": "qualified", "evidence": "evidence/browser/campaign.json 47 steps"},
     {"id": "in-memory-benchmark", "status": "measured", "evidence": "1000 journals 48 ms, 5000 journals 176 ms"},
@@ -29,6 +29,13 @@
     {"id": "sqlite", "status": "not-shipped", "evidence": "no SQLite adapter and no equivalence claim"},
     {"id": "rust-wasm", "status": "not-shipped", "evidence": "verifiers are TypeScript and Python"},
     {"id": "nextjs-ui", "status": "not-adopted", "evidence": "docs/adr/0001-public-surface.md"},
-    {"id": "voting-code-reuse", "status": "excluded", "evidence": "docs/architecture/DONOR_MATRIX.md"}
+    {"id": "voting-code-reuse", "status": "excluded", "evidence": "docs/architecture/DONOR_MATRIX.md"},
+    {"id": "qualification-isolation", "status": "qualified", "evidence": "src/pg-safety.ts; pre-sync restore of 44511 facts and after-sync restore of 52309 facts; operational container kept"},
+    {"id": "sync-and-change-events", "status": "qualified", "evidence": "tables 2 and 6 updated then unchanged; no fact delete; evidence in the reader"},
+    {"id": "table5-investigation", "status": "qualified", "evidence": "25 periods mapping-defect; literals unchanged; evidence/phase3/table5-investigation.json"},
+    {"id": "local-budget-coverage", "status": "partial", "evidence": "confirmed Sanford and Seminole PDF tokens only; audited statements and procurement remain gaps"},
+    {"id": "browser-postgresql", "status": "qualified", "evidence": "evidence/phase3/browser-qualification.json; distinct from the file-mode campaign"},
+    {"id": "restart-after-sync", "status": "qualified", "evidence": "evidence/phase3/restart-qualification.json; prefix of 44511 leaves extended to 52309"},
+    {"id": "national-corpus", "status": "not-claimed", "evidence": "MTS year filter, 25 USAspending awards, two Florida jurisdictions"}
   ]
 }

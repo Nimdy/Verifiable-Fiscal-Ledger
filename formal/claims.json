@@ -9,6 +9,7 @@
     "Vfl.balanced_reversal",
     "Vfl.monthly_not_fytd",
     "Vfl.transfer_conserves",
+    "Vfl.correction_restores",
     "Vfl.accept_idempotent",
     "Vfl.append_extends",
     "Vfl.spend_fits",

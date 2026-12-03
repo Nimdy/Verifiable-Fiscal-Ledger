@@ -112,7 +112,38 @@ export type ExplorerView = {
   checkpoint: ExplorerCheckpoint | null;
   journals: PersistedJournal[];
   reviews: ExplorerReview[];
+  changes?: {
+    id: string;
+    kind: string;
+    naturalKey: string;
+    oldFactId: string | null;
+    newFactId: string | null;
+    oldLiteral: string | null;
+    newLiteral: string | null;
+    differenceMinor: string | null;
+    effectiveOn: string | null;
+    observedAt: string;
+    period: string | null;
+    observationId: string | null;
+    note: string;
+  }[];
+  syncRuns?: {
+    id: string;
+    sourceId: string;
+    startedAt: string;
+    finishedAt: string | null;
+    disposition: string;
+    note: string;
+    fetchedCount: number | null;
+    schemaFingerprint: string | null;
+  }[];
+  leafCanonicals?: string[];
 };
+
+/** A correction reverses the recorded integer and posts the revised integer. The net is the revised integer. */
+export function correctionRestores(original: bigint, revised: bigint): boolean {
+  return (original + -original) + revised === revised;
+}
 
 const DECIMAL = /^-?(?:0|[1-9]\d*)(?:\.\d+)?$/;
 

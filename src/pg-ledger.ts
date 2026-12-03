@@ -14,7 +14,7 @@ const migrationsDir = join(dirname(fileURLToPath(import.meta.url)), '../db');
 
 export async function migrate(client: pg.PoolClient): Promise<void> {
   await client.query('CREATE TABLE IF NOT EXISTS schema_migrations (version text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())');
-  for (const version of ['001_init.sql', '002_reviews.sql', '003_operations.sql']) {
+  for (const version of ['001_init.sql', '002_reviews.sql', '003_operations.sql', '004_continuity.sql']) {
     const existing = await client.query('SELECT 1 FROM schema_migrations WHERE version = $1', [version]);
     if (existing.rowCount) continue;
     const sql = readFileSync(join(migrationsDir, version), 'utf8');

@@ -1,0 +1,41 @@
+{
+  "generatedAt": "2026-12-03T12:52:33.140Z",
+  "dump": "data/backups/vfl-operational-2026-12-03-after-sync.dump",
+  "sha256": "ac526f0fc500048633f6956a42745e2dbcd34c12b22d7f78fe2d06251da87bdf",
+  "bytes": 34136584,
+  "restoredFacts": 52309,
+  "expectedFacts": 52309,
+  "restoredLeaves": 52309,
+  "expectedLeaves": 52309,
+  "journals": [
+    "op-browser-1",
+    "op-browser-2",
+    "op-browser-3"
+  ],
+  "anchors": [
+    "confirmed",
+    "duplicate",
+    "rejected-root",
+    "reorged"
+  ],
+  "jurisdictions": [
+    {
+      "jurisdiction_id": "qualification-fixture",
+      "count": 2
+    },
+    {
+      "jurisdiction_id": "us-federal",
+      "count": 36494
+    },
+    {
+      "jurisdiction_id": "us-fl-sanford",
+      "count": 5831
+    },
+    {
+      "jurisdiction_id": "us-fl-seminole-county",
+      "count": 9982
+    }
+  ],
+  "operationalContainerUntouched": true,
+  "ok": true
+}

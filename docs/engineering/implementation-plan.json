@@ -126,6 +126,13 @@
       "acceptance": "Evidence, gaps, and external blockers are written. Closure is not a certification.",
       "status": "partial",
       "evidence": ["docs/engineering/CLOSURE.md"]
+    },
+    {
+      "id": "F18",
+      "name": "Continuous accountability qualification",
+      "acceptance": "Isolated qualification, backup restore, sync, change events, discrepancy investigation, bounded coverage, and a PostgreSQL browser pass. Not a certification and not nationwide completeness.",
+      "status": "qualified",
+      "evidence": ["docs/engineering/CLOSURE.md", "evidence/phase3/browser-qualification.json", "evidence/phase3/restore-qualification.json", "evidence/phase3/table5-investigation.json"]
     }
   ]
 }

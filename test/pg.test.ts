@@ -9,22 +9,30 @@ import { migrate, postJournal } from '../src/pg-ledger.ts';
 import { exactAmount } from '../src/money.ts';
 import { freshKey, signBody, signCommitment } from '../src/sign.ts';
 import { journalBytes, type JournalEntry } from '../src/accounting.ts';
+import { assertDisposableName } from '../src/pg-safety.ts';
 
 const docker = '/mnt/c/Program Files/Docker/Docker/resources/bin/docker.exe';
 const ledgerId = 'pg-lab';
+const container = 'vfl-disposable-pg-test';
+const volume = 'vfl-disposable-pg-test-data';
+const port = 5437;
+const envFile = '/tmp/vfl-pg-test.env';
 
 test('postgres commits journals atomically and enforces least privilege', async () => {
   const superPassword = randomBytes(18).toString('hex');
   const writerPassword = randomBytes(18).toString('hex');
   const readerPassword = randomBytes(18).toString('hex');
-  writeFileSync('/tmp/vfl-pg.env', `POSTGRES_PASSWORD=${superPassword}\nPOSTGRES_USER=vfl\nPOSTGRES_DB=vfl\n`, { mode: 0o600 });
-  chmodSync('/tmp/vfl-pg.env', 0o600);
-  try { execFileSync(docker, ['rm', '-f', 'vfl-postgres'], { stdio: 'ignore' }); } catch { /* no previous lab container */ }
-  execFileSync(docker, ['run', '-d', '--name', 'vfl-postgres', '--env-file', '/tmp/vfl-pg.env', '-p', '127.0.0.1:5436:5432', 'postgres:16'], { stdio: 'ignore' });
+  assertDisposableName(container);
+  assertDisposableName(volume);
+  writeFileSync(envFile, `POSTGRES_PASSWORD=${superPassword}\nPOSTGRES_USER=vfl\nPOSTGRES_DB=vfl\n`, { mode: 0o600 });
+  chmodSync(envFile, 0o600);
+  try { execFileSync(docker, ['rm', '-f', container], { stdio: 'ignore' }); } catch { /* no previous disposable container */ }
+  try { execFileSync(docker, ['volume', 'rm', '-f', volume], { stdio: 'ignore' }); } catch { /* no previous disposable volume */ }
+  execFileSync(docker, ['run', '-d', '--name', container, '--env-file', envFile, '-p', `127.0.0.1:${port}:5432`, '-v', `${volume}:/var/lib/postgresql/data`, 'postgres:16'], { stdio: 'ignore' });
   await waitReady();
   await waitForLogin(superPassword);
 
-  const admin = quietPool(new pg.Pool({ host: '127.0.0.1', port: 5436, user: 'vfl', password: superPassword, database: 'vfl' }));
+  const admin = quietPool(new pg.Pool({ host: '127.0.0.1', port, user: 'vfl', password: superPassword, database: 'vfl' }));
   let writer: pg.Pool | undefined;
   let reader: pg.Pool | undefined;
   try {
@@ -50,7 +58,7 @@ test('postgres commits journals atomically and enforces least privilege', async 
     ],
     separation: [['propose-journal', 'approve-journal']],
   };
-  writer = quietPool(new pg.Pool({ host: '127.0.0.1', port: 5436, user: 'vfl_writer', password: writerPassword, database: 'vfl' }));
+  writer = quietPool(new pg.Pool({ host: '127.0.0.1', port, user: 'vfl_writer', password: writerPassword, database: 'vfl' }));
   const entry = sample('pg-1', '2500');
   const first = await postSigned(writer, policy, proposer.secretKey, approver.secretKey, 'pg-key-1', entry);
   const replay = await postSigned(writer, policy, proposer.secretKey, approver.secretKey, 'pg-key-1', entry);
@@ -80,13 +88,13 @@ test('postgres commits journals atomically and enforces least privilege', async 
   const rolled = await writer.query('SELECT count(*)::int AS count FROM journals WHERE id = $1', ['rolled-back']);
   assert.equal(rolled.rows[0].count, 0);
 
-  reader = quietPool(new pg.Pool({ host: '127.0.0.1', port: 5436, user: 'vfl_reader', password: readerPassword, database: 'vfl' }));
+  reader = quietPool(new pg.Pool({ host: '127.0.0.1', port, user: 'vfl_reader', password: readerPassword, database: 'vfl' }));
   const visible = await reader.query('SELECT count(*)::int AS count FROM journals');
   assert.equal(visible.rows[0].count, 2);
   await assert.rejects(reader.query(`INSERT INTO journals (id, ledger_id, body_sha256, canonical, proposal_sig, proposal_pub, acceptance_sig, acceptance_pub) VALUES ('nope', 'pg-lab', 'aa', '{}', 'bb', 'cc', 'bb', 'cc')`));
   await assert.rejects(writer.query(`UPDATE journals SET canonical = '{}' WHERE id = 'pg-1'`));
   await assert.rejects(writer.query(`DELETE FROM journals WHERE id = 'pg-1'`));
-  const wrong = new pg.Client({ host: '127.0.0.1', port: 5436, user: 'vfl_writer', password: 'wrong-password', database: 'vfl' });
+  const wrong = new pg.Client({ host: '127.0.0.1', port, user: 'vfl_writer', password: 'wrong-password', database: 'vfl' });
   wrong.on('error', () => undefined);
   await assert.rejects(wrong.connect());
   await wrong.end().catch(() => undefined);
@@ -95,20 +103,20 @@ test('postgres commits journals atomically and enforces least privilege', async 
   const killed = await writer.query(`SELECT count(*)::int AS count FROM journals WHERE id = 'killed-row'`);
   assert.equal(killed.rows[0].count, 0);
 
-  execFileSync(docker, ['restart', 'vfl-postgres'], { stdio: 'ignore' });
+  execFileSync(docker, ['restart', container], { stdio: 'ignore' });
   await waitReady();
   await waitForLogin(superPassword);
   const afterRestart = await queryCount(writer, 'SELECT count(*)::int AS count FROM journals');
   assert.equal(afterRestart, 2);
 
-  const dump = execFileSync(docker, ['exec', 'vfl-postgres', 'pg_dump', '-U', 'vfl', '-d', 'vfl', '--no-owner'], { encoding: 'utf8' });
+  const dump = execFileSync(docker, ['exec', container, 'pg_dump', '-U', 'vfl', '-d', 'vfl', '--no-owner'], { encoding: 'utf8' });
   assert.equal(dump.includes(Buffer.from(proposer.secretKey).toString('hex')), false);
   assert.equal(dump.includes('killed-row'), false);
-  execFileSync(docker, ['exec', 'vfl-postgres', 'psql', '-U', 'vfl', '-d', 'postgres', '-c', 'DROP DATABASE IF EXISTS vfl_restore']);
-  execFileSync(docker, ['exec', 'vfl-postgres', 'psql', '-U', 'vfl', '-d', 'postgres', '-c', 'CREATE DATABASE vfl_restore']);
-  execFileSync(docker, ['exec', '-i', 'vfl-postgres', 'psql', '-U', 'vfl', '-d', 'vfl_restore'], { input: dump, stdio: ['pipe', 'ignore', 'ignore'] });
+  execFileSync(docker, ['exec', container, 'psql', '-U', 'vfl', '-d', 'postgres', '-c', 'DROP DATABASE IF EXISTS vfl_restore']);
+  execFileSync(docker, ['exec', container, 'psql', '-U', 'vfl', '-d', 'postgres', '-c', 'CREATE DATABASE vfl_restore']);
+  execFileSync(docker, ['exec', '-i', container, 'psql', '-U', 'vfl', '-d', 'vfl_restore'], { input: dump, stdio: ['pipe', 'ignore', 'ignore'] });
   const restored = await admin.query('SELECT count(*)::int AS count FROM journals');
-  const restoreClient = new pg.Client({ host: '127.0.0.1', port: 5436, user: 'vfl', password: superPassword, database: 'vfl_restore' });
+  const restoreClient = new pg.Client({ host: '127.0.0.1', port, user: 'vfl', password: superPassword, database: 'vfl_restore' });
   await restoreClient.connect();
   const restoreCount = await restoreClient.query('SELECT count(*)::int AS count FROM journals');
   assert.equal(restoreCount.rows[0].count, restored.rows[0].count);
@@ -119,6 +127,10 @@ test('postgres commits journals atomically and enforces least privilege', async 
     await writer?.end();
     await reader?.end();
     await admin.end();
+    assertDisposableName(container);
+    assertDisposableName(volume);
+    try { execFileSync(docker, ['rm', '-f', container], { stdio: 'ignore' }); } catch { /* disposable container already gone */ }
+    try { execFileSync(docker, ['volume', 'rm', '-f', volume], { stdio: 'ignore' }); } catch { /* disposable volume already gone */ }
   }
 });
 
@@ -161,7 +173,7 @@ async function createRole(client: pg.PoolClient, name: string, password: string)
 
 async function waitForLogin(password: string): Promise<void> {
   for (let attempt = 0; attempt < 20; attempt += 1) {
-    const client = new pg.Client({ host: '127.0.0.1', port: 5436, user: 'vfl', password, database: 'vfl' });
+    const client = new pg.Client({ host: '127.0.0.1', port, user: 'vfl', password, database: 'vfl' });
     try {
       await client.connect();
       await client.end();
@@ -191,7 +203,7 @@ async function queryCount(pool: pg.Pool, sql: string): Promise<number> {
 async function waitReady(): Promise<void> {
   for (let attempt = 0; attempt < 40; attempt += 1) {
     try {
-      execFileSync(docker, ['exec', 'vfl-postgres', 'pg_isready', '-U', 'vfl', '-d', 'vfl'], { stdio: 'ignore' });
+      execFileSync(docker, ['exec', container, 'pg_isready', '-U', 'vfl', '-d', 'vfl'], { stdio: 'ignore' });
       return;
     } catch {
       await new Promise((resolve) => setTimeout(resolve, 500));
@@ -204,7 +216,7 @@ function holdAndKill(writerPassword: string): Promise<void> {
   return new Promise((resolve, reject) => {
     const child = spawn(process.execPath, ['scripts/pg-hold.mjs'], {
       cwd: process.cwd(),
-      env: { ...process.env, VFL_WRITER_URL: `postgres://vfl_writer:${encodeURIComponent(writerPassword)}@127.0.0.1:5436/vfl` },
+      env: { ...process.env, VFL_WRITER_URL: `postgres://vfl_writer:${encodeURIComponent(writerPassword)}@127.0.0.1:${port}/vfl` },
       stdio: ['ignore', 'pipe', 'pipe'],
     });
     let output = '';

@@ -4,6 +4,7 @@
 
 import { createHash } from 'node:crypto';
 import { extractJsonInt, sliceJsonArray } from './ingest.ts';
+import { explainOutlayPartition } from './investigate.ts';
 import { addExact, type ExactAmount } from './money.ts';
 import { compareFigures } from './reconcile.ts';
 import {
@@ -36,7 +37,7 @@ export function assertPagesComplete(metas: PageMeta[], rowCount: number): void {
   if (summed !== totalCount || rowCount !== totalCount) throw new Error('fetched rows do not equal total-count');
 }
 
-export function mtsFacts(pages: string[], observationId: string, table: '1' | '4' | '5' | '9'): { facts: ExplorerFact[]; parsedRows: number; keptRows: number; omittedRows: number } {
+export function mtsFacts(pages: string[], observationId: string, table: '1' | '2' | '4' | '5' | '6' | '9'): { facts: ExplorerFact[]; parsedRows: number; keptRows: number; omittedRows: number } {
   const facts: ExplorerFact[] = [];
   let parsedRows = 0;
   let keptRows = 0;
@@ -77,22 +78,18 @@ export function receiptCategoryReconciliation(facts: ExplorerFact[], period: str
 }
 
 export function partitionReconciliation(facts: ExplorerFact[], period: string, series: string, onName: string, offName: string, totalName: string, observationId: string): ExplorerComparison {
-  const scoped = facts.filter((fact) => fact.period === period && fact.series === series && fact.figure?.kind === 'exact');
-  const on = scoped.find((fact) => fact.category === onName);
-  const off = scoped.find((fact) => fact.category === offName);
-  const total = scoped.find((fact) => fact.category === totalName);
-  if (!on || !off || !total || on.figure?.kind !== 'exact' || off.figure?.kind !== 'exact' || total.figure?.kind !== 'exact') {
-    return comparison(observationId, period, 'incomplete', `${onName} + ${offName}`, totalName, 'one side of the on-budget and off-budget check was absent');
+  const finding = explainOutlayPartition(facts, period, series, onName, offName, totalName);
+  const tail = 'On-budget and off-budget are partitions. They are not added to the published total in the explorer. Literals were not modified.';
+  if (finding.classification === 'explained' || finding.classification === 'mapping-defect') {
+    return comparison(observationId, period, 'matched', `${onName} plus ${offName}`, totalName, `${finding.note} ${tail}`);
   }
-  const compared = compareFigures({
-    period,
-    left: { label: `${onName} plus ${offName}`, basis: 'source-reported-aggregate', amount: addExact(on.figure, off.figure), sourceId: observationId },
-    right: { label: totalName, basis: 'source-reported-aggregate', amount: total.figure, sourceId: observationId },
-  });
-  return comparison(observationId, period, compared.status, compared.left.label, compared.right.label, `${compared.note} On-budget and off-budget are partitions. They are not added to the published total in the explorer.`);
+  if (finding.totalLiteral === null || finding.pairs.length === 0) {
+    return comparison(observationId, period, 'incomplete', `${onName} + ${offName}`, totalName, finding.note);
+  }
+  return comparison(observationId, period, 'discrepancy', `${onName} plus ${offName}`, totalName, `${finding.note} ${tail}`);
 }
 
-function rowFacts(row: string, observationId: string, table: '1' | '4' | '5' | '9'): ExplorerFact[] | null {
+function rowFacts(row: string, observationId: string, table: '1' | '2' | '4' | '5' | '6' | '9'): ExplorerFact[] | null {
   const description = quoted(row, 'classification_desc');
   const recordDate = quoted(row, 'record_date');
   const fiscalYear = quoted(row, 'record_fiscal_year');
@@ -107,14 +104,13 @@ function rowFacts(row: string, observationId: string, table: '1' | '4' | '5' | '
   const role = categoryRole(description, dataType, amounts.every((amount) => amount.literal === null));
   if (table === '5' && !keepOutlayRow(level, role, description)) return null;
   const parentId = parent && parent !== 'null' ? parent : null;
-  const estimated = /estimate/i.test(description);
   const base = {
     observationId,
     jurisdictionId: 'us-federal',
     entityId: 'us-treasury',
     period: recordDate,
     fiscalYear,
-    basis: 'source-reported-aggregate',
+    basis: table === '2' ? 'source-reported-budget' : table === '6' ? 'source-reported-financing' : 'source-reported-aggregate',
     parentId,
     accountCode: null,
     sequenceLevel: level,
@@ -141,9 +137,9 @@ function rowFacts(row: string, observationId: string, table: '1' | '4' | '5' | '
   const facts: ExplorerFact[] = [];
   for (const amount of amounts) {
     if (amount.literal === null) continue;
-    const kind = classifyAmount(amount.field);
+    const kind = classifyAmount(amount.field, table);
     if (!kind) continue;
-    const money = moneyFromLiteral(amount.literal, estimated);
+    const money = moneyFromLiteral(amount.literal, amount.field.includes('_est_') || /estimate/i.test(description));
     const series = table === '9' ? `${kind.series}:t9:${recordType}` : `${kind.series}:t${table}`;
     facts.push(makeFact({
       ...base,
@@ -175,7 +171,9 @@ function categoryRole(description: string, dataType: string, blank: boolean): Ex
   return 'leaf';
 }
 
-function classifyAmount(field: string): { series: string; eventType: string; recordKind: string; note: string } | null {
+function classifyAmount(field: string, table: string): { series: string; eventType: string; recordKind: string; note: string } | null {
+  if (table === '2') return classifyBudget(field);
+  if (table === '6') return classifyFinancing(field);
   const base = field.startsWith('current_month') ? 'monthly' : field.startsWith('current_fytd') ? 'fytd' : field.startsWith('prior_fytd') ? 'prior-fytd' : null;
   if (!base) return null;
   if (field.includes('dfct') || field.includes('sur_amt')) {
@@ -205,6 +203,28 @@ function classifyAmount(field: string): { series: string; eventType: string; rec
   return null;
 }
 
+function classifyBudget(field: string): { series: string; eventType: string; recordKind: string; note: string } | null {
+  if (field === 'current_month_budget_amt') return { series: 'monthly:budget', eventType: 'budget', recordKind: 'budget', note: 'Table 2 monthly budget column. It is not added to Table 4 receipts or Table 5 outlays.' };
+  if (field === 'current_fytd_budget_amt') return { series: 'fytd:budget', eventType: 'budget', recordKind: 'budget', note: 'Table 2 fiscal-year-to-date budget column. It is not an adopted local budget and it is not added to actual receipts.' };
+  if (field === 'prior_fytd_budget_amt') return { series: 'prior-fytd:budget', eventType: 'budget', recordKind: 'budget', note: 'Table 2 prior fiscal-year-to-date budget column. It is not added to the current budget column.' };
+  if (field === 'current_year_budget_est_amt' || field === 'next_year_budget_est_amt') {
+    return { series: 'estimate:budget', eventType: 'budget-estimate', recordKind: 'budget', note: 'President\'s Budget estimate published on Table 2. It stays an estimate and is not added to actual receipts or outlays.' };
+  }
+  return null;
+}
+
+function classifyFinancing(field: string): { series: string; eventType: string; recordKind: string; note: string } | null {
+  if (field === 'current_month_net_txn_amt') return { series: 'monthly:financing', eventType: 'financing', recordKind: 'normalized-fact', note: 'Table 6 means-of-financing net transaction for the month. It is not a receipt and not an outlay.' };
+  if (field === 'fytd_net_txn_amt') return { series: 'fytd:financing', eventType: 'financing', recordKind: 'normalized-fact', note: 'Table 6 fiscal-year-to-date financing transaction. It is not added to Table 5 outlays.' };
+  if (field === 'prior_fytd_net_txn_amt') return { series: 'prior-fytd:financing', eventType: 'financing', recordKind: 'normalized-fact', note: 'Table 6 prior fiscal-year-to-date financing transaction. It is not added to the current financing series.' };
+  if (field.endsWith('_acct_bal_amt')) return { series: 'balance:financing', eventType: 'balance', recordKind: 'balance', note: 'Table 6 account balance. A balance is not a period flow and it is not added to receipts or outlays.' };
+  return null;
+}
+
+export function observeAmountFields(raw: string): string[] {
+  return [...new Set([...raw.matchAll(/"([A-Za-z0-9_]+_amt)"/g)].map((match) => match[1]!))].sort();
+}
+
 function tableNote(table: string, specific: string): string {
   const common = 'The API literal is stored as US dollars because the publisher format token is $10.20 and the magnitudes match published dollar totals. The dataset narrative also says millions. This import does not rescale. The text null is unavailable, not zero.';
   const tableNoteText = table === '1'
@@ -213,7 +233,11 @@ function tableNote(table: string, specific: string): string {
       ? 'Program-detail lines below level 1 are counted for completeness and are not stored. Department totals are the published Total lines. They are not added to Total Outlays here.'
       : table === '9'
         ? 'Functional lines keep their record type. They are not added to Table 4 or Table 5.'
-        : 'Child lines are not added to a published Total line in the explorer. A named reconciliation may compare them.';
+        : table === '2'
+          ? 'Budget columns and estimates stay in Table 2 series. They are not added to Table 4 or Table 5.'
+          : table === '6'
+            ? 'Means of financing and account balances stay in Table 6 series. They are not receipts and not outlays.'
+            : 'Child lines are not added to a published Total line in the explorer. A named reconciliation may compare them.';
   return `${specific} ${common} ${tableNoteText}`;
 }
 

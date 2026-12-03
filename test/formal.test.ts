@@ -18,7 +18,9 @@ test('the abstract Lean model builds and invalid fixtures are rejected', () => {
   assert.equal(checked('fixtures/OneEqTwo.lean'), false);
   assert.match(readFileSync('test/core.test.ts', 'utf8'), /balanceOf\(postings, 'expense', 'debit'\)\?\.minor, '0'/);
   assert.match(readFileSync('formal/VflFoundations/Balance.lean', 'utf8'), /theorem monthly_not_fytd/);
+  assert.match(readFileSync('formal/VflFoundations/Balance.lean', 'utf8'), /theorem correction_restores/);
   assert.match(readFileSync('test/phase2.test.ts', 'utf8'), /monthly_not_fytd/);
+  assert.match(readFileSync('test/phase3.test.ts', 'utf8'), /correctionRestores/);
   console.log('formal qualification passed');
 });
 

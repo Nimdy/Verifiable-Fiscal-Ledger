@@ -7,7 +7,9 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import pg from 'pg';
 import { demonstrate } from './adversary.ts';
+import { prefixExtends, rootOf } from './continuity.ts';
 import { exploreAward, exploreFact } from './explore-render.ts';
+import { buildAlerts, outlayFindings } from './monitoring.ts';
 import { observerBundle } from './observer-evidence.ts';
 import { loadExplorer } from './operations-db.ts';
 import { renderPage } from './render.ts';
@@ -39,7 +41,12 @@ export async function startServer(port: number, dataDir = process.env.VFL_DATA ?
     state.databaseRole = 'reader';
   }
   const server = createServer((request, response) => {
-    handle(state, request, response);
+    try {
+      handle(state, request, response);
+    } catch (error) {
+      console.error(error instanceof Error ? error.message : 'render failed');
+      if (!response.headersSent) send(response, 500, 'text/plain', 'This page could not be rendered.');
+    }
   });
   return new Promise((resolve, reject) => {
     server.listen(port, '127.0.0.1', () => {
@@ -140,12 +147,32 @@ export function handle(state: AppState, request: IncomingMessage, response: Serv
     send(response, observation ? 200 : 404, 'text/html; charset=utf-8', html);
     return;
   }
-  const known = ['/', '/jurisdictions', '/flows', '/revenue', '/budgets', '/contracts', '/expenditures', '/vendors', '/reconciliation', '/verification', '/sources', '/lab', '/adversary', '/system'];
+  const known = ['/', '/jurisdictions', '/flows', '/revenue', '/budgets', '/contracts', '/expenditures', '/vendors', '/reconciliation', '/investigation', '/monitoring', '/changes', '/verification', '/sources', '/lab', '/adversary', '/system'];
   if (!known.includes(url.pathname)) {
     send(response, 404, 'text/html; charset=utf-8', renderPage('/missing', state.snapshot, url.searchParams));
     return;
   }
   send(response, 200, 'text/html; charset=utf-8', renderPage(url.pathname, state.snapshot, url.searchParams));
+}
+
+function observerApi(pathname: string, snapshot: PublicSnapshot): unknown {
+  const view = snapshot.explorer;
+  if (!view) return { persistence: 'file', note: 'No PostgreSQL reader is connected.' };
+  if (pathname === '/api/monitoring') return { alerts: buildAlerts(view), syncRuns: view.syncRuns ?? [], chainRequired: false };
+  if (pathname === '/api/changes') return { changes: view.changes ?? [], note: 'A revision is not a second execution. The effective period is not the observation time.' };
+  if (pathname === '/api/investigation') return { findings: outlayFindings(view.facts).filter((finding) => finding.classification !== 'explained'), comparisons: view.comparisons.filter((row) => row.status === 'discrepancy') };
+  const leaves = view.leafCanonicals ?? [];
+  const size = view.checkpoint?.size ?? 0;
+  const prefix = leaves.slice(0, size);
+  return {
+    chainRequired: false,
+    retainedRoot: view.checkpoint?.root ?? null,
+    retainedSize: view.checkpoint?.size ?? null,
+    leafCount: leaves.length,
+    prefixMatches: view.checkpoint ? rootOf(prefix) === view.checkpoint.root : false,
+    extended: view.checkpoint && leaves.length >= size && size > 0 ? prefixExtends(prefix, leaves.slice(size)) : false,
+    anchorNote: 'An anchor commits to bytes under the stated chain assumptions. It does not establish completeness or correctness of the publisher accounts.',
+  };
 }
 
 function apiPayload(pathname: string, snapshot: PublicSnapshot, query: URLSearchParams): unknown {
@@ -156,6 +183,9 @@ function apiPayload(pathname: string, snapshot: PublicSnapshot, query: URLSearch
   if (pathname === '/api/relationships') return { edges: snapshot.harbor.edges.slice(0, limit), label: snapshot.harbor.label };
   if (pathname === '/api/reconciliation') return { comparisons: snapshot.harbor.comparisons, anomalies: snapshot.harbor.anomalies, reviews: snapshot.reviews };
   if (pathname === '/api/checkpoints') return { early: snapshot.harbor.early.checkpoint, final: snapshot.harbor.final.checkpoint };
+  if (pathname === '/api/monitoring' || pathname === '/api/changes' || pathname === '/api/investigation' || pathname === '/api/continuity') {
+    return observerApi(pathname, snapshot);
+  }
   return { path: pathname, observerFacts: snapshot.facts.slice(0, limit).length, synthetic: true };
 }
 

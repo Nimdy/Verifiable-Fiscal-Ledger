@@ -1,0 +1,26 @@
+{
+  "generatedAt": "2026-12-03T12:52:00Z",
+  "procedure": "docker restart vfl-postgres, then a new public-server process. The container was not removed.",
+  "budgetsStatus": 200,
+  "missing": [],
+  "health": {
+    "ok": true,
+    "bind": "127.0.0.1",
+    "signerKeyLoaded": false,
+    "databaseOpenedByPublicProcess": true,
+    "databaseRole": "reader",
+    "writerCredentialPresent": false,
+    "databaseUrlPresent": false,
+    "chainRequired": false
+  },
+  "continuity": {
+    "chainRequired": false,
+    "retainedRoot": "62b4f24a49edc59902893e033295048adfeef522b6c58f031730a883a517d3ba",
+    "retainedSize": 44511,
+    "leafCount": 52309,
+    "prefixMatches": true,
+    "extended": true,
+    "anchorNote": "An anchor commits to bytes under the stated chain assumptions. It does not establish completeness or correctness of the publisher accounts."
+  },
+  "ok": true
+}

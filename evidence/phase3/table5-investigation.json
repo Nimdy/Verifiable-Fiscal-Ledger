@@ -1,0 +1,599 @@
+{
+  "generatedAt": "2026-12-03T12:19:34.058Z",
+  "series": "fytd:net-outlay:t5",
+  "periods": 25,
+  "counts": {
+    "mapping-defect": 25
+  },
+  "discrepancyPeriodsStored": [
+    "2024-10-31",
+    "2024-11-30",
+    "2025-03-31",
+    "2025-05-31",
+    "2025-07-31",
+    "2025-09-30",
+    "2025-11-30",
+    "2026-01-31",
+    "2026-03-31",
+    "2026-05-31",
+    "2026-07-31",
+    "2026-09-30"
+  ],
+  "findings": [
+    {
+      "period": "2024-10-31",
+      "classification": "mapping-defect",
+      "totalLiteral": "584220579250.01",
+      "totalLine": "5691",
+      "reproducingPair": {
+        "onLine": "5692",
+        "offLine": "5693",
+        "onLiteral": "475361491521.26",
+        "offLiteral": "108859087728.75",
+        "sumLiteral": "584220579250.01",
+        "matchesTotal": true
+      },
+      "pairCount": 4,
+      "matchingPairs": 1,
+      "independentAgrees": true,
+      "storedComparisonStatus": [
+        "discrepancy"
+      ],
+      "note": "The category names are duplicated. Line 5692 (475361491521.26) plus line 5693 (108859087728.75) equals published Total Outlays 584220579250.01 in exact USD scale 2, with no rescaling. The other same-named lines are a separate published subtotal and are not part of that sum. The stored comparison matched on the name alone. Literals were not modified. This is not a fraud finding.",
+      "literalsUnchanged": true,
+      "fraudLabel": false
+    },
+    {
+      "period": "2024-11-30",
+      "classification": "mapping-defect",
+      "totalLiteral": "1252737943430.87",
+      "totalLine": "5691",
+      "reproducingPair": {
+        "onLine": "5692",
+        "offLine": "5693",
+        "onLiteral": "1021998585337.62",
+        "offLiteral": "230739358093.25",
+        "sumLiteral": "1252737943430.87",
+        "matchesTotal": true
+      },
+      "pairCount": 4,
+      "matchingPairs": 1,
+      "independentAgrees": true,
+      "storedComparisonStatus": [
+        "discrepancy"
+      ],
+      "note": "The category names are duplicated. Line 5692 (1021998585337.62) plus line 5693 (230739358093.25) equals published Total Outlays 1252737943430.87 in exact USD scale 2, with no rescaling. The other same-named lines are a separate published subtotal and are not part of that sum. The stored comparison matched on the name alone. Literals were not modified. This is not a fraud finding.",
+      "literalsUnchanged": true,
+      "fraudLabel": false
+    },
+    {
+      "period": "2024-12-31",
+      "classification": "mapping-defect",
+      "totalLiteral": "1793883735590.54",
+      "totalLine": "5691",
+      "reproducingPair": {
+        "onLine": "5692",
+        "offLine": "5693",
+        "onLiteral": "1475672905511.76",
+        "offLiteral": "318210830078.78",
+        "sumLiteral": "1793883735590.54",
+        "matchesTotal": true
+      },
+      "pairCount": 4,
+      "matchingPairs": 1,
+      "independentAgrees": true,
+      "storedComparisonStatus": [
+        "matched"
+      ],
+      "note": "The category names are duplicated. Line 5692 (1475672905511.76) plus line 5693 (318210830078.78) equals published Total Outlays 1793883735590.54 in exact USD scale 2, with no rescaling. The other same-named lines are a separate published subtotal and are not part of that sum. The stored comparison matched on the name alone. Literals were not modified. This is not a fraud finding.",
+      "literalsUnchanged": true,
+      "fraudLabel": false
+    },
+    {
+      "period": "2025-01-31",
+      "classification": "mapping-defect",
+      "totalLiteral": "2435818284915.96",
+      "totalLine": "5691",
+      "reproducingPair": {
+        "onLine": "5692",
+        "offLine": "5693",
+        "onLiteral": "2005934187634.87",
+        "offLiteral": "429884097281.09",
+        "sumLiteral": "2435818284915.96",
+        "matchesTotal": true
+      },
+      "pairCount": 4,
+      "matchingPairs": 1,
+      "independentAgrees": true,
+      "storedComparisonStatus": [
+        "matched"
+      ],
+      "note": "The category names are duplicated. Line 5692 (2005934187634.87) plus line 5693 (429884097281.09) equals published Total Outlays 2435818284915.96 in exact USD scale 2, with no rescaling. The other same-named lines are a separate published subtotal and are not part of that sum. The stored comparison matched on the name alone. Literals were not modified. This is not a fraud finding.",
+      "literalsUnchanged": true,
+      "fraudLabel": false
+    },
+    {
+      "period": "2025-02-28",
+      "classification": "mapping-defect",
+      "totalLiteral": "3039259163437.80",
+      "totalLine": "5691",
+      "reproducingPair": {
+        "onLine": "5692",
+        "offLine": "5693",
+        "onLiteral": "2483707286647.48",
+        "offLiteral": "555551876790.32",
+        "sumLiteral": "3039259163437.80",
+        "matchesTotal": true
+      },
+      "pairCount": 4,
+      "matchingPairs": 1,
+      "independentAgrees": true,
+      "storedComparisonStatus": [
+        "matched"
+      ],
+      "note": "The category names are duplicated. Line 5692 (2483707286647.48) plus line 5693 (555551876790.32) equals published Total Outlays 3039259163437.80 in exact USD scale 2, with no rescaling. The other same-named lines are a separate published subtotal and are not part of that sum. The stored comparison matched on the name alone. Literals were not modified. This is not a fraud finding.",
+      "literalsUnchanged": true,
+      "fraudLabel": false
+    },
+    {
+      "period": "2025-03-31",
+      "classification": "mapping-defect",
+      "totalLiteral": "3567424658520.48",
+      "totalLine": "5691",
+      "reproducingPair": {
+        "onLine": "5692",
+        "offLine": "5693",
+        "onLiteral": "2868453412251.49",
+        "offLiteral": "698971246268.99",
+        "sumLiteral": "3567424658520.48",
+        "matchesTotal": true
+      },
+      "pairCount": 4,
+      "matchingPairs": 1,
+      "independentAgrees": true,
+      "storedComparisonStatus": [
+        "discrepancy"
+      ],
+      "note": "The category names are duplicated. Line 5692 (2868453412251.49) plus line 5693 (698971246268.99) equals published Total Outlays 3567424658520.48 in exact USD scale 2, with no rescaling. The other same-named lines are a separate published subtotal and are not part of that sum. The stored comparison matched on the name alone. Literals were not modified. This is not a fraud finding.",
+      "literalsUnchanged": true,
+      "fraudLabel": false
+    },
+    {
+      "period": "2025-04-30",
+      "classification": "mapping-defect",
+      "totalLiteral": "4159202287131.33",
+      "totalLine": "5691",
+      "reproducingPair": {
+        "onLine": "5692",
+        "offLine": "5693",
+        "onLiteral": "3345090464557.34",
+        "offLiteral": "814111822573.99",
+        "sumLiteral": "4159202287131.33",
+        "matchesTotal": true
+      },
+      "pairCount": 4,
+      "matchingPairs": 1,
+      "independentAgrees": true,
+      "storedComparisonStatus": [
+        "matched"
+      ],
+      "note": "The category names are duplicated. Line 5692 (3345090464557.34) plus line 5693 (814111822573.99) equals published Total Outlays 4159202287131.33 in exact USD scale 2, with no rescaling. The other same-named lines are a separate published subtotal and are not part of that sum. The stored comparison matched on the name alone. Literals were not modified. This is not a fraud finding.",
+      "literalsUnchanged": true,
+      "fraudLabel": false
+    },
+    {
+      "period": "2025-05-31",
+      "classification": "mapping-defect",
+      "totalLiteral": "4846434905431.53",
+      "totalLine": "5691",
+      "reproducingPair": {
+        "onLine": "5692",
+        "offLine": "5693",
+        "onLiteral": "3901908308150.61",
+        "offLiteral": "944526597280.92",
+        "sumLiteral": "4846434905431.53",
+        "matchesTotal": true
+      },
+      "pairCount": 4,
+      "matchingPairs": 1,
+      "independentAgrees": true,
+      "storedComparisonStatus": [
+        "discrepancy"
+      ],
+      "note": "The category names are duplicated. Line 5692 (3901908308150.61) plus line 5693 (944526597280.92) equals published Total Outlays 4846434905431.53 in exact USD scale 2, with no rescaling. The other same-named lines are a separate published subtotal and are not part of that sum. The stored comparison matched on the name alone. Literals were not modified. This is not a fraud finding.",
+      "literalsUnchanged": true,
+      "fraudLabel": false
+    },
+    {
+      "period": "2025-06-30",
+      "classification": "mapping-defect",
+      "totalLiteral": "5345518215303.20",
+      "totalLine": "5691",
+      "reproducingPair": {
+        "onLine": "5692",
+        "offLine": "5693",
+        "onLiteral": "4294414226649.45",
+        "offLiteral": "1051103988653.75",
+        "sumLiteral": "5345518215303.20",
+        "matchesTotal": true
+      },
+      "pairCount": 4,
+      "matchingPairs": 1,
+      "independentAgrees": true,
+      "storedComparisonStatus": [
+        "matched"
+      ],
+      "note": "The category names are duplicated. Line 5692 (4294414226649.45) plus line 5693 (1051103988653.75) equals published Total Outlays 5345518215303.20 in exact USD scale 2, with no rescaling. The other same-named lines are a separate published subtotal and are not part of that sum. The stored comparison matched on the name alone. Literals were not modified. This is not a fraud finding.",
+      "literalsUnchanged": true,
+      "fraudLabel": false
+    },
+    {
+      "period": "2025-07-31",
+      "classification": "mapping-defect",
+      "totalLiteral": "5975153096081.80",
+      "totalLine": "5691",
+      "reproducingPair": {
+        "onLine": "5692",
+        "offLine": "5693",
+        "onLiteral": "4809657814964.17",
+        "offLiteral": "1165495281117.63",
+        "sumLiteral": "5975153096081.80",
+        "matchesTotal": true
+      },
+      "pairCount": 4,
+      "matchingPairs": 1,
+      "independentAgrees": true,
+      "storedComparisonStatus": [
+        "discrepancy"
+      ],
+      "note": "The category names are duplicated. Line 5692 (4809657814964.17) plus line 5693 (1165495281117.63) equals published Total Outlays 5975153096081.80 in exact USD scale 2, with no rescaling. The other same-named lines are a separate published subtotal and are not part of that sum. The stored comparison matched on the name alone. Literals were not modified. This is not a fraud finding.",
+      "literalsUnchanged": true,
+      "fraudLabel": false
+    },
+    {
+      "period": "2025-08-31",
+      "classification": "mapping-defect",
+      "totalLiteral": "6664260309950.24",
+      "totalLine": "5691",
+      "reproducingPair": {
+        "onLine": "5692",
+        "offLine": "5693",
+        "onLiteral": "5365229482660.23",
+        "offLiteral": "1299030827290.01",
+        "sumLiteral": "6664260309950.24",
+        "matchesTotal": true
+      },
+      "pairCount": 4,
+      "matchingPairs": 1,
+      "independentAgrees": true,
+      "storedComparisonStatus": [
+        "matched"
+      ],
+      "note": "The category names are duplicated. Line 5692 (5365229482660.23) plus line 5693 (1299030827290.01) equals published Total Outlays 6664260309950.24 in exact USD scale 2, with no rescaling. The other same-named lines are a separate published subtotal and are not part of that sum. The stored comparison matched on the name alone. Literals were not modified. This is not a fraud finding.",
+      "literalsUnchanged": true,
+      "fraudLabel": false
+    },
+    {
+      "period": "2025-09-30",
+      "classification": "mapping-defect",
+      "totalLiteral": "7009973667049.30",
+      "totalLine": "5691",
+      "reproducingPair": {
+        "onLine": "5692",
+        "offLine": "5693",
+        "onLiteral": "5578367451526.44",
+        "offLiteral": "1431606215522.86",
+        "sumLiteral": "7009973667049.30",
+        "matchesTotal": true
+      },
+      "pairCount": 4,
+      "matchingPairs": 1,
+      "independentAgrees": true,
+      "storedComparisonStatus": [
+        "discrepancy"
+      ],
+      "note": "The category names are duplicated. Line 5692 (5578367451526.44) plus line 5693 (1431606215522.86) equals published Total Outlays 7009973667049.30 in exact USD scale 2, with no rescaling. The other same-named lines are a separate published subtotal and are not part of that sum. The stored comparison matched on the name alone. Literals were not modified. This is not a fraud finding.",
+      "literalsUnchanged": true,
+      "fraudLabel": false
+    },
+    {
+      "period": "2025-10-31",
+      "classification": "mapping-defect",
+      "totalLiteral": "688721399756.50",
+      "totalLine": "5691",
+      "reproducingPair": {
+        "onLine": "5692",
+        "offLine": "5693",
+        "onLiteral": "567705634771.92",
+        "offLiteral": "121015764984.58",
+        "sumLiteral": "688721399756.50",
+        "matchesTotal": true
+      },
+      "pairCount": 4,
+      "matchingPairs": 1,
+      "independentAgrees": true,
+      "storedComparisonStatus": [
+        "matched"
+      ],
+      "note": "The category names are duplicated. Line 5692 (567705634771.92) plus line 5693 (121015764984.58) equals published Total Outlays 688721399756.50 in exact USD scale 2, with no rescaling. The other same-named lines are a separate published subtotal and are not part of that sum. The stored comparison matched on the name alone. Literals were not modified. This is not a fraud finding.",
+      "literalsUnchanged": true,
+      "fraudLabel": false
+    },
+    {
+      "period": "2025-11-30",
+      "classification": "mapping-defect",
+      "totalLiteral": "1197999770543.38",
+      "totalLine": "5691",
+      "reproducingPair": {
+        "onLine": "5692",
+        "offLine": "5693",
+        "onLiteral": "945280550565.47",
+        "offLiteral": "252719219977.91",
+        "sumLiteral": "1197999770543.38",
+        "matchesTotal": true
+      },
+      "pairCount": 4,
+      "matchingPairs": 1,
+      "independentAgrees": true,
+      "storedComparisonStatus": [
+        "discrepancy"
+      ],
+      "note": "The category names are duplicated. Line 5692 (945280550565.47) plus line 5693 (252719219977.91) equals published Total Outlays 1197999770543.38 in exact USD scale 2, with no rescaling. The other same-named lines are a separate published subtotal and are not part of that sum. The stored comparison matched on the name alone. Literals were not modified. This is not a fraud finding.",
+      "literalsUnchanged": true,
+      "fraudLabel": false
+    },
+    {
+      "period": "2025-12-31",
+      "classification": "mapping-defect",
+      "totalLiteral": "1827133546184.93",
+      "totalLine": "5691",
+      "reproducingPair": {
+        "onLine": "5692",
+        "offLine": "5693",
+        "onLiteral": "1476650488785.89",
+        "offLiteral": "350483057399.04",
+        "sumLiteral": "1827133546184.93",
+        "matchesTotal": true
+      },
+      "pairCount": 4,
+      "matchingPairs": 1,
+      "independentAgrees": true,
+      "storedComparisonStatus": [
+        "matched"
+      ],
+      "note": "The category names are duplicated. Line 5692 (1476650488785.89) plus line 5693 (350483057399.04) equals published Total Outlays 1827133546184.93 in exact USD scale 2, with no rescaling. The other same-named lines are a separate published subtotal and are not part of that sum. The stored comparison matched on the name alone. Literals were not modified. This is not a fraud finding.",
+      "literalsUnchanged": true,
+      "fraudLabel": false
+    },
+    {
+      "period": "2026-01-31",
+      "classification": "mapping-defect",
+      "totalLiteral": "2481669722857.57",
+      "totalLine": "5691",
+      "reproducingPair": {
+        "onLine": "5692",
+        "offLine": "5693",
+        "onLiteral": "2006300407014.51",
+        "offLiteral": "475369315843.06",
+        "sumLiteral": "2481669722857.57",
+        "matchesTotal": true
+      },
+      "pairCount": 4,
+      "matchingPairs": 1,
+      "independentAgrees": true,
+      "storedComparisonStatus": [
+        "discrepancy"
+      ],
+      "note": "The category names are duplicated. Line 5692 (2006300407014.51) plus line 5693 (475369315843.06) equals published Total Outlays 2481669722857.57 in exact USD scale 2, with no rescaling. The other same-named lines are a separate published subtotal and are not part of that sum. The stored comparison matched on the name alone. Literals were not modified. This is not a fraud finding.",
+      "literalsUnchanged": true,
+      "fraudLabel": false
+    },
+    {
+      "period": "2026-02-28",
+      "classification": "mapping-defect",
+      "totalLiteral": "3102409296183.04",
+      "totalLine": "5691",
+      "reproducingPair": {
+        "onLine": "5692",
+        "offLine": "5693",
+        "onLiteral": "2490546121174.44",
+        "offLiteral": "611863175008.60",
+        "sumLiteral": "3102409296183.04",
+        "matchesTotal": true
+      },
+      "pairCount": 4,
+      "matchingPairs": 1,
+      "independentAgrees": true,
+      "storedComparisonStatus": [
+        "matched"
+      ],
+      "note": "The category names are duplicated. Line 5692 (2490546121174.44) plus line 5693 (611863175008.60) equals published Total Outlays 3102409296183.04 in exact USD scale 2, with no rescaling. The other same-named lines are a separate published subtotal and are not part of that sum. The stored comparison matched on the name alone. Literals were not modified. This is not a fraud finding.",
+      "literalsUnchanged": true,
+      "fraudLabel": false
+    },
+    {
+      "period": "2026-03-31",
+      "classification": "mapping-defect",
+      "totalLiteral": "3651372212036.69",
+      "totalLine": "5691",
+      "reproducingPair": {
+        "onLine": "5692",
+        "offLine": "5693",
+        "onLiteral": "2902726408815.78",
+        "offLiteral": "748645803220.91",
+        "sumLiteral": "3651372212036.69",
+        "matchesTotal": true
+      },
+      "pairCount": 4,
+      "matchingPairs": 1,
+      "independentAgrees": true,
+      "storedComparisonStatus": [
+        "discrepancy"
+      ],
+      "note": "The category names are duplicated. Line 5692 (2902726408815.78) plus line 5693 (748645803220.91) equals published Total Outlays 3651372212036.69 in exact USD scale 2, with no rescaling. The other same-named lines are a separate published subtotal and are not part of that sum. The stored comparison matched on the name alone. Literals were not modified. This is not a fraud finding.",
+      "literalsUnchanged": true,
+      "fraudLabel": false
+    },
+    {
+      "period": "2026-04-30",
+      "classification": "mapping-defect",
+      "totalLiteral": "4273688196087.45",
+      "totalLine": "5691",
+      "reproducingPair": {
+        "onLine": "5692",
+        "offLine": "5693",
+        "onLiteral": "3404683195873.31",
+        "offLiteral": "869005000214.14",
+        "sumLiteral": "4273688196087.45",
+        "matchesTotal": true
+      },
+      "pairCount": 4,
+      "matchingPairs": 1,
+      "independentAgrees": true,
+      "storedComparisonStatus": [
+        "matched"
+      ],
+      "note": "The category names are duplicated. Line 5692 (3404683195873.31) plus line 5693 (869005000214.14) equals published Total Outlays 4273688196087.45 in exact USD scale 2, with no rescaling. The other same-named lines are a separate published subtotal and are not part of that sum. The stored comparison matched on the name alone. Literals were not modified. This is not a fraud finding.",
+      "literalsUnchanged": true,
+      "fraudLabel": false
+    },
+    {
+      "period": "2026-05-31",
+      "classification": "mapping-defect",
+      "totalLiteral": "4901851413143.59",
+      "totalLine": "5691",
+      "reproducingPair": {
+        "onLine": "5692",
+        "offLine": "5693",
+        "onLiteral": "3895581896693.19",
+        "offLiteral": "1006269516450.40",
+        "sumLiteral": "4901851413143.59",
+        "matchesTotal": true
+      },
+      "pairCount": 4,
+      "matchingPairs": 1,
+      "independentAgrees": true,
+      "storedComparisonStatus": [
+        "discrepancy"
+      ],
+      "note": "The category names are duplicated. Line 5692 (3895581896693.19) plus line 5693 (1006269516450.40) equals published Total Outlays 4901851413143.59 in exact USD scale 2, with no rescaling. The other same-named lines are a separate published subtotal and are not part of that sum. The stored comparison matched on the name alone. Literals were not modified. This is not a fraud finding.",
+      "literalsUnchanged": true,
+      "fraudLabel": false
+    },
+    {
+      "period": "2026-06-30",
+      "classification": "mapping-defect",
+      "totalLiteral": "5517917965556.91",
+      "totalLine": "5691",
+      "reproducingPair": {
+        "onLine": "5692",
+        "offLine": "5693",
+        "onLiteral": "4399115022464.21",
+        "offLiteral": "1118802943092.70",
+        "sumLiteral": "5517917965556.91",
+        "matchesTotal": true
+      },
+      "pairCount": 4,
+      "matchingPairs": 1,
+      "independentAgrees": true,
+      "storedComparisonStatus": [
+        "matched"
+      ],
+      "note": "The category names are duplicated. Line 5692 (4399115022464.21) plus line 5693 (1118802943092.70) equals published Total Outlays 5517917965556.91 in exact USD scale 2, with no rescaling. The other same-named lines are a separate published subtotal and are not part of that sum. The stored comparison matched on the name alone. Literals were not modified. This is not a fraud finding.",
+      "literalsUnchanged": true,
+      "fraudLabel": false
+    },
+    {
+      "period": "2026-07-31",
+      "classification": "mapping-defect",
+      "totalLiteral": "6284235715734.18",
+      "totalLine": "5691",
+      "reproducingPair": {
+        "onLine": "5692",
+        "offLine": "5693",
+        "onLiteral": "5042324224132.84",
+        "offLiteral": "1241911491601.34",
+        "sumLiteral": "6284235715734.18",
+        "matchesTotal": true
+      },
+      "pairCount": 4,
+      "matchingPairs": 1,
+      "independentAgrees": true,
+      "storedComparisonStatus": [
+        "discrepancy"
+      ],
+      "note": "The category names are duplicated. Line 5692 (5042324224132.84) plus line 5693 (1241911491601.34) equals published Total Outlays 6284235715734.18 in exact USD scale 2, with no rescaling. The other same-named lines are a separate published subtotal and are not part of that sum. The stored comparison matched on the name alone. Literals were not modified. This is not a fraud finding.",
+      "literalsUnchanged": true,
+      "fraudLabel": false
+    },
+    {
+      "period": "2026-08-31",
+      "classification": "mapping-defect",
+      "totalLiteral": "6811043257196.10",
+      "totalLine": "5691",
+      "reproducingPair": {
+        "onLine": "5692",
+        "offLine": "5693",
+        "onLiteral": "5430219103614.22",
+        "offLiteral": "1380824153581.88",
+        "sumLiteral": "6811043257196.10",
+        "matchesTotal": true
+      },
+      "pairCount": 4,
+      "matchingPairs": 1,
+      "independentAgrees": true,
+      "storedComparisonStatus": [
+        "matched"
+      ],
+      "note": "The category names are duplicated. Line 5692 (5430219103614.22) plus line 5693 (1380824153581.88) equals published Total Outlays 6811043257196.10 in exact USD scale 2, with no rescaling. The other same-named lines are a separate published subtotal and are not part of that sum. The stored comparison matched on the name alone. Literals were not modified. This is not a fraud finding.",
+      "literalsUnchanged": true,
+      "fraudLabel": false
+    },
+    {
+      "period": "2026-09-30",
+      "classification": "mapping-defect",
+      "totalLiteral": "7395799983313.23",
+      "totalLine": "5691",
+      "reproducingPair": {
+        "onLine": "5692",
+        "offLine": "5693",
+        "onLiteral": "5877718650090.28",
+        "offLiteral": "1518081333222.95",
+        "sumLiteral": "7395799983313.23",
+        "matchesTotal": true
+      },
+      "pairCount": 4,
+      "matchingPairs": 1,
+      "independentAgrees": true,
+      "storedComparisonStatus": [
+        "discrepancy"
+      ],
+      "note": "The category names are duplicated. Line 5692 (5877718650090.28) plus line 5693 (1518081333222.95) equals published Total Outlays 7395799983313.23 in exact USD scale 2, with no rescaling. The other same-named lines are a separate published subtotal and are not part of that sum. The stored comparison matched on the name alone. Literals were not modified. This is not a fraud finding.",
+      "literalsUnchanged": true,
+      "fraudLabel": false
+    },
+    {
+      "period": "2026-10-31",
+      "classification": "mapping-defect",
+      "totalLiteral": "773003666480.36",
+      "totalLine": "5691",
+      "reproducingPair": {
+        "onLine": "5692",
+        "offLine": "5693",
+        "onLiteral": "650447793892.57",
+        "offLiteral": "122555872587.79",
+        "sumLiteral": "773003666480.36",
+        "matchesTotal": true
+      },
+      "pairCount": 4,
+      "matchingPairs": 1,
+      "independentAgrees": true,
+      "storedComparisonStatus": [
+        "matched"
+      ],
+      "note": "The category names are duplicated. Line 5692 (650447793892.57) plus line 5693 (122555872587.79) equals published Total Outlays 773003666480.36 in exact USD scale 2, with no rescaling. The other same-named lines are a separate published subtotal and are not part of that sum. The stored comparison matched on the name alone. Literals were not modified. This is not a fraud finding.",
+      "literalsUnchanged": true,
+      "fraudLabel": false
+    }
+  ]
+}

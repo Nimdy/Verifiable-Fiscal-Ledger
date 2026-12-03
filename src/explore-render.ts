@@ -1,8 +1,10 @@
 // Follow the Money workspace. Every figure is a stored fact or is labeled synthetic.
 // Aggregate flows, explicit relationships, and unknown links are not presented as one thing.
 
+import { prefixExtends, rootOf } from './continuity.ts';
 import { formatExact, escapeHtml } from './format.ts';
 import { inclusionProof } from './merkle.ts';
+import { buildAlerts, loadRules, outlayFindings, type Alert } from './monitoring.ts';
 import { explorerFactBytes, currentFacts, pooledReceiptTouchesAward, type ExplorerFact, type ExplorerView } from './semantics.ts';
 import type { PublicSnapshot } from './snapshot.ts';
 import { utf8ToBytes } from '@noble/hashes/utils';
@@ -26,7 +28,7 @@ export function exploreOverview(view: ExplorerView): string {
   ${coverageBars(view)}`;
 }
 
-export function exploreWorkspace(snapshot: PublicSnapshot, query: URLSearchParams): string {
+export function exploreWorkspace(snapshot: PublicSnapshot, query: URLSearchParams, settings: { heading?: boolean } = {}): string {
   const view = snapshot.explorer;
   if (!view) return '';
   const current = currentFacts(view.facts);
@@ -54,12 +56,19 @@ export function exploreWorkspace(snapshot: PublicSnapshot, query: URLSearchParam
   const legend = `<p class="note">Aggregate flow: a published total with no path to a payee. Explicit: the source names both records. Inferred: not used for these imports. Unknown: the connection was not published. Federal receipt lines are not edges to awards or vendors. Monthly and fiscal-year-to-date series are not added. Parent and child categories are not added.</p>`;
   if (viewName === 'relationships' || query.get('compare') === 'graph') return `${controls}${legend}${relationshipView(view, current, jurisdiction)}`;
   if (query.get('compare') === 'years') return `${controls}${legend}${yearCompare(current, jurisdiction, series, role, query.get('category') || '')}`;
+  const category = query.get('category') ?? '';
+  const displayed = category ? rows.filter((fact) => fact.category === category) : rows;
   const summary = jurisdiction === 'us-federal' && series === 'fytd:net-receipt:t4' ? receiptSummary(rows) : '';
   const departments = series === 'fytd:net-outlay:t5' ? departmentList(rows) : '';
-  return `<h1>Follow the Money</h1>${controls}${legend}${summary}${departments}
+  const adopted = current.filter((fact) => fact.jurisdictionId === jurisdiction && fact.basis === 'adopted-budget');
+  const execution = adopted.length === 0
+    ? '<p class="gap">Budget execution is not computed. No adopted-budget fact is stored for this jurisdiction, so actual rows are not compared with an appropriation.</p>'
+    : `<h2>Adopted budget rows</h2><p class="gap">These rows are the adopted-budget basis only. No budget-to-actual edge is stored, so execution against EDR actuals is not computed. A budget change is not a disbursement.</p>${factTable(adopted.slice(0, 20))}`;
+  return `${settings.heading === false ? '' : '<h1>Follow the Money</h1>'}${controls}${legend}${summary}${departments}${categoryChart(rows)}
   <h2>${escapeHtml(LABELS[jurisdiction] ?? jurisdiction)}</h2>
-  <p>${rows.length} stored rows for this jurisdiction, year, series, role, and statement date. ${period ? `Statement date ${escapeHtml(period)}.` : ''} Showing ${Math.min(rows.length, 40)}.</p>
-  ${factTable(rows.slice(0, 40))}
+  <p>${displayed.length} stored rows for this selection. ${period ? `Statement date ${escapeHtml(period)}.` : ''} ${category ? `Category ${escapeHtml(category)}.` : ''} Showing ${Math.min(displayed.length, 40)}.</p>
+  ${factTable(displayed.slice(0, 40))}
+  ${execution}
   ${coverageBars(view)}
   ${relationshipView(view, current, jurisdiction)}`;
 }
@@ -122,8 +131,8 @@ export function persistedJournals(view: ExplorerView | undefined): string {
 }
 
 export function exploreVerification(view: ExplorerView, query: URLSearchParams): string {
-  const facts = [...view.facts].sort((left, right) => (left.id < right.id ? -1 : 1));
-  const canonicals = facts.map((fact) => explorerFactBytes(fact));
+  const orderedFacts = [...view.facts].sort((left, right) => (left.id < right.id ? -1 : 1));
+  const canonicals = view.leafCanonicals && view.leafCanonicals.length > 0 ? view.leafCanonicals : orderedFacts.map((fact) => explorerFactBytes(fact));
   const leaves = canonicals.map((text) => utf8ToBytes(text));
   const root = Buffer.from(merkleHash(leaves)).toString('hex');
   const index = Number(query.get('factIndex') ?? '0');
@@ -131,15 +140,75 @@ export function exploreVerification(view: ExplorerView, query: URLSearchParams):
   const included = leaf && index >= 0 && index < leaves.length
     ? checkInclusion(leaf, index, inclusionProof(leaves, index), root, leaves.length)
     : false;
+  const retained = view.checkpoint;
+  const prefix = retained ? canonicals.slice(0, retained.size) : [];
+  const prefixRoot = prefix.length ? rootOf(prefix) : '';
+  const prefixMatches = Boolean(retained) && prefixRoot === retained?.root;
+  const extended = Boolean(retained) && canonicals.length >= (retained?.size ?? 0) && (retained?.size ?? 0) > 0
+    ? prefixExtends(prefix, canonicals.slice(retained?.size ?? 0))
+    : false;
   const anchor = view.anchors.find((row) => row.status === 'confirmed');
   return `<h2>Observer checkpoint</h2>
-  <p>Root ${escapeHtml(root)}. Stored checkpoint ${escapeHtml(view.checkpoint?.root ?? 'none')}. ${view.checkpoint && view.checkpoint.root === root ? 'The stored root matches this process recomputation.' : 'The stored root is absent or does not match this recomputation.'}</p>
-  <p>Leaf ${Number.isInteger(index) ? index : 'none'} is ${included ? 'in this root' : 'not in this root'}.</p>
+  <p>Continuity log root ${escapeHtml(root)}. Retained checkpoint ${escapeHtml(retained?.root ?? 'none')} covering ${retained?.size ?? 0} leaves. ${prefixMatches ? 'The retained checkpoint matches the prefix of this log.' : 'The retained checkpoint does not match this prefix, or no leaf log is loaded.'} ${extended ? 'The later leaves extend that prefix.' : 'Extension is not claimed.'}</p>
+  <p>Leaf ${Number.isInteger(index) ? index : 'none'} is ${included ? 'inside the continuity log' : 'not inside the continuity log'}.</p>
   <form method="get" action="/verification"><label>Leaf index <input name="factIndex" value="${escapeHtml(query.get('factIndex') ?? '0')}"></label><button type="submit">Check inclusion</button></form>
-  <p><a href="/api/evidence?profile=observer">Export observer evidence</a>. The Python verifier checks that file without opening the database.</p>
+  <p><a href="/api/evidence?profile=observer">Export the retained observer bundle</a>. <a href="/api/continuity">Export the continuity summary</a>. The Python verifier checks a bundle without opening the database. Chain connectivity is not required.</p>
   <h2>Chain anchor</h2>
-  ${anchor ? `<p>Confirmed local anchor ${escapeHtml(anchor.txHash)} on chain ${escapeHtml(anchor.chainId)}. The transaction input is the domain-separated root. A chain record is not a statement that the figures are true. The chain is optional: these pages still render when it is down.</p><pre>${escapeHtml(anchor.txInput)}</pre>` : '<p>No confirmed anchor is stored. Reading and verification of the checkpoint do not require one.</p>'}
-  ${view.anchors.filter((row) => row.status !== 'confirmed').map((row) => `<p>${escapeHtml(row.status)} ${escapeHtml(row.txHash)}</p>`).join('')}`;
+  <p class="note">An anchor proves commitment to specific bytes under the stated chain assumptions. It does not establish completeness or correctness of the government accounts. These pages render when the chain is down.</p>
+  ${anchor ? `<p>Confirmed local anchor ${escapeHtml(anchor.txHash)} on chain ${escapeHtml(anchor.chainId)}. The transaction input is the domain-separated root.</p><pre>${escapeHtml(anchor.txInput)}</pre>` : '<p>No confirmed anchor is stored.</p>'}
+  ${view.anchors.filter((row) => row.status !== 'confirmed').map((row) => `<p><span class="pill">${escapeHtml(row.status)}</span> ${escapeHtml(row.txHash)}</p>`).join('')}`;
+}
+
+export function exploreMonitoring(view: ExplorerView, query: URLSearchParams): string {
+  const watch = query.get('watch') ?? '';
+  const rules = loadRules();
+  const alerts = buildAlerts(view).filter((alert) => !watch || alert.jurisdictionId === watch || alert.period === watch);
+  const jurisdictions = distinct(view.facts.map((fact) => fact.jurisdictionId));
+  const runs = view.syncRuns ?? [];
+  return `<h1>Monitoring</h1>
+  <p class="note">Alerts are computed from stored records and the rules in config/monitoring-rules.json. Each alert names its rule, its sources, and its evidence. An alert is not a finding of fraud or corruption. The watchlist is this page address. It is not an account.</p>
+  <form method="get" action="/monitoring">
+    <label>Local watch <select name="watch"><option value="">all stored jurisdictions</option>${options(jurisdictions, watch, LABELS)}</select></label>
+    <button type="submit">Apply watch</button>
+  </form>
+  <p><a href="/api/monitoring">Export these alerts</a></p>
+  <h2>Rules</h2>
+  <ul>${rules.map((rule) => `<li><strong>${escapeHtml(rule.name)}</strong>. ${escapeHtml(rule.comparisonRule)}</li>`).join('')}</ul>
+  <h2>Alerts</h2>
+  ${alerts.length ? alertGroups(alerts) : '<p>No alert matches this watch.</p>'}
+  <h2>Synchronization</h2>
+  ${runs.length ? `<table><caption>Sync runs</caption><thead><tr><th>Source</th><th>Disposition</th><th>When</th><th>Note</th></tr></thead><tbody>${runs.slice(0, 20).map((run) => `<tr><td>${escapeHtml(run.sourceId)}</td><td><span class="pill">${escapeHtml(run.disposition)}</span></td><td>${escapeHtml(run.startedAt)}</td><td>${escapeHtml(run.note)}</td></tr>`).join('')}</tbody></table>` : '<p class="gap">No synchronization run is stored yet. The facts on this server are the last successful import. A missing run is not a withdrawal.</p>'}
+  ${coverageBars(view)}`;
+}
+
+export function exploreChanges(view: ExplorerView): string {
+  const events = view.changes ?? [];
+  const revisions = currentFacts(view.facts).filter((fact) => fact.revisionOf);
+  const kinds = distinct(events.map((event) => event.kind));
+  const counts = kinds.map((kind) => `<tr><td>${escapeHtml(kind)}</td><td>${events.filter((event) => event.kind === kind).length}</td></tr>`).join('');
+  const sample = kinds.flatMap((kind) => events.filter((event) => event.kind === kind).slice(-5).reverse());
+  const rows = sample.map((event) => `<tr><td><span class="pill">${escapeHtml(event.kind)}</span></td><td>${escapeHtml(event.effectiveOn ?? 'not a publisher period')}</td><td>${escapeHtml(event.observedAt)}</td><td>${escapeHtml(event.oldLiteral ?? 'none')} → ${escapeHtml(event.newLiteral ?? 'none')}</td><td>${escapeHtml(event.differenceMinor ?? 'not an exact cent difference')}</td><td>${event.oldFactId ? `<a href="/facts/${escapeHtml(event.oldFactId)}">prior</a>` : ''} ${event.newFactId ? `<a href="/facts/${escapeHtml(event.newFactId)}">later</a>` : ''}</td><td>${escapeHtml(event.note)}</td></tr>`).join('');
+  return `<h1>Financial changes</h1>
+  <p class="note">The effective date is the publisher period. The observed time is when this ledger stored the later bytes. A revision or a withdrawal is not a newly executed transaction. A first stored budget line is a publication, not a second execution. Historical corrections stay attached to the earlier fact.</p>
+  ${events.length ? `<table><caption>Events by kind</caption><thead><tr><th>Kind</th><th>Count</th></tr></thead><tbody>${counts}</tbody></table><table><caption>Latest events of each kind</caption><thead><tr><th>Kind</th><th>Effective</th><th>Observed</th><th>Literals</th><th>Difference, minor units</th><th>Records</th><th>Note</th></tr></thead><tbody>${rows}</tbody></table>` : `<p class="gap">No change event is stored yet. ${revisions.length} current facts point at an earlier version.</p>`}
+  <p><a href="/api/changes">Export the change log</a></p>`;
+}
+
+export function exploreInvestigation(view: ExplorerView): string {
+  const findings = outlayFindings(view.facts).filter((finding) => finding.classification !== 'explained');
+  const queue = view.comparisons.filter((row) => row.status === 'discrepancy');
+  const findingRows = findings.slice(0, 30).map((finding) => {
+    const match = finding.pairs.find((pair) => pair.matchesTotal);
+    return `<tr><td>${escapeHtml(finding.period)}</td><td><span class="pill">${escapeHtml(finding.classification)}</span></td><td>${escapeHtml(finding.totalLiteral ?? 'absent')}</td><td>${match ? `line ${escapeHtml(match.onLine ?? '')} + line ${escapeHtml(match.offLine ?? '')}` : 'no reproducing pair'}</td><td>${escapeHtml(finding.note)}</td></tr>`;
+  }).join('');
+  const queueRows = queue.slice(0, 20).map((row) => `<tr><td>${escapeHtml(row.period)}</td><td>${escapeHtml(row.leftLabel)}</td><td>${escapeHtml(row.rightLabel)}</td><td>${escapeHtml(row.note)}</td></tr>`).join('');
+  return `<h1>Investigation</h1>
+  <p class="note">Classifications are explained, ingestion defect, mapping defect, source inconsistency, or unresolved. Stored literals are not rewritten to force a match. None of these rows is labeled fraud or corruption.</p>
+  <h2>Table 5 partition</h2>
+  ${findings.length ? `<table><caption>Periods whose names do not identify a single pair</caption><thead><tr><th>Period</th><th>Class</th><th>Published total</th><th>Reproducing lines</th><th>Note</th></tr></thead><tbody>${findingRows}</tbody></table>` : '<p>Every stored Table 5 period has a single reproducing pair, or no Table 5 total is loaded.</p>'}
+  <h2>Reconciliation queue</h2>
+  ${queue.length ? `<table><caption>Stored discrepancy rows, kept as history</caption><thead><tr><th>Period</th><th>Left</th><th>Right</th><th>Note</th></tr></thead><tbody>${queueRows}</tbody></table>` : '<p>No stored discrepancy is in the queue.</p>'}
+  <p><a href="/api/investigation">Export this queue</a></p>`;
 }
 
 function receiptSummary(rows: ExplorerFact[]): string {
@@ -173,10 +242,39 @@ function yearCompare(facts: ExplorerFact[], jurisdiction: string, series: string
 
 function relationshipView(view: ExplorerView, facts: ExplorerFact[], jurisdiction: string): string {
   const crossed = pooledReceiptTouchesAward(view.edges, facts);
-  const edges = view.edges.filter((edge) => facts.some((fact) => fact.id === edge.fromFact && fact.jurisdictionId === jurisdiction) || facts.some((fact) => fact.id === edge.toFact && fact.jurisdictionId === jurisdiction)).slice(0, 30);
+  const edges = view.edges.filter((edge) => facts.some((fact) => fact.id === edge.fromFact && fact.jurisdictionId === jurisdiction) || facts.some((fact) => fact.id === edge.toFact && fact.jurisdictionId === jurisdiction)).slice(0, 12);
   const rows = edges.map((edge) => `<tr><td>${escapeHtml(edge.class)}</td><td>${escapeHtml(edge.flow)}</td><td><a href="/facts/${escapeHtml(edge.fromFact)}">${escapeHtml(edge.fromFact)}</a></td><td><a href="/facts/${escapeHtml(edge.toFact)}">${escapeHtml(edge.toFact)}</a></td><td>${escapeHtml(edge.note)}</td></tr>`).join('');
-  return `<h2>Relationships</h2><p>Documented edges from aggregate federal receipt lines to awards: ${crossed.length}.</p>
-  <table><caption>Stored relationships</caption><thead><tr><th>Class</th><th>Flow</th><th>From</th><th>To</th><th>Note</th></tr></thead><tbody>${rows || '<tr><td colspan="5">No relationship is stored for this selection. Unknown is not drawn as a payment path.</td></tr>'}</tbody></table>`;
+  const graph = edges.length === 0
+    ? '<p class="gap">No documented relationship is stored for this selection. The absence is shown as a gap. It is not drawn as a payment from receipts to a vendor.</p>'
+    : `<svg class="chart" viewBox="0 0 640 ${Math.max(80, edges.length * 36)}" role="img"><title>Documented relationships. Aggregate, explicit, inferred, and unknown are labeled separately.</title>${edges.map((edge, index) => {
+      const y = 24 + index * 36;
+      return `<text x="8" y="${y}" font-size="12">${escapeHtml(edge.class)}</text><line x1="110" y1="${y - 4}" x2="250" y2="${y - 4}" stroke="#0f4c5c"/><text x="260" y="${y}" font-size="12">${escapeHtml(edge.flow)}</text>`;
+    }).join('')}</svg>`;
+  return `<h2>Relationships</h2><p>Documented edges from aggregate federal receipt lines to awards: ${crossed.length}.</p>${graph}
+  <table><caption>Stored relationships</caption><thead><tr><th>Class</th><th>Flow</th><th>From</th><th>To</th><th>Note</th></tr></thead><tbody>${rows || '<tr><td colspan="5">No relationship is stored for this selection.</td></tr>'}</tbody></table>`;
+}
+
+function categoryChart(rows: ExplorerFact[]): string {
+  const exact = rows.filter((fact) => fact.figure?.kind === 'exact' && fact.literal && fact.categoryRole !== 'header');
+  if (exact.length < 2) return '';
+  const ranked = exact.slice().sort((left, right) => magnitude(right) > magnitude(left) ? 1 : -1).slice(0, 8);
+  const max = ranked.reduce((best, fact) => magnitude(fact) > best ? magnitude(fact) : best, 1n);
+  const bars = ranked.map((fact, index) => {
+    const width = Number((magnitude(fact) * 280n) / max);
+    const y = 18 + index * 28;
+    return `<a href="/facts/${escapeHtml(fact.id)}"><rect x="220" y="${y - 12}" width="${Math.max(width, 2)}" height="16" fill="#0f4c5c"></rect><text x="8" y="${y}" font-size="12">${escapeHtml(fact.category.slice(0, 32))}</text></a>`;
+  }).join('');
+  return `<h2>Largest stored lines</h2><p>Bar length is the absolute stored minor amount. These lines are not added together.</p><svg class="chart" viewBox="0 0 640 ${28 + ranked.length * 28}" role="img"><title>Largest stored lines in this selection. Select a bar to open the fact.</title>${bars}</svg>`;
+}
+
+function alertCard(alert: Alert): string {
+  return `<article class="alert"><h3>${escapeHtml(alert.ruleId)} <span class="pill">${escapeHtml(alert.period ?? alert.jurisdictionId ?? 'ledger')}</span></h3><p>${escapeHtml(alert.explanation)}</p><p>Comparison rule: ${escapeHtml(alert.comparisonRule)}</p><p>Sources: ${alert.sources.map((source) => escapeHtml(source)).join('; ')}</p><p>Evidence: ${escapeHtml(alert.evidence)}</p></article>`;
+}
+
+function magnitude(fact: ExplorerFact): bigint {
+  if (fact.figure?.kind !== 'exact') return 0n;
+  const minor = fact.figure.minor.startsWith('-') ? fact.figure.minor.slice(1) : fact.figure.minor;
+  return BigInt(minor || '0');
 }
 
 function coverageBars(view: ExplorerView): string {
@@ -195,6 +293,34 @@ function factTable(facts: ExplorerFact[]): string {
   return `<table><caption>Stored facts</caption><thead><tr><th>Category</th><th>Role</th><th>Series</th><th>Amount</th><th>Period</th><th>Flow</th><th>Drill-down</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 
+export function exploreBudgets(view: ExplorerView): string {
+  const current = currentFacts(view.facts).filter((fact) => fact.sourceLocation.includes('.pdf#page='));
+  const federalBudget = currentFacts(view.facts).some((fact) => fact.basis === 'source-reported-budget');
+  if (current.length === 0) {
+    return '<p class="gap">No adopted-budget record is stored for Sanford or Seminole County. The EDR workbook rows are reported actuals. No budget-to-actual comparison is drawn, and no vendor payment was invented from those totals.</p>';
+  }
+  const adopted = current.filter((fact) => fact.basis === 'adopted-budget');
+  const other = current.filter((fact) => fact.basis !== 'adopted-budget');
+  return `<h2>Published budget documents</h2>
+  ${federalBudget ? '<p class="note">Monthly Treasury Statement Table 2 is stored as source-reported-budget. Those columns are not an adopted city or county appropriation and they are not added to the rows below.</p>' : ''}
+  <p class="gap">No budget-to-actual edge is stored. EDR rows stay source-reported actuals. A variance, increase, or decrease is not a disbursement. Parenthetical source totals stay in the printed credit-style form and are not exact USD amounts. Millage is not dollars. Figures printed in millions are not rewritten as cents. Other fund columns and value-of-a-mill abbreviations were left as a coverage gap.</p>
+  <h2>Adopted budget</h2>
+  ${adopted.length ? factTable(adopted) : '<p class="gap">No row with basis adopted-budget is stored.</p>'}
+  <h2>Tentative columns, amendments, millage, and reprinted columns</h2>
+  <p class="note">A tentative column is not an adopted budget. A reprinted adopted column was read from a later document and is not relabeled as the adoption ordinance.</p>
+  ${factTable(other)}`;
+}
+
+function alertGroups(alerts: Alert[]): string {
+  const ids = distinct(alerts.map((alert) => alert.ruleId));
+  return ids.map((ruleId) => {
+    const list = alerts.filter((alert) => alert.ruleId === ruleId);
+    const shown = list.slice(0, 3).map(alertCard).join('');
+    const rest = list.length > 3 ? `<p>${list.length - 3} more ${escapeHtml(ruleId)} alerts are in the export.</p>` : '';
+    return `<h3>${escapeHtml(ruleId)} (${list.length})</h3>${shown}${rest}`;
+  }).join('');
+}
+
 function pretty(fact: ExplorerFact): string {
   if (fact.figure?.kind === 'exact') {
     const [number, currency] = formatExact(fact.figure).split(' ');
@@ -204,9 +330,11 @@ function pretty(fact: ExplorerFact): string {
     const grouped = whole!.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
     return `${negative ? '-' : ''}${grouped}${fraction ? `.${fraction}` : ''} ${currency ?? ''}`.trim();
   }
-  if (fact.figure?.kind === 'reported' || fact.figure?.kind === 'estimated') return `${fact.figure.kind} ${fact.figure.literal}`;
+  if (fact.figure?.kind === 'reported') return `reported ${fact.figure.literal} ${fact.figure.unit}`;
+  if (fact.figure?.kind === 'estimated') return `estimated ${fact.figure.literal} ${fact.figure.unit}`;
   if (fact.unit === 'per-capita') return `${fact.literal} per capita`;
   if (fact.unit === 'account-code') return `account code ${fact.literal}`;
+  if (fact.literal && (fact.figure?.kind === 'unavailable' || fact.unit === 'unavailable')) return `${fact.literal} (not stored as exact USD)`;
   if (fact.figure?.kind === 'unavailable' || fact.unit === 'unavailable') return 'unavailable';
   return fact.literal ?? fact.unit;
 }
