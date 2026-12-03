@@ -9,114 +9,191 @@ import type { PublicSnapshot } from './snapshot.ts';
 import { checkInclusion, verifyHistory } from './witness.ts';
 
 const NAV = [
-  ['/', 'Overview'],
-  ['/jurisdictions', 'Jurisdictions'],
-  ['/flows', 'Follow the Money'],
+  ['/', 'Start'],
+  ['/flows', 'Money'],
   ['/revenue', 'Revenue'],
+  ['/expenditures', 'Spending'],
   ['/budgets', 'Budgets'],
   ['/contracts', 'Contracts'],
-  ['/expenditures', 'Expenditures'],
   ['/vendors', 'Vendors'],
-  ['/reconciliation', 'Reconciliation'],
-  ['/investigation', 'Investigation'],
-  ['/monitoring', 'Monitoring'],
+  ['/jurisdictions', 'Places'],
+  ['/sources', 'Evidence'],
+  ['/monitoring', 'Alerts'],
+  ['/investigation', 'Questions'],
+  ['/verification', 'Verify'],
+  ['/reconciliation', 'Compare'],
   ['/changes', 'Changes'],
-  ['/verification', 'Verification'],
-  ['/sources', 'Data Sources'],
-  ['/lab', 'Mathematics and Cryptography Lab'],
-  ['/adversary', 'Adversary Lab'],
+  ['/lab', 'Research'],
+  ['/adversary', 'Attacks'],
   ['/system', 'System'],
 ] as const;
 
+const NAV_GROUPS: { label: string; hrefs: string[] }[] = [
+  { label: 'Explore', hrefs: ['/', '/flows', '/revenue', '/expenditures', '/budgets', '/contracts', '/vendors', '/jurisdictions'] },
+  { label: 'Check', hrefs: ['/sources', '/monitoring', '/investigation', '/verification'] },
+  { label: 'Advanced', hrefs: ['/reconciliation', '/changes', '/lab', '/adversary', '/system'] },
+];
+
 export function renderPage(pathname: string, snapshot: PublicSnapshot, query: URLSearchParams): string {
   const body = page(pathname, snapshot, query);
-  const nav = NAV.map(([href, label]) => `<a href="${href}"${href === pathname ? ' aria-current="page"' : ''}>${escapeHtml(label)}</a>`).join('');
+  const byHref = new Map<string, string>(NAV.map(([href, label]) => [href, label]));
+  const nav = NAV_GROUPS.map((group) => {
+    const links = group.hrefs.map((href) => {
+      const label = byHref.get(href) ?? href;
+      return `<a href="${href}"${href === pathname ? ' aria-current="page"' : ''}>${escapeHtml(label)}</a>`;
+    }).join('');
+    return `<span class="nav-label">${escapeHtml(group.label)}</span>${links}`;
+  }).join('');
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Verifiable Fiscal Ledger</title>
+<title>Follow the money · ZeroBandwidth Verifiable Governance</title>
 <style>
-  :root { color-scheme: light; --ink:#1c1915; --paper:#f6f3ec; --line:#d5cdc0; --accent:#0b3d4a; --card:#fff; }
+  :root {
+    color-scheme: light;
+    --ink:#172033; --muted:#3e4553; --paper:#f3efe4; --card:#fffdf8; --line:#d9d0c1;
+    --seal:#0e4d45; --seal-ink:#f7f4ec; --brass:#8c6239; --caution:#8a3b12; --accent: var(--seal);
+  }
   * { box-sizing: border-box; }
-  body { margin:0; font:16px/1.5 Georgia, "Iowan Old Style", Palatino, serif; color:var(--ink); background:var(--paper); }
-  .skip { position:absolute; left:-999px; top:0; background:#fff; padding:.6rem 1rem; z-index:4; }
+  body { margin:0; font:16px/1.55 "Source Sans 3", "Segoe UI", sans-serif; color:var(--ink); background:var(--paper); }
+  .skip { position:absolute; left:-999px; top:0; background:var(--card); color:var(--ink); padding:.6rem 1rem; z-index:4; }
   .skip:focus { left:1rem; top:1rem; }
-  header, main { padding:1rem clamp(1rem, 3vw, 2.5rem); max-width:100%; }
-  header { border-bottom:1px solid var(--line); background:#fff; position:sticky; top:0; z-index:2; }
-  header p { margin:0 0 .55rem; font:600 1.05rem/1.2 system-ui, sans-serif; }
-  nav { display:flex; flex-wrap:wrap; gap:.4rem; }
-  nav a, button, input[type=submit] { color:var(--accent); text-decoration:none; border:1px solid var(--line); background:#fff; border-radius:999px; padding:.55rem .8rem; min-height:44px; display:inline-flex; align-items:center; font:600 .92rem/1.2 system-ui, sans-serif; }
-  nav a[aria-current=page] { background:var(--accent); color:#fff; }
+  header, main, footer { padding:1rem clamp(1rem, 3vw, 2.5rem); max-width:100%; min-width:0; }
+  header { border-bottom:1px solid var(--line); background:var(--card); position:sticky; top:0; z-index:2; }
+  .brand { display:flex; gap:.75rem; align-items:center; min-width:0; flex-wrap:wrap; }
+  .mark { width:2.4rem; height:2.4rem; flex:0 0 auto; }
+  .brand p { margin:0; }
+  .kicker, .brand-name { font:700 .72rem/1.2 system-ui, sans-serif; letter-spacing:.14em; text-transform:uppercase; color:var(--brass); }
+  .brand-product { font:650 1.15rem/1.2 "Source Serif 4", Georgia, serif; }
+  .brand-product span { color:var(--seal); }
+  .tagline { margin:.35rem 0 .7rem; color:var(--muted); }
+  nav { display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; }
+  .nav-label { flex:0 0 auto; font:700 .68rem/1 system-ui, sans-serif; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); padding:0 .15rem; }
+  nav a, button, input[type=submit] { color:var(--seal); text-decoration:none; border:1px solid var(--line); background:var(--card); border-radius:999px; padding:.55rem .8rem; min-height:44px; display:inline-flex; align-items:center; font:600 .92rem/1.2 system-ui, sans-serif; }
+  nav a[aria-current=page] { background:var(--seal); color:var(--seal-ink); border-color:var(--seal); }
   main { max-width:76rem; min-width:0; overflow-x:auto; }
+  h1, h2, h3 { font-family:"Source Serif 4", Georgia, serif; font-weight:650; line-height:1.15; }
+  h1 { font-size:clamp(1.8rem, 3vw, 2.6rem); margin:.2rem 0 .5rem; }
+  .lede { font-size:1.08rem; max-width:42rem; }
+  .hero { margin-bottom:1.2rem; }
+  .questions { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap:.75rem; margin:1rem 0; }
+  .questions a { display:flex; flex-direction:column; gap:.25rem; min-height:44px; padding:1rem; border:1px solid var(--line); border-top:3px solid var(--seal); background:var(--card); color:var(--ink); text-decoration:none; border-radius:0; }
+  .questions a span { color:var(--muted); font-weight:400; }
+  .limits { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap:.75rem; }
+  .limits h2 { font-size:1.15rem; margin:.2rem 0; }
   table.compare { width:100%; table-layout:fixed; }
   table.compare th:nth-child(1), table.compare td:nth-child(1) { width:9rem; }
   table.compare th:nth-child(2), table.compare td:nth-child(2) { width:7rem; }
   table.compare th:nth-child(5), table.compare td:nth-child(5) { width:32%; }
-  h1, h2, h3 { font-weight:600; line-height:1.2; }
-  h1 { font-size:1.8rem; margin-bottom:.4rem; }
-  table { width:100%; border-collapse:collapse; background:var(--card); font: .95rem/1.4 system-ui, sans-serif; }
-  th, td { border-bottom:1px solid var(--line); text-align:left; padding:.5rem; vertical-align:top; }
+  table { width:100%; border-collapse:collapse; background:var(--card); font:.95rem/1.4 system-ui, sans-serif; }
+  th, td { border-bottom:1px solid var(--line); text-align:left; padding:.55rem; vertical-align:top; }
   caption { text-align:left; font-weight:600; padding:.4rem 0; }
   .note, .gap, .alert { background:var(--card); border:1px solid var(--line); padding:.8rem 1rem; margin:.6rem 0; }
-  .gap { border-left:4px solid #9a3412; }
-  .alert { border-left:4px solid var(--accent); }
+  .gap { border-left:4px solid var(--caution); }
+  .alert { border-left:4px solid var(--seal); }
   .pill { display:inline-block; border:1px solid var(--line); border-radius:999px; padding:.1rem .5rem; font:600 .8rem/1.4 system-ui, sans-serif; }
   .assurance { display:grid; grid-template-columns:repeat(auto-fit, minmax(12rem, 1fr)); gap:.6rem; margin:.8rem 0 1rem; }
-  .assurance article { background:#fff; border:1px solid var(--line); padding:.7rem .8rem; }
-  .assurance span, .assurance p { font: .82rem/1.35 system-ui, sans-serif; margin:0; }
-  .assurance strong { display:block; margin:.2rem 0; font:600 1.15rem/1.2 system-ui, sans-serif; }
-  .chart { width:100%; height:auto; background:#fff; border:1px solid var(--line); }
-  pre { overflow:auto; background:#fff; border:1px solid var(--line); padding:.8rem; font: .85rem/1.4 ui-monospace, monospace; }
+  .assurance article { background:var(--card); border:1px solid var(--line); border-top:3px solid var(--seal); padding:.7rem .8rem; }
+  .assurance span, .assurance p { font:.82rem/1.35 system-ui, sans-serif; margin:0; color:var(--muted); }
+  .assurance strong { display:block; margin:.2rem 0; font:600 1.15rem/1.2 system-ui, sans-serif; color:var(--ink); }
+  .chart { width:100%; height:auto; background:var(--card); border:1px solid var(--line); }
+  .chart text { font-family:system-ui, sans-serif; fill:var(--ink); }
+  pre { overflow:auto; background:var(--card); border:1px solid var(--line); padding:.8rem; font:.85rem/1.4 ui-monospace, monospace; }
   form { display:flex; flex-wrap:wrap; gap:.5rem; margin:.8rem 0; align-items:end; max-width:100%; }
   form > * { min-width:0; max-width:100%; }
-  input, select, textarea { font:inherit; padding:.5rem; min-height:44px; max-width:100%; min-width:0; border:1px solid var(--line); background:#fff; }
-  p, li, td, th { overflow-wrap:break-word; }
-  :focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  input, select, textarea { font:inherit; padding:.5rem; min-height:44px; max-width:100%; min-width:0; border:1px solid var(--line); background:#fff; color:var(--ink); }
+  p, li, td, th, a { overflow-wrap:break-word; }
+  footer { color:var(--muted); border-top:1px solid var(--line); }
+  :focus-visible { outline:3px solid var(--seal); outline-offset:2px; }
   @media (max-width:900px) {
-    header, main { padding:.8rem; }
+    header, main, footer { padding:.8rem; }
     header { position:static; }
     nav { flex-wrap:nowrap; overflow-x:auto; padding-bottom:.15rem; }
-    nav a { flex:0 0 auto; }
+    nav a, .nav-label { flex:0 0 auto; }
     form { display:grid; grid-template-columns:minmax(0, 1fr); }
     input, select, textarea, button { width:100%; }
     table { display:block; max-width:100%; overflow-x:auto; }
-    h1 { font-size:1.45rem; }
+    h1 { font-size:1.6rem; }
   }
 </style>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
-<header><p>Verifiable Fiscal Ledger</p><nav aria-label="Workspaces">${nav}</nav></header>
+<header>
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="4" fill="#0e4d45"/><path d="M10 24h12M26 16v16M18 24l8-8M26 24h12" stroke="#f7f4ec" stroke-width="2.2" fill="none"/></svg>
+    <div>
+      <p class="brand-name">ZeroBandwidth</p>
+      <p class="brand-product">Verifiable Governance · <span>Follow the money</span></p>
+    </div>
+  </div>
+  <p class="tagline">Verify the vote. Follow the money. Verify the evidence.</p>
+  <nav aria-label="Public records">${nav}</nav>
+</header>
 <main id="content">${body}</main>
+<footer><p>ZeroBandwidth Verifiable Governance. Harbor City is synthetic and is not a government record. This public page does not hold a signing key. A signature is not authorization, and a prefix is not a complete ledger.</p></footer>
 </body>
 </html>`;
 }
 
+function publicIntro(connected: boolean): string {
+  return `<section class="hero">
+    <p class="kicker">Public financial records</p>
+    <h1>Follow the money.</h1>
+    <p class="lede">See where publishers reported public money coming from, where they reported it going, which source file supports the figure, and what is missing. Then check the record yourself.</p>
+    <div class="questions">
+      <a href="/revenue"><strong>Where did it come from?</strong><span>Reported receipts and revenue lines. A total is not a list of taxpayers.</span></a>
+      <a href="/expenditures"><strong>Where was it reported as spent?</strong><span>Outlays, budget lines, and awards. An obligation is not a payment.</span></a>
+      <a href="/sources"><strong>What evidence exists?</strong><span>Source files, coverage notes, and gaps that were left empty.</span></a>
+      <a href="/verification"><strong>Verify a record.</strong><span>Membership, signature, authorization, witness, and completeness are separate questions.</span></a>
+    </div>
+    <div class="limits">
+      <div>
+        <h2>What a check can establish</h2>
+        <ul>
+          <li>Whether a stored row sits inside a signed prefix.</li>
+          <li>Whether the stored signature matches that prefix and ledger name.</li>
+          <li>Whether a second key witnessed the same prefix.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>What it cannot establish</h2>
+        <ul>
+          <li>That the publisher’s number is true, complete, or legally authorized.</li>
+          <li>That a discrepancy is fraud. Alerts are leads, not findings.</li>
+          <li>A budget-to-actual comparison. Those files do not share an account key.</li>
+          <li>That Harbor City is a government. It is a labeled synthetic example.</li>
+        </ul>
+      </div>
+    </div>
+    <p>The check itself is on <a href="/verification">Verify</a>. The mathematics, the formal model, and the negative research results are in <a href="/lab">Research</a>, separate from the money pages. Operator tools are not on this public site.</p>
+    <p class="note">${connected ? 'The figures below were read from the public database. Harbor City appears later and is not added to them.' : 'No government database is connected. The ledger below is the synthetic Harbor City example.'}</p>
+  </section>`;
+}
+
 function page(pathname: string, snapshot: PublicSnapshot, query: URLSearchParams): string {
-  if (pathname === '/') return snapshot.explorer
-    ? `<h1>Overview</h1>${exploreOverview(snapshot.explorer)}${overview(snapshot, false)}`
-    : overview(snapshot, true);
+  if (pathname === '/') return `${publicIntro(Boolean(snapshot.explorer))}${snapshot.explorer ? `${exploreOverview(snapshot.explorer)}${overview(snapshot, false)}` : overview(snapshot, true)}`;
   if (pathname === '/jurisdictions') return jurisdictions(snapshot);
   if (pathname === '/flows') return snapshot.explorer ? exploreWorkspace(snapshot, query) + flows(snapshot, false) : flows(snapshot, true);
   if (pathname === '/revenue') {
     const published = snapshot.explorer ? exploreWorkspace(snapshot, new URLSearchParams({ ...Object.fromEntries(query), jurisdiction: query.get('jurisdiction') || 'us-federal', series: query.get('series') || 'fytd:net-receipt:t4' }), { heading: false }) : '';
-    return snapshot.explorer ? `<h1>Revenue</h1>${published}${revenue(snapshot).replace('<h1>Revenue</h1>', '<h2>Synthetic and file-mode revenue</h2>')}` : revenue(snapshot);
+    return snapshot.explorer ? `<h1>Revenue</h1><p class="lede">Amounts publishers reported as received. Monthly figures and fiscal-year-to-date figures are different series and are not added.</p>${published}${revenue(snapshot).replace('<h1>Revenue</h1>', '<h2>Synthetic and file-mode revenue</h2>')}` : revenue(snapshot);
   }
   if (pathname === '/budgets') return snapshot.explorer
-    ? `<h1>Budgets</h1>${exploreBudgets(snapshot.explorer)}<h2>Synthetic Harbor appropriation</h2>${harborBudgets(snapshot)}`
+    ? `<h1>Budgets</h1><p class="lede">Printed budget lines from the stored documents. An adopted line, a tentative column, and a reported actual are not the same kind of number.</p>${exploreBudgets(snapshot.explorer)}<h2>Synthetic Harbor appropriation</h2>${harborBudgets(snapshot)}`
     : `<h1>Budgets</h1>${harborBudgets(snapshot)}<p class="gap">No PostgreSQL reader is connected. File mode does not invent an adopted budget.</p>`;
   if (pathname === '/contracts') {
     const synthetic = records(snapshot, ['contract', 'contract-amendment', 'invoice', 'award', 'procurement', 'bid'], 'Contracts and procurement');
     const published = snapshot.explorer ? exploreWorkspace(snapshot, new URLSearchParams({ jurisdiction: 'us-federal', fy: query.get('fy') || '2025', series: 'award:obligation', role: 'leaf' }), { heading: false }) : '';
-    return snapshot.explorer ? `<h1>Contracts and procurement</h1>${published}${synthetic.replace('<h1>Contracts and procurement</h1>', '<h2>Synthetic and file-mode contracts</h2>')}` : synthetic;
+    return snapshot.explorer ? `<h1>Contracts and procurement</h1><p class="lede">Award obligations are promises reported by the source. They are not payments, and missing outlays were not invented.</p>${published}${synthetic.replace('<h1>Contracts and procurement</h1>', '<h2>Synthetic and file-mode contracts</h2>')}` : synthetic;
   }
   if (pathname === '/expenditures') {
     const synthetic = expenditures(snapshot, query);
     if (!snapshot.explorer) return synthetic;
     const published = exploreWorkspace(snapshot, new URLSearchParams({ jurisdiction: query.get('jurisdiction') || 'us-federal', fy: query.get('fy') || '', series: 'fytd:net-outlay:t5', role: 'parent' }), { heading: false });
-    return `<h1>Expenditures</h1>${published}${persistedJournals(snapshot.explorer)}${synthetic.replace('<h1>Expenditures</h1>', '<h2>Synthetic Harbor journals</h2>')}`;
+    return `<h1>Expenditures</h1><p class="lede">Where publishers reported money going. A parent total and its child lines are not added. Harbor journals below are synthetic.</p>${published}${persistedJournals(snapshot.explorer)}${synthetic.replace('<h1>Expenditures</h1>', '<h2>Synthetic Harbor journals</h2>')}`;
   }
   if (pathname === '/vendors') {
     const synthetic = records(snapshot, ['vendor'], 'Vendors');
@@ -137,7 +214,7 @@ function page(pathname: string, snapshot: PublicSnapshot, query: URLSearchParams
   if (pathname === '/verification') {
     const harbor = verification(snapshot, query).replace('<h1>Verification</h1>', '<h2>Synthetic Harbor checks</h2>');
     const observer = snapshot.explorer ? exploreVerification(snapshot.explorer, query) : '';
-    return `<h1>Verification</h1>${observer}${harbor}`;
+    return `<h1>Verification</h1><p class="lede">Ask one question at a time. Membership, authenticity, ledger identity, signer authorization, witness, and completeness are different. A valid signature is not legal authority.</p>${observer}${harbor}`;
   }
   if (pathname === '/sources') return sources(snapshot) + (snapshot.explorer ? `${storedObservations(snapshot.explorer)}${storedCoverage(snapshot.explorer)}` : '');
   if (pathname === '/lab') return lab();
@@ -153,9 +230,8 @@ function overview(snapshot: PublicSnapshot, primary: boolean): string {
   const emptyDirectory = primary
     ? '<p>No public observations are loaded in this data directory.</p>'
     : '<p>No publisher file is loaded in this process data directory. The PostgreSQL records above are a separate store.</p>';
-  return `${primary ? '<h1>Overview</h1>' : '<h2>Synthetic native ledger and local files</h2>'}
-  <p class="note">${escapeHtml(harbor.disclaimer)} Observer records and this synthetic ledger are shown separately and are not added together.</p>
-  ${primary ? '<h2>Synthetic native ledger</h2>' : ''}
+  return `${primary ? '<h2>Synthetic Harbor City</h2>' : '<h2>Synthetic Harbor City</h2>'}
+  <p class="note">${escapeHtml(harbor.disclaimer)} Observer records and this synthetic ledger are shown separately and are not added together. Harbor City is not a government record.</p>
   <table><caption>Harbor City, labeled synthetic</caption>
   <tr><th scope="row">Service expenditure</th><td>${escapeHtml(formatExact(harbor.serviceExpenditure))}</td><td>Net debit of the expense-services account before closing. Encumbrance is not included.</td></tr>
   <tr><th scope="row">Recognized disbursements</th><td>${escapeHtml(formatExact(harbor.recognizedDisbursements))}</td><td>Verified disbursements minus refunds and reversals. Obligations and suggested matches are not included.</td></tr>
@@ -264,7 +340,7 @@ function sources(snapshot: PublicSnapshot): string {
   const rows = snapshot.observations.length === 0
     ? '<p>No observation file is loaded. A successful empty directory is not a complete import of any government.</p>'
     : `<table><caption>Loaded observations</caption><thead><tr><th>Dataset</th><th>Status</th><th>Fetched</th><th>Coverage</th><th>Hash</th></tr></thead><tbody>${snapshot.observations.map((row) => `<tr><td><a href="/sources/${escapeHtml(row.id)}">${escapeHtml(row.datasetId)}</a></td><td>${escapeHtml(row.status)}</td><td>${row.pagination.fetchedCount}</td><td>${escapeHtml(row.coverageGap)}</td><td>${escapeHtml(row.contentSha256.slice(0, 16))}</td></tr>`).join('')}</tbody></table>`;
-  return `<h1>Data sources</h1>${rows}
+  return `<h1>Evidence</h1><p class="lede">Each stored figure points at a source observation. Coverage notes say what was fetched and what was left out. A gap is shown. It is not filled with an estimate.</p>${rows}
   <h2>Limits found from the public pages</h2>
   <ul>
   <li>US Treasury Fiscal Data and USAspending have programmatic interfaces. A fetched page is not the whole dataset.</li>
@@ -300,8 +376,9 @@ export function researchDispositions(): ResearchDisposition[] {
 }
 
 function lab(): string {
-  return `<h1>Mathematics and Cryptography Lab</h1>
-  <p>The Lean model is an abstract integer model. A passing proof build does not prove the TypeScript or SQL implementation. refinesImplementation is false.</p>
+  return `<h1>Mathematics and cryptography</h1>
+  <p class="lede">This is the research room. It is not the public money explorer. The experiments below record what was tried, what failed, and what was not turned on.</p>
+  <p>The Lean model is an abstract integer model. A passing proof build does not prove the TypeScript or SQL implementation. refinesImplementation is false. Riemann research is not a demonstrated improvement to encryption.</p>
   <p>Zeta ordinates are not used as signature entropy. The hybrid ML-DSA checkpoint profile is experimental and is not the ordinary verification path.</p>
   <p>Gzip was compared as a standard compressor. No Riemann audio codec is applied to financial records. Compression is not encryption.</p>
   ${researchTable()}
@@ -320,13 +397,13 @@ function adversary(query: URLSearchParams): string {
   const links = ['unbalanced', 'replay', 'unauthorized', 'same-person-approval', 'bad-signature', 'omitted', 'truncation', 'conflict']
     .map((name) => `<a href="/adversary?kind=${name}">${name}</a>`).join(' ');
   const body = result ? `<p>Result for ${escapeHtml(kind ?? '')}: ${result.rejected ? 'rejected' : 'not rejected'}. ${escapeHtml(result.reason)}</p>` : '<p>Choose a demonstration. It uses ephemeral keys and does not post to the Harbor ledger.</p>';
-  return `<h1>Adversary Lab</h1><p>${links}</p>${body}`;
+  return `<h1>Attack demonstrations</h1><p class="lede">These checks use ephemeral keys. They do not change stored government records, and a rejection here is not a formal proof.</p><p>${links}</p>${body}`;
 }
 
 function system(snapshot: PublicSnapshot): string {
   const databaseConfigured = Boolean(process.env.VFL_DATABASE_URL);
   const reader = snapshot.explorer ? 'opened as the read-only role' : databaseConfigured ? 'present, and not opened by this process' : 'absent';
-  return `<h1>System</h1><table><caption>This process</caption>
+  return `<h1>This public process</h1><p class="lede">The page you are reading is the public reader. It does not hold a signing key or a writer credential. Operator tools are a different process and are not part of this public navigation.</p><table><caption>This process</caption>
   <tr><th scope="row">Bind</th><td>127.0.0.1 only</td></tr>
   <tr><th scope="row">Signing key loaded</th><td>false</td></tr>
   <tr><th scope="row">Database</th><td>${reader}</td></tr>

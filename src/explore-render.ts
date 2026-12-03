@@ -68,7 +68,7 @@ export function exploreWorkspace(snapshot: PublicSnapshot, query: URLSearchParam
   const execution = adopted.length === 0
     ? '<p class="gap">Budget execution is not computed. No adopted-budget fact is stored for this jurisdiction, so actual rows are not compared with an appropriation.</p>'
     : `<h2>Adopted budget rows</h2><p class="gap">These rows are the adopted-budget basis only. No budget-to-actual edge is stored, so execution against EDR actuals is not computed. A budget change is not a disbursement.</p>${factTable(adopted.slice(0, 20))}`;
-  return `${settings.heading === false ? '' : '<h1>Follow the Money</h1>'}${controls}${legend}${summary}${departments}${categoryChart(rows)}
+  return `${settings.heading === false ? '' : '<h1>Where was the money reported?</h1><p class="lede">Choose a government, a year, and a published series. The bars are the largest stored lines in that selection. They are not added together, and a receipt is not a payment.</p>'}${controls}${legend}${summary}${departments}${categoryChart(rows)}
   <h2>${escapeHtml(LABELS[jurisdiction] ?? jurisdiction)}</h2>
   <p>${displayed.length} stored rows for this selection. ${period ? `Statement date ${escapeHtml(period)}.` : ''} ${category ? `Category ${escapeHtml(category)}.` : ''} Showing ${Math.min(displayed.length, 40)}.</p>
   ${factTable(displayed.slice(0, 40))}
@@ -313,9 +313,9 @@ function categoryChart(rows: ExplorerFact[]): string {
   const bars = ranked.map((fact, index) => {
     const width = Number((magnitude(fact) * 280n) / max);
     const y = 18 + index * 28;
-    return `<a href="/facts/${escapeHtml(fact.id)}"><rect x="220" y="${y - 12}" width="${Math.max(width, 2)}" height="16" fill="#0f4c5c"></rect><text x="8" y="${y}" font-size="12">${escapeHtml(fact.category.slice(0, 32))}</text></a>`;
+    return `<a href="/facts/${escapeHtml(fact.id)}"><text x="8" y="${y}" font-size="13">${escapeHtml(fact.category.slice(0, 28))}</text><rect x="196" y="${y - 12}" width="${Math.max(width, 2)}" height="16" fill="#0e4d45"></rect><text x="712" y="${y}" font-size="12" text-anchor="end">${escapeHtml(pretty(fact))}</text></a>`;
   }).join('');
-  return `<h2>Largest stored lines</h2><p>Bar length is the absolute stored minor amount. These lines are not added together.</p><svg class="chart" viewBox="0 0 640 ${28 + ranked.length * 28}" role="img"><title>Largest stored lines in this selection. Select a bar to open the fact.</title>${bars}</svg>`;
+  return `<h2>Largest stored lines</h2><p>Bar length is the absolute stored amount. These lines are not added together. Select a bar to open the financial fact and its source.</p><svg class="chart" viewBox="0 0 720 ${28 + ranked.length * 28}" role="img"><title>Largest stored lines in this selection. Select a bar to open the fact.</title>${bars}</svg>`;
 }
 
 function alertCard(alert: Alert): string {

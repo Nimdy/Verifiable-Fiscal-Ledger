@@ -2,7 +2,7 @@
 
 import { compareExact, type ExactAmount } from './money.ts';
 
-export type Basis = 'cash' | 'accrual' | 'budgetary' | 'source-reported-aggregate' | 'unknown';
+export type Basis = 'cash' | 'accrual' | 'budgetary' | 'source-reported-aggregate' | 'source-reported-obligation' | 'unknown';
 
 export type Comparison = {
   status: 'matched' | 'discrepancy' | 'incomparable-basis' | 'incomplete';

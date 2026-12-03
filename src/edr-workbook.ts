@@ -68,7 +68,7 @@ function parseSheet(sheet: WorkbookSheet, fileName: string, observationId: strin
     const label = name && !isNumber(name) ? name : category && !isNumber(category) ? category : null;
     if (!label) continue;
     const role = name && !isNumber(name) ? 'leaf' as const : 'parent' as const;
-    const accountCode = literalAt(sheet.cells, accountCol, row);
+    const accountCode = accountCol ? literalAt(sheet.cells, accountCol, row) : null;
     const note = `Cached spreadsheet literal from ${fileName} sheet ${sheet.name}. Not recomputed. Published Total Account includes the custodial column when that column is present. Custodial amounts are not removed. Per capita is not US dollars. Local fiscal year ended September 30, ${sheet.name}. ${identityRule}.`;
     for (const col of fundCols) {
       pushMoney(facts, {
@@ -92,7 +92,7 @@ function parseSheet(sheet: WorkbookSheet, fileName: string, observationId: strin
     }
     if (accountCode) {
       facts.push(factFor({
-        fileName, sheet: sheet.name, observationId, place, eventType, row, col: accountCol, label, role, accountCode,
+        fileName, sheet: sheet.name, observationId, place, eventType, row, col: accountCol ?? '', label, role, accountCode,
         series: 'account-code', unit: 'account-code', literal: accountCode, figure: null,
         note: `${note} The account-code cell is preserved as published, including an Excel binary fraction when that is the cached literal.`,
       }));

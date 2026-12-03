@@ -1,0 +1,17 @@
+name: Bug
+description: A defect in the public pages, the verifier, or the documented limits
+title: "[bug] "
+labels: []
+body:
+  - type: textarea
+    attributes:
+      label: What happened
+      description: What you did, what the page or command showed, and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Limits
+      description: Say if this is about a known limit, such as signer authorization, Harbor City, or budget-to-actual comparison.
+    validations:
+      required: false
