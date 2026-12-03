@@ -90,6 +90,16 @@ export type ExplorerCheckpoint = {
   signerPub: string;
 };
 
+export type ExplorerWitness = {
+  id: string;
+  ledgerId: string;
+  seq: number;
+  size: number;
+  root: string;
+  sig: string;
+  witnessPub: string;
+};
+
 export type PersistedJournal = {
   id: string;
   ledgerId: string;
@@ -110,6 +120,9 @@ export type ExplorerView = {
   coverage: CoverageNote[];
   anchors: ExplorerAnchor[];
   checkpoint: ExplorerCheckpoint | null;
+  checkpoints?: ExplorerCheckpoint[];
+  witnesses?: ExplorerWitness[];
+  leafFactIds?: string[];
   journals: PersistedJournal[];
   reviews: ExplorerReview[];
   changes?: {

@@ -14,8 +14,18 @@ type FetchResult = { raws: string[]; status: number | null; complete: boolean; n
 
 export async function syncSource(pool: pg.Pool, source: SourceSchedule, fetchImpl: typeof fetch = fetch): Promise<SyncDisposition> {
   const startedAt = new Date().toISOString();
-  const fetched = await fetchPages(source, fetchImpl);
   const finished = () => new Date().toISOString();
+  try {
+    return await syncOnce(pool, source, fetchImpl, startedAt, finished);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'sync failed';
+    await storeSyncRun(pool, run(source.id, startedAt, finished(), 'failed', `${message} No stored fact was deleted.`, null, null)).catch(() => undefined);
+    return 'failed';
+  }
+}
+
+async function syncOnce(pool: pg.Pool, source: SourceSchedule, fetchImpl: typeof fetch, startedAt: string, finished: () => string): Promise<SyncDisposition> {
+  const fetched = await fetchPages(source, fetchImpl);
   if (!fetched.complete) {
     const disposition = syncDisposition({
       reachable: fetched.status !== null && fetched.status !== 404,
@@ -39,7 +49,7 @@ export async function syncSource(pool: pg.Pool, source: SourceSchedule, fetchImp
   }
   const parsed = mtsFacts(fetched.raws, hash, source.tableNumber);
   const dates = [...new Set(parsed.facts.map((fact) => fact.period).filter((period): period is string => Boolean(period)))].sort();
-  await storeObservation(pool, {
+  const stored = await storeObservation(pool, {
     datasetId: source.id,
     sourceUrl: `https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/mts/${source.table}`,
     retrievedAt: startedAt,
@@ -62,6 +72,11 @@ export async function syncSource(pool: pg.Pool, source: SourceSchedule, fetchImp
     complete: true,
     keyPrefix: source.keyPrefix,
   });
+  if (stored.status === 'duplicate') {
+    await storeCursor(pool, source.id, newestDate(fetched.raws), hash, finished());
+    await storeSyncRun(pool, run(source.id, startedAt, finished(), 'unchanged', 'The artifact bytes match a stored observation. No fact was replaced.', fetched.totalCount, fingerprint));
+    return 'unchanged';
+  }
   await storeCursor(pool, source.id, dates.at(-1) ?? null, hash, finished());
   await storeSyncRun(pool, run(source.id, startedAt, finished(), 'updated', `Stored ${parsed.facts.length} facts. ${fingerprint === 'stable' ? 'Schema matched.' : fingerprint}`, parsed.facts.length, fingerprint));
   return 'updated';

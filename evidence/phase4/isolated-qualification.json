@@ -1,0 +1,89 @@
+{
+  "container": "vfl-disposable-phase4",
+  "port": 5439,
+  "operationalUntouched": true,
+  "candidateRevision": "9d3568a5ce6468d3105494ac1466e7fec256c3f2",
+  "unauthorizedRejected": true,
+  "signerRefusedWriter": true,
+  "witnessRefusedSignerKey": true,
+  "publicRefusedSigningKey": true,
+  "syntheticJournal": "created",
+  "resumedInitial": "signed",
+  "interruptedAfterSign": "signed",
+  "resumedAfterInterruption": "signed",
+  "scheduleNotDue": true,
+  "scheduleDueAfterInterval": true,
+  "cursorHeld": true,
+  "duplicateExecution": {
+    "dispositions": [
+      "updated",
+      "unchanged"
+    ],
+    "q4Facts": 3,
+    "factsGrewOnce": true
+  },
+  "syncDispositions": [
+    "updated",
+    "unchanged",
+    "updated",
+    "failed",
+    "unavailable",
+    "failed",
+    "failed",
+    "updated",
+    "updated",
+    "updated",
+    "unchanged"
+  ],
+  "cursorAfterFirst": "3b23e6ac4dab16f012322cd0ad6b5b782fd9dc65bb2086fa5439ff793e545138",
+  "changeEvents": [
+    {
+      "kind": "published",
+      "count": 9
+    },
+    {
+      "kind": "revenue-changed",
+      "count": 2
+    },
+    {
+      "kind": "revised",
+      "count": 2
+    },
+    {
+      "kind": "withdrawn",
+      "count": 12
+    }
+  ],
+  "schemaDrift": [
+    {
+      "schema_fingerprint": "drift:unexpected_amt"
+    }
+  ],
+  "withdrawn": 12,
+  "q9Facts": 0,
+  "syncCheckpointSize": 25,
+  "restartPreserved": true,
+  "restoredFacts": 25,
+  "restoredLeaves": 25,
+  "restoreMatches": true,
+  "offlineVerifier": "verified: signature, witness, inclusion or root binding, and consistency checks that were present",
+  "syncOfflineVerifier": "verified: signature, witness, inclusion or root binding, and consistency checks that were present",
+  "keysDiffer": true,
+  "publicProbe": {
+    "ok": true,
+    "bind": "127.0.0.1",
+    "signerKeyLoaded": false,
+    "databaseOpenedByPublicProcess": true,
+    "databaseRole": "reader",
+    "writerCredentialPresent": false,
+    "databaseUrlPresent": false,
+    "chainRequired": false,
+    "packageVersion": "0.1.0",
+    "revision": "9d3568a5ce6468d3105494ac1466e7fec256c3f2",
+    "revisionSource": "VFL_REVISION"
+  },
+  "serviceRestart": true,
+  "unidentifiedRevision": true,
+  "ok": true,
+  "operationalContainerRunning": true
+}

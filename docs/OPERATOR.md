@@ -46,7 +46,15 @@ npx tsx scripts/bench.ts
 node scripts/browser-campaign.mjs
 ```
 
-`test:pg` creates and removes only a container whose name starts with `vfl-disposable-`. The current test container is `vfl-disposable-pg-test` on `127.0.0.1:5437`. It does not remove `vfl-postgres` and it does not write `/tmp/vfl-pg.env`. `npm run backup:operational` writes a new gitignored custom dump and refuses to overwrite an existing file. `npm run restore:check` restores the pre-sync dump into `vfl-disposable-restore` on `127.0.0.1:5438`, then removes that disposable container and volume. `npm run restore:check -- --manifest evidence/phase3/after-sync-backup.json` restores the later dump into that same disposable database. Either restore fails if `vfl-postgres` is not still running. Do not point either command at the operational database.
+`test:pg` creates and removes only a container whose name starts with `vfl-disposable-`. The current test container is `vfl-disposable-pg-test` on `127.0.0.1:5437`. It does not remove `vfl-postgres` and it does not write `/tmp/vfl-pg.env`. `npm run backup:operational` writes a new gitignored custom dump and refuses to overwrite an existing file. `npm run restore:check` restores the pre-sync dump into `vfl-disposable-restore` on `127.0.0.1:5438`, then removes that disposable container and volume. `npm run restore:check -- --manifest evidence/phase3/after-sync-backup.json` restores the later dump into that same disposable database. `npm run backup:phase4` writes `data/backups/vfl-operational-2026-12-03-after-admission.dump` and refuses to replace the earlier dumps. Restore that manifest with `npm run restore:check -- --manifest evidence/phase4/backup.json --evidence evidence/phase4/restore.json`. Either restore fails if `vfl-postgres` is not still running. Do not point either command at the operational database.
+
+## Phase IV operation
+
+`npm run migrate:operational` applies pending SQL, including admissions and witnesses, and checks that the smallest checkpoint still matches its leaf prefix. It does not delete facts. `npm run admit:suffix` signs each contiguous dataset after that checkpoint. The signer and the witness are separate processes. Keys, if missing, are created at mode `0600` under `/tmp/vfl-observer-signer.key` and `/tmp/vfl-observer-witness.key`. They are not committed. The publisher does not receive the signer key in its environment.
+
+`npm run reader:ctl -- restart` replaces the public process on `127.0.0.1:8890` only when that process command line is this repository's `public-server.ts`. It sets `VFL_REVISION` from `git rev-parse HEAD`. `/api/health` reports that revision, `packageVersion`, `databaseRole`, and `signerKeyLoaded`. A listener without that revision is not the deployed build. `npm run qualify:phase4` uses `vfl-disposable-phase4` on `127.0.0.1:5439` and does not open `vfl-postgres`.
+
+Ordinary exploration does not need a chain node or the research lab. `chainRequired` stays false.
 
 `test:python` expects `verifier/.venv` with `PyNaCl==1.5.0` from `verifier/requirements.txt`. Create it with `python3 -m venv verifier/.venv && verifier/.venv/bin/pip install -r verifier/requirements.txt`. This virtualenv is not the voting verifier.
 

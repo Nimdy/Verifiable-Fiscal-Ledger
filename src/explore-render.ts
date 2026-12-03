@@ -1,7 +1,10 @@
 // Follow the Money workspace. Every figure is a stored fact or is labeled synthetic.
 // Aggregate flows, explicit relationships, and unknown links are not presented as one thing.
 
+import { assurances } from './admission.ts';
+import { BUDGET_COMPARISON_GAP, readBudgetLine, type BudgetClass } from './budget-monitor.ts';
 import { prefixExtends, rootOf } from './continuity.ts';
+import { correctedPartition } from './investigate.ts';
 import { formatExact, escapeHtml } from './format.ts';
 import { inclusionProof } from './merkle.ts';
 import { buildAlerts, loadRules, outlayFindings, type Alert } from './monitoring.ts';
@@ -22,7 +25,8 @@ export function exploreOverview(view: ExplorerView): string {
   const federal = current.filter((fact) => fact.jurisdictionId === 'us-federal' && fact.category === 'Total -- Receipts' && fact.series === 'fytd:net-receipt:t4' && fact.categoryRole === 'total');
   const latest = latestOf(federal);
   return `<h2>Persistent public records</h2>
-  <p class="note">These figures were loaded from PostgreSQL by the read-only role. They are not added to the synthetic Harbor City ledger. A signature on a checkpoint binds the stored bytes. It does not make a publisher figure true.</p>
+  <p class="note">These figures were loaded from PostgreSQL by the read-only role. They are not added to the synthetic Harbor City ledger. A signature on a checkpoint binds the stored bytes. It does not make a publisher figure true. Observed, committed, checkpoint-covered, witnessed, anchored, and reconciled are different properties.</p>
+  ${assuranceCards(view)}
   <p>${current.length} current facts, ${view.edges.length} relationships, ${view.journals.length} persisted journals, ${view.coverage.length} coverage notes.</p>
   ${latest ? `<p>Latest stored federal net receipts, published Total -- Receipts line: <strong>${escapeHtml(pretty(latest))}</strong> on ${escapeHtml(latest.period ?? '')}. <a href="/flows?jurisdiction=us-federal&amp;fy=${escapeHtml(latest.fiscalYear ?? '')}&amp;series=fytd:net-receipt:t4">Open the federal breakdown</a></p>` : '<p>No federal receipt total is stored yet.</p>'}
   ${coverageBars(view)}`;
@@ -91,7 +95,9 @@ export function exploreFact(view: ExplorerView, id: string): string {
   const fact = view.facts.find((row) => row.id === id);
   if (!fact) return `<h1>Fact</h1><p>No stored fact uses that id.</p>`;
   const canonical = explorerFactBytes(fact);
+  const labels = factAssurances(view, fact.id);
   const rows = Object.entries({
+    assurances: labels.join(', ') || 'none',
     jurisdiction: fact.jurisdictionId,
     entity: fact.entityId,
     period: fact.period ?? 'not supplied',
@@ -110,7 +116,7 @@ export function exploreFact(view: ExplorerView, id: string): string {
     verification: fact.verificationStatus,
     canonicalSha256: sha256Hex(utf8ToBytes(canonical)),
   }).map(([key, value]) => `<tr><th scope="row">${escapeHtml(key)}</th><td>${escapeHtml(value)}</td></tr>`).join('');
-  return `<h1>Source evidence</h1><table><caption>Stored fact ${escapeHtml(fact.id)}</caption>${rows}</table>
+  return `<h1>Source evidence</h1><p class="note">Assurance labels name separate checks. A reconciled comparison is not a signature, and a signature is not a reconciliation.</p><table><caption>Stored fact ${escapeHtml(fact.id)}</caption>${rows}</table>
   <h2>Interpretation</h2><p>${escapeHtml(fact.unitNote)}</p>
   <h2>Canonical text</h2><pre>${escapeHtml(canonical)}</pre>`;
 }
@@ -118,7 +124,7 @@ export function exploreFact(view: ExplorerView, id: string): string {
 export function exploreComparisons(view: ExplorerView): string {
   const rows = view.comparisons.map((row) => `<tr><td>${escapeHtml(row.status)}</td><td>${escapeHtml(row.period)}</td><td>${escapeHtml(row.leftLabel)}</td><td>${escapeHtml(row.rightLabel)}</td><td>${escapeHtml(row.note)}</td></tr>`).join('');
   return `<h2>Stored reconciliations</h2><p>A discrepancy is a difference between stored figures. It is not a finding of fraud or corruption.</p>
-  <table><caption>Comparisons read from PostgreSQL</caption><thead><tr><th>Status</th><th>Period</th><th>Left</th><th>Right</th><th>Note</th></tr></thead><tbody>${rows || '<tr><td colspan="5">None stored.</td></tr>'}</tbody></table>`;
+  <table class="compare"><caption>Comparisons read from PostgreSQL</caption><thead><tr><th>Status</th><th>Period</th><th>Left</th><th>Right</th><th>Note</th></tr></thead><tbody>${rows || '<tr><td colspan="5">None stored.</td></tr>'}</tbody></table>`;
 }
 
 export function persistedJournals(view: ExplorerView | undefined): string {
@@ -148,8 +154,14 @@ export function exploreVerification(view: ExplorerView, query: URLSearchParams):
     ? prefixExtends(prefix, canonicals.slice(retained?.size ?? 0))
     : false;
   const anchor = view.anchors.find((row) => row.status === 'confirmed');
+  const chain = (view.checkpoints ?? (retained ? [retained] : [])).map((row) => {
+    const witnessed = (view.witnesses ?? []).some((witness) => witness.size === row.size && witness.root === row.root);
+    const anchored = view.anchors.some((anchor) => anchor.root === row.root && anchor.status === 'confirmed');
+    return `<li>Signed prefix of ${row.size} leaves. ${witnessed ? 'Independently witnessed.' : 'No independent witness is stored for this prefix.'} ${anchored ? 'A confirmed anchor commits to this root.' : 'No confirmed anchor is stored for this root.'}</li>`;
+  }).join('');
   return `<h2>Observer checkpoint</h2>
   <p>Continuity log root ${escapeHtml(root)}. Retained checkpoint ${escapeHtml(retained?.root ?? 'none')} covering ${retained?.size ?? 0} leaves. ${prefixMatches ? 'The retained checkpoint matches the prefix of this log.' : 'The retained checkpoint does not match this prefix, or no leaf log is loaded.'} ${extended ? 'The later leaves extend that prefix.' : 'Extension is not claimed.'}</p>
+  <ul>${chain || '<li>No signed checkpoint is stored.</li>'}</ul>
   <p>Leaf ${Number.isInteger(index) ? index : 'none'} is ${included ? 'inside the continuity log' : 'not inside the continuity log'}.</p>
   <form method="get" action="/verification"><label>Leaf index <input name="factIndex" value="${escapeHtml(query.get('factIndex') ?? '0')}"></label><button type="submit">Check inclusion</button></form>
   <p><a href="/api/evidence?profile=observer">Export the retained observer bundle</a>. <a href="/api/continuity">Export the continuity summary</a>. The Python verifier checks a bundle without opening the database. Chain connectivity is not required.</p>
@@ -202,8 +214,15 @@ export function exploreInvestigation(view: ExplorerView): string {
     return `<tr><td>${escapeHtml(finding.period)}</td><td><span class="pill">${escapeHtml(finding.classification)}</span></td><td>${escapeHtml(finding.totalLiteral ?? 'absent')}</td><td>${match ? `line ${escapeHtml(match.onLine ?? '')} + line ${escapeHtml(match.offLine ?? '')}` : 'no reproducing pair'}</td><td>${escapeHtml(finding.note)}</td></tr>`;
   }).join('');
   const queueRows = queue.slice(0, 20).map((row) => `<tr><td>${escapeHtml(row.period)}</td><td>${escapeHtml(row.leftLabel)}</td><td>${escapeHtml(row.rightLabel)}</td><td>${escapeHtml(row.note)}</td></tr>`).join('');
+  const corrected = findings.slice(0, 12).map((finding) => {
+    const reading = correctedPartition(finding);
+    return `<li>${escapeHtml(finding.period)}: ${escapeHtml(reading.interpretation)}. Independent sum ${escapeHtml(reading.independentSum ?? 'not established')} against published total ${escapeHtml(reading.publishedTotal ?? 'absent')}. ${escapeHtml(reading.note)}</li>`;
+  }).join('');
   return `<h1>Investigation</h1>
   <p class="note">Classifications are explained, ingestion defect, mapping defect, source inconsistency, or unresolved. Stored literals are not rewritten to force a match. None of these rows is labeled fraud or corruption.</p>
+  <h2>Corrected mapping</h2>
+  <p>The corrected reading uses the line pair whose independent exact sum reproduces the published total. Historical discrepancy rows were not rewritten.</p>
+  <ul>${corrected || '<li>No mapping finding is loaded.</li>'}</ul>
   <h2>Table 5 partition</h2>
   ${findings.length ? `<table><caption>Periods whose names do not identify a single pair</caption><thead><tr><th>Period</th><th>Class</th><th>Published total</th><th>Reproducing lines</th><th>Note</th></tr></thead><tbody>${findingRows}</tbody></table>` : '<p>Every stored Table 5 period has a single reproducing pair, or no Table 5 total is loaded.</p>'}
   <h2>Reconciliation queue</h2>
@@ -299,16 +318,69 @@ export function exploreBudgets(view: ExplorerView): string {
   if (current.length === 0) {
     return '<p class="gap">No adopted-budget record is stored for Sanford or Seminole County. The EDR workbook rows are reported actuals. No budget-to-actual comparison is drawn, and no vendor payment was invented from those totals.</p>';
   }
-  const adopted = current.filter((fact) => fact.basis === 'adopted-budget');
-  const other = current.filter((fact) => fact.basis !== 'adopted-budget');
+  const groups: [BudgetClass, string][] = [
+    ['adopted', 'Adopted budget'],
+    ['proposed', 'Proposed budget'],
+    ['amended', 'Amended budget'],
+    ['actual-revenue', 'Actual revenue printed in a budget document'],
+    ['actual-expenditure', 'Actual expenditure printed in a budget document'],
+    ['estimated-revenue', 'Estimated revenue'],
+    ['transfer', 'Transfers'],
+    ['fund-balance', 'Fund balances'],
+    ['variance', 'Variances'],
+    ['millage', 'Millage rates'],
+    ['reprinted-column', 'Reprinted columns'],
+    ['not-a-budget-line', 'Other printed tokens'],
+  ];
+  const sections = groups.map(([budgetClass, title]) => {
+    const rows = current.filter((fact) => readBudgetLine(fact).budgetClass === budgetClass);
+    if (rows.length === 0 && budgetClass !== 'transfer' && budgetClass !== 'fund-balance') return '';
+    const body = rows.length === 0
+      ? `<p class="gap">No stored line is a ${escapeHtml(budgetClass)}. None was invented from an aggregate.</p>`
+      : factTable(rows);
+    return `<h2>${escapeHtml(title)}</h2>${body}`;
+  }).join('');
   return `<h2>Published budget documents</h2>
   ${federalBudget ? '<p class="note">Monthly Treasury Statement Table 2 is stored as source-reported-budget. Those columns are not an adopted city or county appropriation and they are not added to the rows below.</p>' : ''}
-  <p class="gap">No budget-to-actual edge is stored. EDR rows stay source-reported actuals. A variance, increase, or decrease is not a disbursement. Parenthetical source totals stay in the printed credit-style form and are not exact USD amounts. Millage is not dollars. Figures printed in millions are not rewritten as cents. Other fund columns and value-of-a-mill abbreviations were left as a coverage gap.</p>
-  <h2>Adopted budget</h2>
-  ${adopted.length ? factTable(adopted) : '<p class="gap">No row with basis adopted-budget is stored.</p>'}
-  <h2>Tentative columns, amendments, millage, and reprinted columns</h2>
-  <p class="note">A tentative column is not an adopted budget. A reprinted adopted column was read from a later document and is not relabeled as the adoption ordinance.</p>
-  ${factTable(other)}`;
+  <p class="gap">${escapeHtml(BUDGET_COMPARISON_GAP)} EDR rows stay source-reported actuals. A variance, increase, or decrease is not a disbursement. Parenthetical source totals stay in the printed credit-style form and are not exact USD amounts. Millage is not dollars. Figures printed in millions are not rewritten as cents. Other fund columns and value-of-a-mill abbreviations were left as a coverage gap. A tentative column is not an adopted budget.</p>
+  ${sections}`;
+}
+
+function assuranceCards(view: ExplorerView): string {
+  const leaves = view.leafCanonicals?.length ?? 0;
+  const signed = Math.max(0, ...(view.checkpoints ?? []).map((row) => row.size), view.checkpoint?.size ?? 0);
+  const witnessed = Math.max(0, ...(view.witnesses ?? []).map((row) => row.size));
+  const anchored = view.anchors.some((anchor) => anchor.status === 'confirmed');
+  const reconciled = view.comparisons.filter((row) => row.status === 'matched').length;
+  const cards = [
+    ['Observed', String(view.facts.length), 'Stored facts linked to a source observation.'],
+    ['Committed', String(leaves), 'Append-only leaf commitments. A leaf is not by itself a signature.'],
+    ['Checkpoint-covered', String(Math.min(signed, leaves)), 'Leaves inside a signed prefix. Later leaves stay unsigned until a batch is admitted.'],
+    ['Witnessed', String(Math.min(witnessed, leaves)), 'Leaves inside a prefix an independent witness signed.'],
+    ['Anchored', anchored ? 'optional anchor stored' : 'no confirmed anchor required', 'An anchor commits to bytes. It is not required to read the ledger.'],
+    ['Reconciled', `${reconciled} comparisons`, 'Matched comparison rows. A comparison is not a leaf, a signature, or a fraud finding.'],
+  ];
+  return `<div class="assurance">${cards.map(([label, value, detail]) => `<article><span>${escapeHtml(label)}</span><strong>${escapeHtml(value)}</strong><p>${escapeHtml(detail)}</p></article>`).join('')}</div>`;
+}
+
+function factAssurances(view: ExplorerView, factId: string): string[] {
+  const index = view.leafFactIds?.indexOf(factId) ?? -1;
+  const position = index >= 0 ? index + 1 : null;
+  const signedThrough = Math.max(0, ...(view.checkpoints ?? []).map((row) => row.size), view.checkpoint?.size ?? 0);
+  const witnessedThrough = Math.max(0, ...(view.witnesses ?? []).map((row) => row.size));
+  const anchorSize = view.anchors.filter((anchor) => anchor.status === 'confirmed').reduce((size, anchor) => {
+    const match = (view.checkpoints ?? []).find((row) => row.root === anchor.root);
+    return Math.max(size, match?.size ?? 0);
+  }, 0);
+  return assurances({
+    hasFact: true,
+    hasLeaf: position !== null,
+    position,
+    signedThrough,
+    witnessedThrough,
+    anchorCoversPosition: position !== null && position <= anchorSize,
+    reconciled: false,
+  });
 }
 
 function alertGroups(alerts: Alert[]): string {

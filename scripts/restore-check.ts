@@ -24,7 +24,11 @@ const expectedSha = manifest?.sha256 ?? '69e425971a7d82670573606563c5972d72d3529
 const expectedBytes = manifest?.bytes ?? 9946968;
 const expectedFacts = manifest?.facts ?? 44511;
 const expectedLeaves = manifest?.leaves ?? null;
-const evidencePath = manifest ? 'evidence/phase3/after-sync-restore.json' : 'evidence/phase3/restore-qualification.json';
+const evidenceFlag = process.argv.indexOf('--evidence');
+const evidencePath = evidenceFlag >= 0
+  ? (process.argv[evidenceFlag + 1] ?? '')
+  : manifest ? 'evidence/phase3/after-sync-restore.json' : 'evidence/phase3/restore-qualification.json';
+if (!evidencePath.startsWith('evidence/')) throw new Error('restore evidence stays under evidence/');
 
 assertDisposableName(container);
 assertDisposableName(volume);

@@ -1,0 +1,43 @@
+{
+  "generatedAt": "2026-12-03T13:41:24.473Z",
+  "facts": 52309,
+  "published": [
+    {
+      "id": "a3f910d2ee7381b342ac763a0",
+      "size": 46172,
+      "root": "eaf9f0d4be3971ba0602141893052fe967fc55508aae51770b93513a8bce0b5a",
+      "resumedFrom": "signed"
+    },
+    {
+      "id": "a23377091670d1a681132927d",
+      "size": 52272,
+      "root": "f022cafdece32639fba8ed49d0f1ca1ca9568318037596432311600c89f21dd0",
+      "resumedFrom": "signed"
+    },
+    {
+      "id": "a7e4434ffe6701a6dd17088a4",
+      "size": 52280,
+      "root": "3455f193fd9ffafa29c21ffb94bf8a21fc52be9593a4fd031f9f5ac31871235f",
+      "resumedFrom": "signed"
+    },
+    {
+      "id": "a55e41b7448b5e3f50c094884",
+      "size": 52283,
+      "root": "9ca46403dfcc3680d696024305b5a3808a002f6cc726fc1be943bfea810d4845",
+      "resumedFrom": "signed"
+    },
+    {
+      "id": "a25e89b8555584895efe277ce",
+      "size": 52306,
+      "root": "7b69f12ab1c0b8d3f9c3716a330866297e4b90b5fe440bee3656ecdf93f544b9",
+      "resumedFrom": "signed"
+    },
+    {
+      "id": "af55e698e35189776da9d027f",
+      "size": 52309,
+      "root": "2c2630dda0de5996b0b1bebffc3440ad2c4f200ffed3986d3f46254c303bb947",
+      "resumedFrom": "signed"
+    }
+  ],
+  "note": "Each batch was signed by a process that held only the reader role and the signer key, then witnessed by a different process. The publisher did not recompute a blind root. Facts were not deleted."
+}

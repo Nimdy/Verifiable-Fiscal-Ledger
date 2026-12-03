@@ -35,6 +35,19 @@ export function schemaDrift(expected: string[], observed: string[]): string[] {
   return observed.filter((field) => !known.has(field));
 }
 
+/** A cursor moves only after a complete response that matched or replaced nothing by failure. */
+export function cursorMayAdvance(disposition: SyncDisposition): boolean {
+  return disposition === 'updated' || disposition === 'unchanged';
+}
+
+export function sourceDue(input: { enabled: boolean; minIntervalHours: number; cursorUpdatedAt: string | null; now: string }): boolean {
+  if (!input.enabled || input.minIntervalHours < 0) return false;
+  if (!input.cursorUpdatedAt) return true;
+  const elapsed = Date.parse(input.now) - Date.parse(input.cursorUpdatedAt);
+  if (!Number.isFinite(elapsed)) return false;
+  return elapsed >= input.minIntervalHours * 60 * 60 * 1000;
+}
+
 export function syncDisposition(input: {
   reachable: boolean;
   httpStatus: number | null;

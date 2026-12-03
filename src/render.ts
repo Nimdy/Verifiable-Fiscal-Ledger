@@ -36,33 +36,56 @@ export function renderPage(pathname: string, snapshot: PublicSnapshot, query: UR
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Verifiable Fiscal Ledger</title>
 <style>
-  :root { color-scheme: light; --ink:#1c1915; --paper:#f4f1ea; --line:#d9d1c3; --accent:#0f4c5c; --card:#fff; }
+  :root { color-scheme: light; --ink:#1c1915; --paper:#f6f3ec; --line:#d5cdc0; --accent:#0b3d4a; --card:#fff; }
   * { box-sizing: border-box; }
-  body { margin:0; font:16px/1.5 "Iowan Old Style", Palatino, Georgia, serif; color:var(--ink); background:var(--paper); }
-  header, main { padding:1rem clamp(1rem, 3vw, 2.5rem); }
+  body { margin:0; font:16px/1.5 Georgia, "Iowan Old Style", Palatino, serif; color:var(--ink); background:var(--paper); }
+  .skip { position:absolute; left:-999px; top:0; background:#fff; padding:.6rem 1rem; z-index:4; }
+  .skip:focus { left:1rem; top:1rem; }
+  header, main { padding:1rem clamp(1rem, 3vw, 2.5rem); max-width:100%; }
   header { border-bottom:1px solid var(--line); background:#fff; position:sticky; top:0; z-index:2; }
-  header p { margin:0 0 .4rem; letter-spacing:.04em; text-transform:uppercase; font:600 .75rem/1.2 system-ui, sans-serif; }
+  header p { margin:0 0 .55rem; font:600 1.05rem/1.2 system-ui, sans-serif; }
   nav { display:flex; flex-wrap:wrap; gap:.4rem; }
-  nav a, button, input[type=submit] { color:var(--accent); text-decoration:none; border:1px solid var(--line); background:#fff; border-radius:999px; padding:.55rem .8rem; min-height:44px; display:inline-flex; align-items:center; }
+  nav a, button, input[type=submit] { color:var(--accent); text-decoration:none; border:1px solid var(--line); background:#fff; border-radius:999px; padding:.55rem .8rem; min-height:44px; display:inline-flex; align-items:center; font:600 .92rem/1.2 system-ui, sans-serif; }
   nav a[aria-current=page] { background:var(--accent); color:#fff; }
-  main { max-width:76rem; }
-  h1, h2 { font-weight:600; line-height:1.15; }
-  table { width:100%; border-collapse:collapse; background:var(--card); }
-  th, td { border-bottom:1px solid var(--line); text-align:left; padding:.45rem; vertical-align:top; }
+  main { max-width:76rem; min-width:0; overflow-x:auto; }
+  table.compare { width:100%; table-layout:fixed; }
+  table.compare th:nth-child(1), table.compare td:nth-child(1) { width:9rem; }
+  table.compare th:nth-child(2), table.compare td:nth-child(2) { width:7rem; }
+  table.compare th:nth-child(5), table.compare td:nth-child(5) { width:32%; }
+  h1, h2, h3 { font-weight:600; line-height:1.2; }
+  h1 { font-size:1.8rem; margin-bottom:.4rem; }
+  table { width:100%; border-collapse:collapse; background:var(--card); font: .95rem/1.4 system-ui, sans-serif; }
+  th, td { border-bottom:1px solid var(--line); text-align:left; padding:.5rem; vertical-align:top; }
   caption { text-align:left; font-weight:600; padding:.4rem 0; }
   .note, .gap, .alert { background:var(--card); border:1px solid var(--line); padding:.8rem 1rem; margin:.6rem 0; }
   .gap { border-left:4px solid #9a3412; }
   .alert { border-left:4px solid var(--accent); }
   .pill { display:inline-block; border:1px solid var(--line); border-radius:999px; padding:.1rem .5rem; font:600 .8rem/1.4 system-ui, sans-serif; }
+  .assurance { display:grid; grid-template-columns:repeat(auto-fit, minmax(12rem, 1fr)); gap:.6rem; margin:.8rem 0 1rem; }
+  .assurance article { background:#fff; border:1px solid var(--line); padding:.7rem .8rem; }
+  .assurance span, .assurance p { font: .82rem/1.35 system-ui, sans-serif; margin:0; }
+  .assurance strong { display:block; margin:.2rem 0; font:600 1.15rem/1.2 system-ui, sans-serif; }
   .chart { width:100%; height:auto; background:#fff; border:1px solid var(--line); }
-  form { display:flex; flex-wrap:wrap; gap:.5rem; margin:.8rem 0; align-items:end; }
-  input, select, textarea { font:inherit; padding:.5rem; min-height:44px; border:1px solid var(--line); background:#fff; }
+  pre { overflow:auto; background:#fff; border:1px solid var(--line); padding:.8rem; font: .85rem/1.4 ui-monospace, monospace; }
+  form { display:flex; flex-wrap:wrap; gap:.5rem; margin:.8rem 0; align-items:end; max-width:100%; }
+  form > * { min-width:0; max-width:100%; }
+  input, select, textarea { font:inherit; padding:.5rem; min-height:44px; max-width:100%; min-width:0; border:1px solid var(--line); background:#fff; }
+  p, li, td, th { overflow-wrap:break-word; }
   :focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
-  @media (max-width:720px) { table { display:block; overflow-x:auto; } header, main { padding:.8rem; } header { position:static; } }
+  @media (max-width:720px) {
+    header, main { padding:.8rem; }
+    header { position:static; }
+    nav { flex-wrap:nowrap; overflow-x:auto; padding-bottom:.15rem; }
+    nav a { flex:0 0 auto; }
+    form { display:grid; grid-template-columns:minmax(0, 1fr); }
+    input, select, textarea, button { width:100%; }
+    table { display:block; max-width:100%; overflow-x:auto; }
+    h1 { font-size:1.45rem; }
+  }
 </style>
 </head>
 <body>
-<a href="#content">Skip to content</a>
+<a class="skip" href="#content">Skip to content</a>
 <header><p>Verifiable Fiscal Ledger</p><nav aria-label="Workspaces">${nav}</nav></header>
 <main id="content">${body}</main>
 </body>
@@ -70,19 +93,45 @@ export function renderPage(pathname: string, snapshot: PublicSnapshot, query: UR
 }
 
 function page(pathname: string, snapshot: PublicSnapshot, query: URLSearchParams): string {
-  if (pathname === '/') return overview(snapshot) + (snapshot.explorer ? exploreOverview(snapshot.explorer) : '');
+  if (pathname === '/') return snapshot.explorer
+    ? `<h1>Overview</h1>${exploreOverview(snapshot.explorer)}${overview(snapshot, false)}`
+    : overview(snapshot, true);
   if (pathname === '/jurisdictions') return jurisdictions(snapshot);
   if (pathname === '/flows') return snapshot.explorer ? exploreWorkspace(snapshot, query) + flows(snapshot, false) : flows(snapshot, true);
-  if (pathname === '/revenue') return revenue(snapshot) + (snapshot.explorer ? exploreWorkspace(snapshot, new URLSearchParams({ ...Object.fromEntries(query), jurisdiction: query.get('jurisdiction') || 'us-federal', series: query.get('series') || 'fytd:net-receipt:t4' }), { heading: false }) : '');
-  if (pathname === '/budgets') return budgets(snapshot);
-  if (pathname === '/contracts') return records(snapshot, ['contract', 'contract-amendment', 'invoice', 'award', 'procurement', 'bid'], 'Contracts and procurement') + (snapshot.explorer ? exploreWorkspace(snapshot, new URLSearchParams({ jurisdiction: 'us-federal', fy: query.get('fy') || '2025', series: 'award:obligation', role: 'leaf' }), { heading: false }) : '');
-  if (pathname === '/expenditures') return expenditures(snapshot, query) + persistedJournals(snapshot.explorer) + (snapshot.explorer ? exploreWorkspace(snapshot, new URLSearchParams({ jurisdiction: query.get('jurisdiction') || 'us-federal', fy: query.get('fy') || '', series: 'fytd:net-outlay:t5', role: 'parent' }), { heading: false }) : '');
-  if (pathname === '/vendors') return records(snapshot, ['vendor'], 'Vendors') + (snapshot.explorer ? exploreWorkspace(snapshot, new URLSearchParams({ jurisdiction: 'us-federal', series: 'vendor' }), { heading: false }) : '');
-  if (pathname === '/reconciliation') return reconciliation(snapshot) + (snapshot.explorer ? exploreComparisons(snapshot.explorer) : '');
+  if (pathname === '/revenue') {
+    const published = snapshot.explorer ? exploreWorkspace(snapshot, new URLSearchParams({ ...Object.fromEntries(query), jurisdiction: query.get('jurisdiction') || 'us-federal', series: query.get('series') || 'fytd:net-receipt:t4' }), { heading: false }) : '';
+    return snapshot.explorer ? `<h1>Revenue</h1>${published}${revenue(snapshot).replace('<h1>Revenue</h1>', '<h2>Synthetic and file-mode revenue</h2>')}` : revenue(snapshot);
+  }
+  if (pathname === '/budgets') return snapshot.explorer
+    ? `<h1>Budgets</h1>${exploreBudgets(snapshot.explorer)}<h2>Synthetic Harbor appropriation</h2>${harborBudgets(snapshot)}`
+    : `<h1>Budgets</h1>${harborBudgets(snapshot)}<p class="gap">No PostgreSQL reader is connected. File mode does not invent an adopted budget.</p>`;
+  if (pathname === '/contracts') {
+    const synthetic = records(snapshot, ['contract', 'contract-amendment', 'invoice', 'award', 'procurement', 'bid'], 'Contracts and procurement');
+    const published = snapshot.explorer ? exploreWorkspace(snapshot, new URLSearchParams({ jurisdiction: 'us-federal', fy: query.get('fy') || '2025', series: 'award:obligation', role: 'leaf' }), { heading: false }) : '';
+    return snapshot.explorer ? `<h1>Contracts and procurement</h1>${published}${synthetic.replace('<h1>Contracts and procurement</h1>', '<h2>Synthetic and file-mode contracts</h2>')}` : synthetic;
+  }
+  if (pathname === '/expenditures') {
+    const synthetic = expenditures(snapshot, query);
+    if (!snapshot.explorer) return synthetic;
+    const published = exploreWorkspace(snapshot, new URLSearchParams({ jurisdiction: query.get('jurisdiction') || 'us-federal', fy: query.get('fy') || '', series: 'fytd:net-outlay:t5', role: 'parent' }), { heading: false });
+    return `<h1>Expenditures</h1>${published}${persistedJournals(snapshot.explorer)}${synthetic.replace('<h1>Expenditures</h1>', '<h2>Synthetic Harbor journals</h2>')}`;
+  }
+  if (pathname === '/vendors') {
+    const synthetic = records(snapshot, ['vendor'], 'Vendors');
+    const published = snapshot.explorer ? exploreWorkspace(snapshot, new URLSearchParams({ jurisdiction: 'us-federal', series: 'vendor' }), { heading: false }) : '';
+    return snapshot.explorer ? `<h1>Vendors</h1>${published}${synthetic.replace('<h1>Vendors</h1>', '<h2>Synthetic and file-mode vendors</h2>')}` : synthetic;
+  }
+  if (pathname === '/reconciliation') return snapshot.explorer
+    ? `<h1>Reconciliation</h1>${exploreComparisons(snapshot.explorer)}${reconciliation(snapshot).replace('<h1>Reconciliation</h1>', '<h2>Synthetic Harbor comparisons</h2>')}`
+    : reconciliation(snapshot);
   if (pathname === '/investigation') return snapshot.explorer ? exploreInvestigation(snapshot.explorer) : '<h1>Investigation</h1><p>No PostgreSQL reader is connected. File mode does not invent an investigation.</p>';
   if (pathname === '/monitoring') return snapshot.explorer ? exploreMonitoring(snapshot.explorer, query) : '<h1>Monitoring</h1><p>No PostgreSQL reader is connected. File mode does not invent alerts.</p>';
   if (pathname === '/changes') return snapshot.explorer ? exploreChanges(snapshot.explorer) : '<h1>Changes</h1><p>No PostgreSQL reader is connected. File mode has no financial change log.</p>';
-  if (pathname === '/verification') return verification(snapshot, query) + (snapshot.explorer ? exploreVerification(snapshot.explorer, query) : '');
+  if (pathname === '/verification') {
+    const harbor = verification(snapshot, query).replace('<h1>Verification</h1>', '<h2>Synthetic Harbor checks</h2>');
+    const observer = snapshot.explorer ? exploreVerification(snapshot.explorer, query) : '';
+    return `<h1>Verification</h1>${observer}${harbor}`;
+  }
   if (pathname === '/sources') return sources(snapshot) + (snapshot.explorer ? `<h2>Stored coverage</h2>${snapshot.explorer.coverage.map((note) => `<p>${escapeHtml(note.datasetId)}: ${escapeHtml(note.note)}</p>`).join('')}` : '');
   if (pathname === '/lab') return lab();
   if (pathname === '/adversary') return adversary(query);
@@ -90,13 +139,16 @@ function page(pathname: string, snapshot: PublicSnapshot, query: URLSearchParams
   return '<h1>Not found</h1><p>That workspace is not on this server.</p>';
 }
 
-function overview(snapshot: PublicSnapshot): string {
+function overview(snapshot: PublicSnapshot, primary: boolean): string {
   const harbor = snapshot.harbor;
   const exactFacts = snapshot.facts.filter((fact) => fact.figure?.kind === 'exact');
   const withoutExactAmount = snapshot.facts.length - exactFacts.length;
-  return `<h1>Overview</h1>
+  const emptyDirectory = primary
+    ? '<p>No public observations are loaded in this data directory.</p>'
+    : '<p>No publisher file is loaded in this process data directory. The PostgreSQL records above are a separate store.</p>';
+  return `${primary ? '<h1>Overview</h1>' : '<h2>Synthetic native ledger and local files</h2>'}
   <p class="note">${escapeHtml(harbor.disclaimer)} Observer records and this synthetic ledger are shown separately and are not added together.</p>
-  <h2>Synthetic native ledger</h2>
+  ${primary ? '<h2>Synthetic native ledger</h2>' : ''}
   <table><caption>Harbor City, labeled synthetic</caption>
   <tr><th scope="row">Service expenditure</th><td>${escapeHtml(formatExact(harbor.serviceExpenditure))}</td><td>Net debit of the expense-services account before closing. Encumbrance is not included.</td></tr>
   <tr><th scope="row">Recognized disbursements</th><td>${escapeHtml(formatExact(harbor.recognizedDisbursements))}</td><td>Verified disbursements minus refunds and reversals. Obligations and suggested matches are not included.</td></tr>
@@ -104,22 +156,23 @@ function overview(snapshot: PublicSnapshot): string {
   <tr><th scope="row">Encoded budget comparison</th><td>${harbor.withinBudget ? 'inside the encoded amount' : 'outside the encoded amount'}</td><td>This is a numeric comparison with the encoded appropriation. It is not a legal conclusion.</td></tr>
   </table>
   <h2>Publisher-reported observations</h2>
-  ${snapshot.facts.length === 0 ? '<p>No public observations are loaded in this data directory.</p>' : `<p>${exactFacts.length} publisher facts have an exact currency amount. ${withoutExactAmount} additional publisher rows do not. They are not journal entries.</p>${factTable(exactFacts.slice(0, 12))}`}
+  ${snapshot.facts.length === 0 ? emptyDirectory : `<p>${exactFacts.length} publisher facts have an exact currency amount. ${withoutExactAmount} additional publisher rows do not. They are not journal entries.</p>${factTable(exactFacts.slice(0, 12))}`}
   ${withoutExactAmount > 0 ? '<p>Spreadsheet number literals stay attached to their source cells and are not rewritten as cents.</p>' : ''}`;
 }
 
 function jurisdictions(snapshot: PublicSnapshot): string {
   const rows = snapshot.facts.filter((fact) => fact.kind === 'jurisdiction' || fact.jurisdictionId);
   const seen = new Set<string>();
-  const lines = ['<tr><td>harbor-city</td><td>synthetic municipal</td><td>FY2026, 1 October through 30 September</td></tr>'];
+  const floridaStored = snapshot.explorer?.facts.some((fact) => fact.jurisdictionId.startsWith('us-fl-'));
+  const lines: string[] = [];
+  if (floridaStored) lines.push('<tr><td>us-fl-seminole-county</td><td>observer workbook</td><td>EDR county revenue and expenditure workbooks</td></tr><tr><td>us-fl-sanford</td><td>observer workbook</td><td>EDR municipal revenue and expenditure workbooks</td></tr>');
+  lines.push('<tr><td>harbor-city</td><td>synthetic municipal</td><td>FY2026, 1 October through 30 September</td></tr>');
   for (const fact of rows) {
     if (seen.has(fact.jurisdictionId)) continue;
     seen.add(fact.jurisdictionId);
     lines.push(`<tr><td>${escapeHtml(fact.jurisdictionId)}</td><td>observer</td><td>${escapeHtml(fact.period ?? 'period not supplied')}</td></tr>`);
   }
-  const floridaStored = snapshot.explorer?.facts.some((fact) => fact.jurisdictionId.startsWith('us-fl-'));
   if (!seen.has('us-fl') && !floridaStored) lines.push('<tr><td>us-fl</td><td>not imported</td><td>No programmatic feed was identified from the public landing pages.</td></tr>');
-  if (floridaStored) lines.push('<tr><td>us-fl-seminole-county</td><td>observer workbook</td><td>EDR county revenue and expenditure workbooks</td></tr><tr><td>us-fl-sanford</td><td>observer workbook</td><td>EDR municipal revenue and expenditure workbooks</td></tr>');
   return `<h1>Jurisdictions</h1><table><caption>Known jurisdictions in this process</caption><thead><tr><th>Id</th><th>Mode</th><th>Calendar or status</th></tr></thead><tbody>${lines.join('')}</tbody></table>`;
 }
 
@@ -136,15 +189,14 @@ function revenue(snapshot: PublicSnapshot): string {
   return `<h1>Revenue</h1><h2>Synthetic native revenue</h2>${factTable(native)}<h2>Publisher revenue facts</h2>${observer.length ? factTable(observer) : '<p>No publisher revenue fact is loaded.</p>'}<h2>Not revenue</h2>${debt.length ? factTable(debt) : '<p>No debt stock figure is loaded. A debt stock figure is not revenue and not an expenditure.</p>'}`;
 }
 
-function budgets(snapshot: PublicSnapshot): string {
+function harborBudgets(snapshot: PublicSnapshot): string {
   const harbor = snapshot.harbor;
-  return `<h1>Budgets</h1><table><caption>Synthetic Harbor appropriation position</caption>
+  return `<table><caption>Synthetic Harbor appropriation position</caption>
   <tr><th scope="row">Contract maximum after amendment</th><td>55000.00 USD</td></tr>
   <tr><th scope="row">Unobligated authority</th><td>${escapeHtml(formatExact(harbor.unobligated))}</td></tr>
   <tr><th scope="row">Unpaid obligation</th><td>${escapeHtml(formatExact(harbor.unpaid))}</td></tr>
   <tr><th scope="row">Service expenditure</th><td>${escapeHtml(formatExact(harbor.serviceExpenditure))}</td></tr>
-  </table><p>The unpaid obligation is the obligation minus disbursements. Those two amounts are not added together. Harbor City is synthetic and is not added to Sanford or Seminole County.</p>${factTable(snapshot.harbor.records.filter((record) => record.kind === 'budget' || record.kind === 'appropriation'))}
-  ${snapshot.explorer ? exploreBudgets(snapshot.explorer) : '<p class="gap">No PostgreSQL reader is connected. File mode does not invent an adopted budget.</p>'}`;
+  </table><p>The unpaid obligation is the obligation minus disbursements. Those two amounts are not added together. Harbor City is synthetic and is not added to Sanford or Seminole County.</p>${factTable(snapshot.harbor.records.filter((record) => record.kind === 'budget' || record.kind === 'appropriation'))}`;
 }
 
 function expenditures(snapshot: PublicSnapshot, query: URLSearchParams): string {
@@ -165,7 +217,7 @@ function reconciliation(snapshot: PublicSnapshot): string {
   const rows = snapshot.harbor.comparisons.map((row) => `<tr><td>${escapeHtml(row.status)}</td><td>${escapeHtml(row.period)}</td><td>${escapeHtml(row.left.label)} (${escapeHtml(row.left.basis)})</td><td>${escapeHtml(row.right.label)} (${escapeHtml(row.right.basis)})</td><td>${escapeHtml(row.note)}</td></tr>`).join('');
   const anomalies = snapshot.harbor.anomalies.map((row) => `<li>${escapeHtml(row.kind)}: ${escapeHtml(row.explanation)} Determination: ${escapeHtml(row.determination)}.</li>`).join('');
   const reviews = snapshot.reviews.length === 0 ? '<p>No review notes are stored in this process.</p>' : `<ul>${snapshot.reviews.map((review) => `<li>${escapeHtml(review.anomalyId)}: ${escapeHtml(review.explanation)}</li>`).join('')}</ul>`;
-  return `<h1>Reconciliation</h1><table><caption>Synthetic comparisons</caption><thead><tr><th>Status</th><th>Period</th><th>Left</th><th>Right</th><th>Note</th></tr></thead><tbody>${rows}</tbody></table><h2>Investigation leads</h2><ul>${anomalies}</ul><h2>Review notes</h2>${reviews}<form method="post" action="/api/reviews"><label>Anomaly <input name="anomalyId" value="duplicate-payment" required></label><label>Explanation <input name="explanation" required></label><button type="submit">Record a review note</button></form><p>A review note is not a finding of fraud or illegality.</p>`;
+  return `<h1>Reconciliation</h1><table class="compare"><caption>Synthetic comparisons</caption><thead><tr><th>Status</th><th>Period</th><th>Left</th><th>Right</th><th>Note</th></tr></thead><tbody>${rows}</tbody></table><h2>Investigation leads</h2><ul>${anomalies}</ul><h2>Review notes</h2>${reviews}<form method="post" action="/api/reviews"><label>Anomaly <input name="anomalyId" value="duplicate-payment" required></label><label>Explanation <input name="explanation" required></label><button type="submit">Record a review note</button></form><p>A review note is not a finding of fraud or illegality.</p>`;
 }
 
 function verification(snapshot: PublicSnapshot, query: URLSearchParams): string {

@@ -1,0 +1,20 @@
+{
+  "generatedAt": "2026-12-03T13:47:44.170Z",
+  "dump": "data/backups/vfl-operational-2026-12-03-after-admission.dump",
+  "sha256": "948163e17035508af94823b04d98a106c91d33274b86e7b4113d496e266f2e98",
+  "bytes": 34142711,
+  "format": "pg_dump custom",
+  "container": "vfl-postgres",
+  "bind": "127.0.0.1:5436",
+  "facts": 52309,
+  "leaves": 52309,
+  "checkpoints": 7,
+  "witnesses": 6,
+  "changeEvents": 7799,
+  "gitignored": true,
+  "doesNotReplace": [
+    "data/backups/vfl-operational-2026-12-03.dump",
+    "data/backups/vfl-operational-2026-12-03-after-sync.dump"
+  ],
+  "note": "Read-only dump after six witnessed admission batches. Facts were not rewritten. The earlier dumps were not replaced. This file is not committed."
+}

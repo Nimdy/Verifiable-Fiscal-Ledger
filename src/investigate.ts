@@ -96,6 +96,39 @@ function badLiteral(fact: ExplorerFact): boolean {
   return fact.literal !== null && !/^-?(?:0|[1-9]\d*)(?:\.\d+)?$/.test(fact.literal);
 }
 
+/** Derived reading of a finding. It does not change the finding or any stored literal. */
+export function correctedPartition(finding: PartitionFinding): {
+  historicalClassification: InvestigationClass;
+  interpretation: 'reproduces-published-total' | 'not-established';
+  onLine: string | null;
+  offLine: string | null;
+  independentSum: string | null;
+  publishedTotal: string | null;
+  note: string;
+} {
+  const match = finding.pairs.find((pair) => pair.matchesTotal);
+  if (!match) {
+    return {
+      historicalClassification: finding.classification,
+      interpretation: 'not-established',
+      onLine: null,
+      offLine: null,
+      independentSum: null,
+      publishedTotal: finding.totalLiteral,
+      note: 'No stored pair reproduces the published total. Historical rows were not rewritten.',
+    };
+  }
+  return {
+    historicalClassification: finding.classification,
+    interpretation: 'reproduces-published-total',
+    onLine: match.onLine,
+    offLine: match.offLine,
+    independentSum: match.sumLiteral,
+    publishedTotal: finding.totalLiteral,
+    note: `Line ${match.onLine} plus line ${match.offLine} equals the published total by an independent exact sum. The historical ${finding.classification} row is unchanged.`,
+  };
+}
+
 export function formatExactLiteral(amount: ExactAmount): string {
   const negative = amount.minor.startsWith('-');
   const digits = (negative ? amount.minor.slice(1) : amount.minor).padStart(amount.scale + 1, '0');

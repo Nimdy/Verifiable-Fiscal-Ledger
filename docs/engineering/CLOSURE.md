@@ -74,3 +74,7 @@ This section records what the local tree did after commits `6c6b96e` and `14887d
 | H-PQ-CHECKPOINT | measured | false |
 | Privacy-preserving financial proofs | not-started | false |
 | Chain anchoring | local Anvil experiment, not load-bearing | false |
+
+## Phase IV
+
+The Phase IV record is `docs/engineering/PHASE4_CLOSURE.md`. The feature classifications are `docs/engineering/FEATURE_MATRIX.json`. `refinesImplementation` stays false. That record is scoped local engineering closure. It is not nationwide coverage, government adoption, an external audit, or a production certification.

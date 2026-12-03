@@ -6,10 +6,11 @@
   "type": "module",
   "description": "Self-hosted public financial accountability ledger. Not an audit certification and not a payment system.",
   "scripts": {
-    "test": "tsx --test test/core.test.ts test/research.test.ts test/server.test.ts test/phase2.test.ts test/phase3.test.ts",
+    "test": "tsx --test test/core.test.ts test/research.test.ts test/server.test.ts test/phase2.test.ts test/phase3.test.ts test/phase4.test.ts",
     "test:phase2": "tsx --test test/phase2.test.ts",
     "test:phase3": "tsx --test test/phase3.test.ts",
     "backup:operational": "tsx scripts/backup-operational.ts",
+    "backup:phase4": "tsx scripts/backup-phase4.ts",
     "restore:check": "tsx scripts/restore-check.ts",
     "migrate:operational": "tsx scripts/admin-migrate.ts",
     "investigate:table5": "tsx scripts/investigate-table5.ts",
@@ -21,6 +22,9 @@
     "ingest:treasury": "tsx src/ingest-cli.ts",
     "ingest:phase2": "tsx src/phase2-ingest.ts",
     "qualify:phase2": "tsx scripts/qualify-phase2.ts",
+    "qualify:phase4": "tsx scripts/qualify-phase4.ts",
+    "admit:suffix": "tsx scripts/admit-suffix.ts",
+    "reader:ctl": "tsx scripts/reader-ctl.ts",
     "operator": "tsx src/operator-server.ts",
     "bench": "tsx scripts/bench.ts",
     "start": "tsx src/public-server.ts"

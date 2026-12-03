@@ -147,13 +147,14 @@ export async function storePolicyKey(pool: pg.Pool, ledgerId: string, publicKey:
 }
 
 export async function loadExplorer(pool: pg.Pool): Promise<ExplorerView> {
-  const [facts, edges, comparisons, coverage, anchors, checkpoint, journals, reviews, changes, syncRuns, leaves] = await Promise.all([
+  const [facts, edges, comparisons, coverage, anchors, checkpointRows, witnessRows, journals, reviews, changes, syncRuns, leaves] = await Promise.all([
     pool.query<{ document: string }>('SELECT document FROM facts ORDER BY id'),
     pool.query<ExplorerEdge>('SELECT id, from_fact AS "fromFact", to_fact AS "toFact", class, flow, note, observation_id AS "observationId" FROM edges ORDER BY id'),
     pool.query<ExplorerComparison>('SELECT id, period, status, left_label AS "leftLabel", right_label AS "rightLabel", note, observation_id AS "observationId" FROM comparisons ORDER BY id'),
     pool.query<CoverageNote>('SELECT id, jurisdiction_id AS "jurisdictionId", dataset_id AS "datasetId", note, fetched_count AS "fetchedCount", total_count AS "totalCount", omitted_count AS "omittedCount" FROM coverage ORDER BY id'),
     pool.query<ExplorerAnchor>('SELECT id, chain_id AS "chainId", tx_hash AS "txHash", root, domain, tx_input AS "txInput", status, block_number AS "blockNumber" FROM anchors ORDER BY id'),
-    pool.query<ExplorerCheckpoint>('SELECT id, ledger_id AS "ledgerId", root, size, domain, sig, signer_pub AS "signerPub" FROM checkpoints ORDER BY id DESC LIMIT 1'),
+    pool.query<ExplorerCheckpoint>('SELECT id, ledger_id AS "ledgerId", root, size, domain, sig, signer_pub AS "signerPub" FROM checkpoints ORDER BY size, id'),
+    pool.query<{ id: string; ledgerId: string; seq: number; size: number; root: string; sig: string; witnessPub: string }>('SELECT id, ledger_id AS "ledgerId", seq, size, root, sig, witness_pub AS "witnessPub" FROM witnesses ORDER BY size, id'),
     pool.query<{ id: string; ledger_id: string; body_sha256: string; canonical: string; proposal_sig: string; proposal_pub: string; acceptance_sig: string; acceptance_pub: string }>(
       'SELECT id, ledger_id, body_sha256, canonical, proposal_sig, proposal_pub, acceptance_sig, acceptance_pub FROM journals ORDER BY id',
     ),
@@ -164,7 +165,7 @@ export async function loadExplorer(pool: pg.Pool): Promise<ExplorerView> {
     pool.query<{ id: string; source_id: string; started_at: string; finished_at: string | null; disposition: string; note: string; fetched_count: number | null; schema_fingerprint: string | null }>(
       'SELECT id, source_id, started_at, finished_at, disposition, note, fetched_count, schema_fingerprint FROM sync_runs ORDER BY started_at DESC',
     ),
-    pool.query<{ canonical: string }>('SELECT canonical FROM ledger_leaves ORDER BY position'),
+    pool.query<{ fact_id: string; canonical: string }>('SELECT fact_id, canonical FROM ledger_leaves ORDER BY position'),
   ]);
   return {
     persistence: 'postgresql-reader',
@@ -178,7 +179,9 @@ export async function loadExplorer(pool: pg.Pool): Promise<ExplorerView> {
       omittedCount: Number(row.omittedCount),
     })),
     anchors: anchors.rows,
-    checkpoint: checkpoint.rows[0] ? { ...checkpoint.rows[0], size: Number(checkpoint.rows[0].size) } : null,
+    checkpoint: checkpointRows.rows[0] ? { ...checkpointRows.rows[0], size: Number(checkpointRows.rows[0].size) } : null,
+    checkpoints: checkpointRows.rows.map((row) => ({ ...row, size: Number(row.size) })),
+    witnesses: witnessRows.rows.map((row) => ({ ...row, seq: Number(row.seq), size: Number(row.size) })),
     journals: journals.rows.map((row) => journalView(row)),
     reviews: reviews.rows.map((row) => ({ id: row.id, anomalyId: row.anomaly_id, explanation: row.explanation })),
     changes: changes.rows.map((row) => ({
@@ -207,6 +210,7 @@ export async function loadExplorer(pool: pg.Pool): Promise<ExplorerView> {
       schemaFingerprint: row.schema_fingerprint,
     })),
     leafCanonicals: leaves.rows.map((row) => row.canonical),
+    leafFactIds: leaves.rows.map((row) => row.fact_id),
   };
 }
 

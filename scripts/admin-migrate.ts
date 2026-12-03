@@ -17,6 +17,11 @@ await migrate(client);
 await client.query('GRANT SELECT ON change_events, sync_cursors, sync_runs, alerts, watchlists, ledger_leaves TO vfl_reader');
 await client.query('GRANT SELECT, INSERT ON change_events, sync_runs, alerts, watchlists, ledger_leaves TO vfl_writer');
 await client.query('GRANT SELECT, INSERT, UPDATE ON sync_cursors TO vfl_writer');
+await client.query('GRANT SELECT ON admissions, witnesses TO vfl_reader');
+await client.query('GRANT SELECT ON observations, artifacts, facts, checkpoints, anchors TO vfl_reader');
+await client.query('GRANT SELECT ON observations, artifacts, facts, checkpoints TO vfl_writer');
+await client.query('GRANT SELECT, INSERT, UPDATE ON admissions TO vfl_writer');
+await client.query('GRANT SELECT, INSERT ON witnesses TO vfl_writer');
 const leaves = await client.query<{ count: number }>('SELECT count(*)::int AS count FROM ledger_leaves');
 if ((leaves.rows[0]?.count ?? 0) === 0) {
   await client.query(`INSERT INTO ledger_leaves (position, fact_id, canonical, body_sha256)
@@ -24,11 +29,11 @@ if ((leaves.rows[0]?.count ?? 0) === 0) {
 }
 const after = await client.query<{ count: number }>('SELECT count(*)::int AS count FROM facts');
 const canonicals = await client.query<{ canonical: string }>('SELECT canonical FROM ledger_leaves ORDER BY position');
-const checkpoint = await client.query<{ root: string; size: number }>('SELECT root, size FROM checkpoints ORDER BY id DESC LIMIT 1');
+const checkpoint = await client.query<{ root: string; size: number }>('SELECT root, size FROM checkpoints ORDER BY size LIMIT 1');
 const texts = canonicals.rows.map((row) => row.canonical);
-const recomputed = rootOf(texts);
 const retained = checkpoint.rows[0];
-const prefixMatches = Boolean(retained) && recomputed === retained.root && texts.length === Number(retained.size);
+const prefix = retained ? texts.slice(0, Number(retained.size)) : [];
+const prefixMatches = Boolean(retained) && rootOf(prefix) === retained.root;
 const fixture = await client.query<{ id: string; literal: string | null; natural_key: string; observation_id: string }>(
   `SELECT id, literal, natural_key, observation_id FROM facts WHERE jurisdiction_id = 'qualification-fixture' ORDER BY literal`,
 );

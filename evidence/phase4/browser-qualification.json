@@ -1,0 +1,201 @@
+{
+  "passed": true,
+  "findings": [
+    {
+      "step": "health",
+      "ok": true,
+      "detail": "revision 9d3568a5ce6468d3105494ac1466e7fec256c3f2 source VFL_REVISION"
+    },
+    {
+      "step": "continuity",
+      "ok": true,
+      "detail": "signed 52309 witnessed 52309 retained 44511"
+    },
+    {
+      "step": "desktop overview",
+      "ok": true,
+      "detail": "status 200 overflow 0 header 207 mainTop 207 bundleLinks 0"
+    },
+    {
+      "step": "desktop jurisdictions",
+      "ok": true,
+      "detail": "status 200 overflow 0 header 207 mainTop 207 bundleLinks 0"
+    },
+    {
+      "step": "desktop flows-receipts",
+      "ok": true,
+      "detail": "status 200 overflow 0 header 207 mainTop 207 bundleLinks 0"
+    },
+    {
+      "step": "desktop flows-outlays",
+      "ok": true,
+      "detail": "status 200 overflow 0 header 207 mainTop 207 bundleLinks 0"
+    },
+    {
+      "step": "desktop flows-receipt-total",
+      "ok": true,
+      "detail": "status 200 overflow 0 header 207 mainTop 207 bundleLinks 0"
+    },
+    {
+      "step": "desktop history",
+      "ok": true,
+      "detail": "status 200 overflow 0 header 207 mainTop 207 bundleLinks 0"
+    },
+    {
+      "step": "desktop relationships",
+      "ok": true,
+      "detail": "status 200 overflow 0 header 207 mainTop 207 bundleLinks 0"
+    },
+    {
+      "step": "desktop revenue",
+      "ok": true,
+      "detail": "status 200 overflow 0 header 207 mainTop 207 bundleLinks 0"
+    },
+    {
+      "step": "desktop expenditures",
+      "ok": true,
+      "detail": "status 200 overflow 0 header 207 mainTop 207 bundleLinks 0"
+    },
+    {
+      "step": "desktop budgets",
+      "ok": true,
+      "detail": "status 200 overflow 0 header 207 mainTop 207 bundleLinks 0"
+    },
+    {
+      "step": "desktop sanford",
+      "ok": true,
+      "detail": "status 200 overflow 0 header 207 mainTop 207 bundleLinks 0"
+    },
+    {
+      "step": "desktop contracts",
+      "ok": true,
+      "detail": "status 200 overflow 0 header 207 mainTop 207 bundleLinks 0"
+    },
+    {
+      "step": "desktop vendors",
+      "ok": true,
+      "detail": "status 200 overflow 0 header 207 mainTop 207 bundleLinks 0"
+    },
+    {
+      "step": "desktop reconciliation",
+      "ok": true,
+      "detail": "status 200 overflow 0 header 207 mainTop 207 bundleLinks 0"
+    },
+    {
+      "step": "desktop investigation",
+      "ok": true,
+      "detail": "status 200 overflow 0 header 207 mainTop 207 bundleLinks 0"
+    },
+    {
+      "step": "desktop monitoring",
+      "ok": true,
+      "detail": "status 200 overflow 0 header 207 mainTop 207 bundleLinks 0"
+    },
+    {
+      "step": "desktop changes",
+      "ok": true,
+      "detail": "status 200 overflow 0 header 207 mainTop 207 bundleLinks 0"
+    },
+    {
+      "step": "desktop verification",
+      "ok": true,
+      "detail": "status 200 overflow 0 header 207 mainTop 207 bundleLinks 1"
+    },
+    {
+      "step": "desktop sources",
+      "ok": true,
+      "detail": "status 200 overflow 0 header 207 mainTop 207 bundleLinks 0"
+    },
+    {
+      "step": "desktop lab",
+      "ok": true,
+      "detail": "status 200 overflow 0 header 207 mainTop 207 bundleLinks 0"
+    },
+    {
+      "step": "desktop adversary",
+      "ok": true,
+      "detail": "status 200 overflow 0 header 207 mainTop 207 bundleLinks 0"
+    },
+    {
+      "step": "desktop system",
+      "ok": true,
+      "detail": "status 200 overflow 0 header 207 mainTop 207 bundleLinks 0"
+    },
+    {
+      "step": "desktop nav target",
+      "ok": true,
+      "detail": "height 44"
+    },
+    {
+      "step": "jurisdiction control",
+      "ok": true,
+      "detail": "http://127.0.0.1:8890/flows?jurisdiction=us-fl-sanford&fy=2027&series=fytd%3Anet-receipt%3At4&role=&period=2026-10-31&view=breakdown"
+    },
+    {
+      "step": "fact inspection",
+      "ok": true,
+      "detail": "fact page"
+    },
+    {
+      "step": "award drill-down",
+      "ok": true,
+      "detail": "award page"
+    },
+    {
+      "step": "monitoring watch",
+      "ok": true,
+      "detail": "watch applied"
+    },
+    {
+      "step": "mobile overview",
+      "ok": true,
+      "detail": "overflow 0 header 102 mainTop 102"
+    },
+    {
+      "step": "mobile flows",
+      "ok": true,
+      "detail": "overflow 0 header 102 mainTop 102"
+    },
+    {
+      "step": "mobile budgets",
+      "ok": true,
+      "detail": "overflow 0 header 102 mainTop 102"
+    },
+    {
+      "step": "mobile investigation",
+      "ok": true,
+      "detail": "overflow 0 header 102 mainTop 102"
+    },
+    {
+      "step": "mobile verification",
+      "ok": true,
+      "detail": "overflow 0 header 102 mainTop 102"
+    },
+    {
+      "step": "mobile changes",
+      "ok": true,
+      "detail": "overflow 0 header 102 mainTop 102"
+    },
+    {
+      "step": "mobile monitoring",
+      "ok": true,
+      "detail": "overflow 0 header 102 mainTop 102"
+    },
+    {
+      "step": "mobile jurisdictions",
+      "ok": true,
+      "detail": "overflow 0 header 102 mainTop 102"
+    },
+    {
+      "step": "skip link",
+      "ok": true,
+      "detail": "count 1"
+    },
+    {
+      "step": "page errors",
+      "ok": true,
+      "detail": "none"
+    }
+  ],
+  "consoleErrors": []
+}

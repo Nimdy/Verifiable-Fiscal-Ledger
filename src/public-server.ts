@@ -8,6 +8,7 @@ import { pathToFileURL } from 'node:url';
 import pg from 'pg';
 import { demonstrate } from './adversary.ts';
 import { prefixExtends, rootOf } from './continuity.ts';
+import { runtimeIdentity } from './runtime-identity.ts';
 import { exploreAward, exploreFact } from './explore-render.ts';
 import { buildAlerts, outlayFindings } from './monitoring.ts';
 import { observerBundle } from './observer-evidence.ts';
@@ -49,6 +50,7 @@ export async function startServer(port: number, dataDir = process.env.VFL_DATA ?
     }
   });
   return new Promise((resolve, reject) => {
+    server.on('error', reject);
     server.listen(port, '127.0.0.1', () => {
       const address = server.address();
       if (!address || typeof address === 'string') {
@@ -90,6 +92,7 @@ export function handle(state: AppState, request: IncomingMessage, response: Serv
     return;
   }
   if (url.pathname === '/api/health') {
+    const identity = runtimeIdentity();
     send(response, 200, 'application/json', JSON.stringify({
       ok: true,
       bind: '127.0.0.1',
@@ -99,6 +102,9 @@ export function handle(state: AppState, request: IncomingMessage, response: Serv
       writerCredentialPresent: false,
       databaseUrlPresent: Boolean(process.env.VFL_DATABASE_URL),
       chainRequired: false,
+      packageVersion: identity.packageVersion,
+      revision: identity.revision,
+      revisionSource: identity.revisionSource,
     }));
     return;
   }
@@ -162,15 +168,21 @@ function observerApi(pathname: string, snapshot: PublicSnapshot): unknown {
   if (pathname === '/api/changes') return { changes: view.changes ?? [], note: 'A revision is not a second execution. The effective period is not the observation time.' };
   if (pathname === '/api/investigation') return { findings: outlayFindings(view.facts).filter((finding) => finding.classification !== 'explained'), comparisons: view.comparisons.filter((row) => row.status === 'discrepancy') };
   const leaves = view.leafCanonicals ?? [];
-  const size = view.checkpoint?.size ?? 0;
+  const retained = view.checkpoint;
+  const size = retained?.size ?? 0;
   const prefix = leaves.slice(0, size);
+  const signedThrough = Math.max(0, ...(view.checkpoints ?? []).map((row) => row.size));
+  const witnessedThrough = Math.max(0, ...(view.witnesses ?? []).map((row) => row.size));
   return {
     chainRequired: false,
-    retainedRoot: view.checkpoint?.root ?? null,
-    retainedSize: view.checkpoint?.size ?? null,
+    retainedRoot: retained?.root ?? null,
+    retainedSize: retained?.size ?? null,
+    signedThrough,
+    witnessedThrough,
+    checkpointCount: view.checkpoints?.length ?? (retained ? 1 : 0),
     leafCount: leaves.length,
-    prefixMatches: view.checkpoint ? rootOf(prefix) === view.checkpoint.root : false,
-    extended: view.checkpoint && leaves.length >= size && size > 0 ? prefixExtends(prefix, leaves.slice(size)) : false,
+    prefixMatches: retained ? rootOf(prefix) === retained.root : false,
+    extended: retained && leaves.length >= size && size > 0 ? prefixExtends(prefix, leaves.slice(size)) : false,
     anchorNote: 'An anchor commits to bytes under the stated chain assumptions. It does not establish completeness or correctness of the publisher accounts.',
   };
 }
@@ -259,7 +271,8 @@ const startedDirectly = process.argv[1] !== undefined && import.meta.url === pat
 if (startedDirectly) {
   const port = Number(process.env.VFL_PORT ?? '8890');
   startServer(port).then((server) => {
-    console.log(`listening 127.0.0.1:${server.port} signerKeyLoaded=false`);
+    const identity = runtimeIdentity();
+    console.log(`listening 127.0.0.1:${server.port} signerKeyLoaded=false revision=${identity.revision}`);
   }).catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : 'server failed');
     process.exit(1);
