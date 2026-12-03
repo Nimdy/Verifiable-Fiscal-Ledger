@@ -1,6 +1,6 @@
 # Contributing
 
-This repository is local and `UNLICENSED`. Do not open a public pull request against a remote until the owner publishes one and selects a license.
+This repository is local. Apache-2.0 text is prepared and is not applied. The copyright holder has not confirmed the notice. Do not open a public pull request, and do not send code under an assumed grant, until the owner applies the license and asks for contributions.
 
 ## What helps
 

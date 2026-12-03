@@ -2,7 +2,7 @@
 
 ## Unreleased — research-preview candidate
 
-No tag and no publication. Apache-2.0 is prepared in `release/pending-apache-2.0/` and is not applied. `demo/public-snapshot/` is a curated extract of stored public records. The operational database and the observer bundle stay unpublished.
+No tag and no publication. Apache-2.0 is prepared in `release/pending-apache-2.0/` and is not applied. The copyright holder has not confirmed the notice. `demo/public-snapshot/` is a curated extract of stored public records. The operational database and the observer bundle stay unpublished.
 
 ## Unreleased — public presentation
 

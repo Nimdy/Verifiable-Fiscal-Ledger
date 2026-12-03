@@ -574,7 +574,7 @@
     {
       "step": "reader health",
       "ok": true,
-      "detail": "role reader revision 88ed7f06c6eae2dfa84fe6b2a4daa26b3c70b965"
+      "detail": "role reader revision 7f7a245bb2f5e0dc2899d16b41da87e6594a24af"
     },
     {
       "step": "phone verification fits",
