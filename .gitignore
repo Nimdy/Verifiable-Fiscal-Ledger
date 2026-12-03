@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+data/
+*.sqlite
+verifier/.venv/
+formal/.lake/
+formal/lake-manifest.json
+.lake/
+*.key
+/tmp/

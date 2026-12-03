@@ -1,0 +1,15 @@
+{
+  "refinesImplementation": false,
+  "proofClass": "abstract-model",
+  "conformance": "not-checked",
+  "note": "A successful lake build checks the Lean statements. It does not prove the TypeScript or SQL implementation.",
+  "theorems": [
+    "Vfl.sum_append",
+    "Vfl.reversal_nets",
+    "Vfl.balanced_reversal",
+    "Vfl.accept_idempotent",
+    "Vfl.append_extends",
+    "Vfl.spend_fits",
+    "Vfl.tag_distinct"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "verifiable-fiscal-ledger",
+  "private": true,
+  "version": "0.1.0",
+  "license": "UNLICENSED",
+  "type": "module",
+  "description": "Self-hosted public financial accountability ledger. Not an audit certification and not a payment system.",
+  "scripts": {
+    "test": "tsx --test test/core.test.ts test/research.test.ts test/server.test.ts",
+    "test:pg": "tsx --test test/pg.test.ts",
+    "test:formal": "tsx --test test/formal.test.ts",
+    "test:python": "tsx --test test/python-verify.test.ts",
+    "ingest:treasury": "tsx src/ingest-cli.ts",
+    "bench": "tsx scripts/bench.ts",
+    "start": "tsx src/public-server.ts"
+  },
+  "dependencies": {
+    "@noble/curves": "^1.9.1",
+    "@noble/hashes": "^1.8.0",
+    "pg": "^8.13.1",
+    "@noble/post-quantum": "^0.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/pg": "^8.11.11",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

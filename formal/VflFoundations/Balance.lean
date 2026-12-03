@@ -1,0 +1,41 @@
+/-
+Abstract integer accounting.
+
+Assumptions: `Int` and `List` in Lean. A debit list and a credit list are balanced
+when their sums are equal. Reversal is negation of each integer.
+
+These theorems do not mention bytes, JSON, PostgreSQL, or the TypeScript program.
+They are not a proof that the deployed implementation meets the model.
+-/
+
+namespace Vfl
+
+def sumInts : List Int → Int
+  | [] => 0
+  | a :: as => a + sumInts as
+
+def balanced (debits credits : List Int) : Prop :=
+  sumInts debits = sumInts credits
+
+theorem sum_append (xs ys : List Int) : sumInts (xs ++ ys) = sumInts xs + sumInts ys := by
+  induction xs with
+  | nil => simp [sumInts]
+  | cons a as ih =>
+    simp [sumInts, ih, Int.add_assoc]
+
+theorem reversal_nets (xs : List Int) : sumInts (xs.map Neg.neg) + sumInts xs = 0 := by
+  induction xs with
+  | nil => simp [sumInts]
+  | cons a as ih =>
+    simp [sumInts, ih]
+    omega
+
+theorem balanced_reversal (xs : List Int) : balanced xs (xs.map Neg.neg) → sumInts xs = 0 := by
+  intro h
+  have hrev : sumInts (xs.map Neg.neg) = -sumInts xs := by
+    have := reversal_nets xs
+    omega
+  simp [balanced, hrev] at h
+  omega
+
+end Vfl

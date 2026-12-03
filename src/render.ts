@@ -1,0 +1,236 @@
+import { balanceOf } from './accounting.ts';
+import { demonstrate } from './adversary.ts';
+import { formatExact, escapeHtml } from './format.ts';
+import { inclusionProof } from './merkle.ts';
+import type { PublicSnapshot } from './snapshot.ts';
+import { checkInclusion, verifyHistory } from './witness.ts';
+
+const NAV = [
+  ['/', 'Overview'],
+  ['/jurisdictions', 'Jurisdictions'],
+  ['/flows', 'Follow the Money'],
+  ['/revenue', 'Revenue'],
+  ['/budgets', 'Budgets'],
+  ['/contracts', 'Contracts'],
+  ['/expenditures', 'Expenditures'],
+  ['/vendors', 'Vendors'],
+  ['/reconciliation', 'Reconciliation'],
+  ['/verification', 'Verification'],
+  ['/sources', 'Data Sources'],
+  ['/lab', 'Mathematics and Cryptography Lab'],
+  ['/adversary', 'Adversary Lab'],
+  ['/system', 'System'],
+] as const;
+
+export function renderPage(pathname: string, snapshot: PublicSnapshot, query: URLSearchParams): string {
+  const body = page(pathname, snapshot, query);
+  const nav = NAV.map(([href, label]) => `<a href="${href}"${href === pathname ? ' aria-current="page"' : ''}>${escapeHtml(label)}</a>`).join('');
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verifiable Fiscal Ledger</title>
+<style>
+  :root { color-scheme: light; --ink:#1c1915; --paper:#f6f3ec; --line:#d9d1c3; --accent:#0f4c5c; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.45 "Iowan Old Style", Palatino, Georgia, serif; color:var(--ink); background:var(--paper); }
+  header, main { padding:1rem clamp(1rem, 3vw, 2.5rem); }
+  header { border-bottom:1px solid var(--line); }
+  nav { display:flex; flex-wrap:wrap; gap:.4rem; }
+  nav a, button, input[type=submit] { color:var(--accent); text-decoration:none; border:1px solid var(--line); background:#fff; border-radius:999px; padding:.55rem .8rem; min-height:44px; display:inline-flex; align-items:center; }
+  nav a[aria-current=page] { background:var(--accent); color:#fff; }
+  main { max-width:72rem; }
+  h1, h2 { font-weight:600; line-height:1.15; }
+  table { width:100%; border-collapse:collapse; background:#fff; }
+  th, td { border-bottom:1px solid var(--line); text-align:left; padding:.45rem; vertical-align:top; }
+  caption { text-align:left; font-weight:600; padding:.4rem 0; }
+  .note { background:#fff; border:1px solid var(--line); padding:.8rem 1rem; }
+  form { display:flex; flex-wrap:wrap; gap:.5rem; margin:.8rem 0; }
+  input, select, textarea { font:inherit; padding:.5rem; min-height:44px; border:1px solid var(--line); }
+  :focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  @media (max-width:720px) { table { display:block; overflow-x:auto; } header, main { padding: .8rem; } }
+</style>
+</head>
+<body>
+<a href="#content">Skip to content</a>
+<header><p>Verifiable Fiscal Ledger</p><nav aria-label="Workspaces">${nav}</nav></header>
+<main id="content">${body}</main>
+</body>
+</html>`;
+}
+
+function page(pathname: string, snapshot: PublicSnapshot, query: URLSearchParams): string {
+  if (pathname === '/') return overview(snapshot);
+  if (pathname === '/jurisdictions') return jurisdictions(snapshot);
+  if (pathname === '/flows') return flows(snapshot);
+  if (pathname === '/revenue') return revenue(snapshot);
+  if (pathname === '/budgets') return budgets(snapshot);
+  if (pathname === '/contracts') return records(snapshot, ['contract', 'contract-amendment', 'invoice', 'award', 'procurement', 'bid'], 'Contracts and procurement');
+  if (pathname === '/expenditures') return expenditures(snapshot, query);
+  if (pathname === '/vendors') return records(snapshot, ['vendor'], 'Vendors');
+  if (pathname === '/reconciliation') return reconciliation(snapshot);
+  if (pathname === '/verification') return verification(snapshot, query);
+  if (pathname === '/sources') return sources(snapshot);
+  if (pathname === '/lab') return lab();
+  if (pathname === '/adversary') return adversary(query);
+  if (pathname === '/system') return system();
+  return '<h1>Not found</h1><p>That workspace is not on this server.</p>';
+}
+
+function overview(snapshot: PublicSnapshot): string {
+  const harbor = snapshot.harbor;
+  const exactFacts = snapshot.facts.filter((fact) => fact.figure?.kind === 'exact');
+  const withoutExactAmount = snapshot.facts.length - exactFacts.length;
+  return `<h1>Overview</h1>
+  <p class="note">${escapeHtml(harbor.disclaimer)} Observer records and this synthetic ledger are shown separately and are not added together.</p>
+  <h2>Synthetic native ledger</h2>
+  <table><caption>Harbor City, labeled synthetic</caption>
+  <tr><th scope="row">Service expenditure</th><td>${escapeHtml(formatExact(harbor.serviceExpenditure))}</td><td>Net debit of the expense-services account before closing. Encumbrance is not included.</td></tr>
+  <tr><th scope="row">Recognized disbursements</th><td>${escapeHtml(formatExact(harbor.recognizedDisbursements))}</td><td>Verified disbursements minus refunds and reversals. Obligations and suggested matches are not included.</td></tr>
+  <tr><th scope="row">Consolidated fund balance</th><td>${escapeHtml(formatExact(harbor.consolidatedFundBalance))}</td><td>Sum of fund balances after closing. The internal transfer is not added again.</td></tr>
+  <tr><th scope="row">Encoded budget comparison</th><td>${harbor.withinBudget ? 'inside the encoded amount' : 'outside the encoded amount'}</td><td>This is a numeric comparison with the encoded appropriation. It is not a legal conclusion.</td></tr>
+  </table>
+  <h2>Publisher-reported observations</h2>
+  ${snapshot.facts.length === 0 ? '<p>No public observations are loaded in this data directory.</p>' : `<p>${exactFacts.length} publisher facts have an exact currency amount. ${withoutExactAmount} additional publisher rows do not. They are not journal entries.</p>${factTable(exactFacts.slice(0, 12))}`}
+  ${withoutExactAmount > 0 ? '<p>Spreadsheet number literals stay attached to their source cells and are not rewritten as cents.</p>' : ''}`;
+}
+
+function jurisdictions(snapshot: PublicSnapshot): string {
+  const rows = snapshot.facts.filter((fact) => fact.kind === 'jurisdiction' || fact.jurisdictionId);
+  const seen = new Set<string>();
+  const lines = ['<tr><td>harbor-city</td><td>synthetic municipal</td><td>FY2026, 1 October through 30 September</td></tr>'];
+  for (const fact of rows) {
+    if (seen.has(fact.jurisdictionId)) continue;
+    seen.add(fact.jurisdictionId);
+    lines.push(`<tr><td>${escapeHtml(fact.jurisdictionId)}</td><td>observer</td><td>${escapeHtml(fact.period ?? 'period not supplied')}</td></tr>`);
+  }
+  if (!seen.has('us-fl')) lines.push('<tr><td>us-fl</td><td>not imported</td><td>No programmatic feed was identified from the public landing pages.</td></tr>');
+  return `<h1>Jurisdictions</h1><table><caption>Known jurisdictions in this process</caption><thead><tr><th>Id</th><th>Mode</th><th>Calendar or status</th></tr></thead><tbody>${lines.join('')}</tbody></table>`;
+}
+
+function flows(snapshot: PublicSnapshot): string {
+  const rows = snapshot.harbor.edges.map((edge) => `<tr><td>${escapeHtml(edge.kind)}</td><td>${escapeHtml(edge.from)} → ${escapeHtml(edge.to)}</td><td>${edge.amount ? escapeHtml(formatExact(edge.amount)) : 'no amount'}</td><td>${escapeHtml(edge.classification)}</td><td>${escapeHtml(edge.ruleId)}</td></tr>`).join('');
+  return `<h1>Follow the Money</h1><p class="note">A suggested or contradictory relationship is not a verified fact. Harbor City is synthetic.</p><table><caption>Documented Harbor relationships</caption><thead><tr><th>Kind</th><th>Link</th><th>Amount</th><th>Classification</th><th>Rule</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function revenue(snapshot: PublicSnapshot): string {
+  const native = snapshot.harbor.records.filter((record) => record.kind === 'revenue-event' || record.label.toLowerCase().includes('tax'));
+  const observer = snapshot.facts.filter((fact) => /revenue|tax|receipt/i.test(fact.label) && !/debt/i.test(fact.label));
+  const debt = snapshot.facts.filter((fact) => /debt/i.test(fact.label));
+  return `<h1>Revenue</h1><h2>Synthetic native revenue</h2>${factTable(native)}<h2>Publisher revenue facts</h2>${observer.length ? factTable(observer) : '<p>No publisher revenue fact is loaded.</p>'}<h2>Not revenue</h2>${debt.length ? factTable(debt) : '<p>No debt stock figure is loaded. A debt stock figure is not revenue and not an expenditure.</p>'}`;
+}
+
+function budgets(snapshot: PublicSnapshot): string {
+  const harbor = snapshot.harbor;
+  return `<h1>Budgets</h1><table><caption>Synthetic Harbor appropriation position</caption>
+  <tr><th scope="row">Contract maximum after amendment</th><td>55000.00 USD</td></tr>
+  <tr><th scope="row">Unobligated authority</th><td>${escapeHtml(formatExact(harbor.unobligated))}</td></tr>
+  <tr><th scope="row">Unpaid obligation</th><td>${escapeHtml(formatExact(harbor.unpaid))}</td></tr>
+  <tr><th scope="row">Service expenditure</th><td>${escapeHtml(formatExact(harbor.serviceExpenditure))}</td></tr>
+  </table><p>The unpaid obligation is the obligation minus disbursements. Those two amounts are not added together.</p>${factTable(snapshot.harbor.records.filter((record) => record.kind === 'budget' || record.kind === 'appropriation'))}`;
+}
+
+function expenditures(snapshot: PublicSnapshot, query: URLSearchParams): string {
+  const fund = query.get('fund') ?? '';
+  const text = (query.get('q') ?? '').toLowerCase();
+  const rows = snapshot.harbor.book.asOf('9999-12-31', '9999-12-31').filter((row) => {
+    const fundOk = fund === '' || row.entry.postings.some((posting) => posting.fundId === fund);
+    const textOk = text === '' || row.entry.memo.toLowerCase().includes(text) || row.entry.id.includes(text);
+    return fundOk && textOk;
+  });
+  const body = rows.length === 0
+    ? '<p>No synthetic journal matches that filter.</p>'
+    : `<table><caption>Synthetic journals</caption><thead><tr><th>Id</th><th>Effective</th><th>Recorded</th><th>Memo</th><th>Postings</th></tr></thead><tbody>${rows.map((row) => `<tr><td>${escapeHtml(row.entry.id)}</td><td>${escapeHtml(row.entry.effectiveOn)}</td><td>${escapeHtml(row.entry.recordedAt)}</td><td>${escapeHtml(row.entry.memo)}</td><td>${row.entry.postings.map((posting) => `${escapeHtml(posting.side)} ${escapeHtml(formatExact(posting.amount))} ${escapeHtml(posting.accountId)} (${escapeHtml(posting.fundId)})`).join('<br>')}</td></tr>`).join('')}</tbody></table>`;
+  return `<h1>Expenditures</h1><form method="get" action="/expenditures"><label>Fund <select name="fund"><option value="">any</option><option ${fund === 'general' ? 'selected' : ''}>general</option><option ${fund === 'water' ? 'selected' : ''}>water</option></select></label><label>Text <input name="q" value="${escapeHtml(text)}"></label><button type="submit">Filter</button></form>${body}<h2>Publisher facts</h2>${snapshot.facts.length ? factTable(snapshot.facts.filter((fact) => fact.kind === 'award' || fact.kind === 'disbursement').slice(0, 50)) : '<p>No publisher expenditure or award fact is loaded.</p>'}`;
+}
+
+function reconciliation(snapshot: PublicSnapshot): string {
+  const rows = snapshot.harbor.comparisons.map((row) => `<tr><td>${escapeHtml(row.status)}</td><td>${escapeHtml(row.period)}</td><td>${escapeHtml(row.left.label)} (${escapeHtml(row.left.basis)})</td><td>${escapeHtml(row.right.label)} (${escapeHtml(row.right.basis)})</td><td>${escapeHtml(row.note)}</td></tr>`).join('');
+  const anomalies = snapshot.harbor.anomalies.map((row) => `<li>${escapeHtml(row.kind)}: ${escapeHtml(row.explanation)} Determination: ${escapeHtml(row.determination)}.</li>`).join('');
+  const reviews = snapshot.reviews.length === 0 ? '<p>No review notes are stored in this process.</p>' : `<ul>${snapshot.reviews.map((review) => `<li>${escapeHtml(review.anomalyId)}: ${escapeHtml(review.explanation)}</li>`).join('')}</ul>`;
+  return `<h1>Reconciliation</h1><table><caption>Synthetic comparisons</caption><thead><tr><th>Status</th><th>Period</th><th>Left</th><th>Right</th><th>Note</th></tr></thead><tbody>${rows}</tbody></table><h2>Investigation leads</h2><ul>${anomalies}</ul><h2>Review notes</h2>${reviews}<form method="post" action="/api/reviews"><label>Anomaly <input name="anomalyId" value="duplicate-payment" required></label><label>Explanation <input name="explanation" required></label><button type="submit">Record a review note</button></form><p>A review note is not a finding of fraud or illegality.</p>`;
+}
+
+function verification(snapshot: PublicSnapshot, query: URLSearchParams): string {
+  const harbor = snapshot.harbor;
+  const index = Number(query.get('index') ?? '0');
+  const size = harbor.log.leaves.length;
+  const leaf = harbor.log.leaves[index];
+  const inclusion = leaf && Number.isInteger(index) && index >= 0 && index < size
+    ? checkInclusion(leaf, index, inclusionProof(harbor.log.leaves, index), harbor.final.checkpoint.root, size)
+    : false;
+  const history = verifyHistory(harbor.log.leaves, harbor.early.checkpoint, harbor.early.witness);
+  const closed = harbor.book.asOf('2026-09-30', '2026-10-05').flatMap((row) => row.entry.postings);
+  const cash = balanceOf(closed, 'cash-general', 'debit');
+  return `<h1>Verification</h1>
+  <p>Checkpoint signature property: the final root is bound by an ed25519 signature in domain vfl-ledger-root-v1. That signature does not prove the ledger is complete.</p>
+  <p>Witness property for the size-${harbor.early.checkpoint.size} checkpoint: ${escapeHtml(history.reason)}.</p>
+  <p>Inclusion property for leaf ${escapeHtml(String(index))} of ${size}: ${inclusion ? 'the leaf is in this root' : 'the leaf index is not in this root'}.</p>
+  <form method="get" action="/verification"><label>Leaf index <input name="index" value="${escapeHtml(String(index))}"></label><button type="submit">Check inclusion</button></form>
+  <p>Post-close general-fund cash, from the journal postings: ${cash ? escapeHtml(formatExact(cash)) : 'unavailable'}.</p>
+  <p><a href="/api/evidence">Download the synthetic evidence bundle</a></p>`;
+}
+
+function sources(snapshot: PublicSnapshot): string {
+  const rows = snapshot.observations.length === 0
+    ? '<p>No observation file is loaded. A successful empty directory is not a complete import of any government.</p>'
+    : `<table><caption>Loaded observations</caption><thead><tr><th>Dataset</th><th>Status</th><th>Fetched</th><th>Coverage</th><th>Hash</th></tr></thead><tbody>${snapshot.observations.map((row) => `<tr><td><a href="/sources/${escapeHtml(row.id)}">${escapeHtml(row.datasetId)}</a></td><td>${escapeHtml(row.status)}</td><td>${row.pagination.fetchedCount}</td><td>${escapeHtml(row.coverageGap)}</td><td>${escapeHtml(row.contentSha256.slice(0, 16))}</td></tr>`).join('')}</tbody></table>`;
+  return `<h1>Data sources</h1>${rows}
+  <h2>Limits found from the public pages</h2>
+  <ul>
+  <li>US Treasury Fiscal Data and USAspending have programmatic interfaces. A fetched page is not the whole dataset.</li>
+  <li>Florida CFO transparency and the EDR local-government page returned HTML. No unauthenticated bulk API was identified. Use the file-import adapter for a file you are allowed to hold.</li>
+  <li>Census 2024 government-finance workbooks are public xlsx files. Numeric cells are preserved as spreadsheet literals, not exact cents.</li>
+  <li>Open Contracting Data Standard 1.1 is the pinned procurement vocabulary. A full release mapping is not claimed.</li>
+  </ul>
+  ${snapshot.rejectedFiles.length ? `<p>Rejected files: ${snapshot.rejectedFiles.map((name) => escapeHtml(name)).join(', ')}</p>` : ''}`;
+}
+
+function lab(): string {
+  return `<h1>Mathematics and Cryptography Lab</h1>
+  <p>The Lean model is an abstract integer model. A passing proof build does not prove the TypeScript or SQL implementation. refinesImplementation is false.</p>
+  <p>Zeta ordinates are not used as signature entropy. The hybrid ML-DSA checkpoint profile is experimental and is not the ordinary verification path.</p>
+  <p>Gzip was compared as a standard compressor. No Riemann audio codec is applied to financial records. Compression is not encryption.</p>
+  <p><a href="/api/lab">Read the research dispositions loaded from evidence, when a run has written them.</a></p>`;
+}
+
+function adversary(query: URLSearchParams): string {
+  const kind = query.get('kind');
+  const result = kind ? demonstrate(kind) : null;
+  const links = ['unbalanced', 'replay', 'unauthorized', 'same-person-approval', 'bad-signature', 'omitted', 'truncation', 'conflict']
+    .map((name) => `<a href="/adversary?kind=${name}">${name}</a>`).join(' ');
+  const body = result ? `<p>Result for ${escapeHtml(kind ?? '')}: ${result.rejected ? 'rejected' : 'not rejected'}. ${escapeHtml(result.reason)}</p>` : '<p>Choose a demonstration. It uses ephemeral keys and does not post to the Harbor ledger.</p>';
+  return `<h1>Adversary Lab</h1><p>${links}</p>${body}`;
+}
+
+function system(): string {
+  const databaseConfigured = Boolean(process.env.VFL_DATABASE_URL);
+  return `<h1>System</h1><table><caption>This process</caption>
+  <tr><th scope="row">Bind</th><td>127.0.0.1 only</td></tr>
+  <tr><th scope="row">Signing key loaded</th><td>false</td></tr>
+  <tr><th scope="row">Database URL present in the environment</th><td>${databaseConfigured ? 'present, and not opened by this process' : 'absent'}</td></tr>
+  <tr><th scope="row">Role</th><td>public read and local review notes</td></tr>
+  </table><p><a href="/api/health">Health JSON</a></p>`;
+}
+
+function records(snapshot: PublicSnapshot, kinds: string[], title: string): string {
+  const native = snapshot.harbor.records.filter((record) => kinds.includes(record.kind));
+  const observer = snapshot.facts.filter((fact) => kinds.includes(fact.kind));
+  return `<h1>${escapeHtml(title)}</h1><h2>Synthetic</h2>${factTable(native)}<h2>Publisher-reported</h2>${observer.length ? factTable(observer) : '<p>No publisher record of this kind is loaded.</p>'}`;
+}
+
+function factTable(facts: { id: string; label: string; mode: string; authority: string; figure: { kind: string; minor?: string; currency?: string; literal?: string; unit?: string } | null }[]): string {
+  if (facts.length === 0) return '<p>None.</p>';
+  const rows = facts.map((fact) => `<tr><td>${escapeHtml(fact.id)}</td><td>${escapeHtml(fact.mode)}</td><td>${escapeHtml(fact.authority)}</td><td>${escapeHtml(fact.label)}</td><td>${escapeHtml(figureText(fact.figure))}</td></tr>`).join('');
+  return `<table><caption>Records</caption><thead><tr><th>Id</th><th>Mode</th><th>Authority</th><th>Label</th><th>Figure</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function figureText(figure: { kind: string; minor?: string; currency?: string; scale?: number; literal?: string; unit?: string } | null): string {
+  if (!figure) return 'no amount';
+  if (figure.kind === 'exact' && figure.currency && typeof figure.scale === 'number' && figure.minor) {
+    return formatExact({ kind: 'exact', currency: figure.currency, scale: figure.scale, minor: figure.minor });
+  }
+  if (figure.kind === 'reported') return `reported ${figure.literal ?? ''} ${figure.unit ?? ''}`.trim();
+  return figure.kind;
+}

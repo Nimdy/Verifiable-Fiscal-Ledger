@@ -1,0 +1,194 @@
+// Public read process. It does not load a signing key and it does not open the database.
+// Review notes are local annotations. They are not government signatures.
+
+import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { demonstrate } from './adversary.ts';
+import { renderPage } from './render.ts';
+import { loadSnapshot, type PublicSnapshot, type Review } from './snapshot.ts';
+
+export type AppState = {
+  snapshot: PublicSnapshot;
+  signerKeyLoaded: false;
+};
+
+export function createState(dataDir: string): AppState {
+  if (process.env.VFL_SIGNING_KEY) throw new Error('the public server refuses a signing key');
+  return { snapshot: loadSnapshot(dataDir), signerKeyLoaded: false };
+}
+
+export function startServer(port: number, dataDir = process.env.VFL_DATA ?? 'data'): Promise<{ port: number; close: () => Promise<void> }> {
+  const state = createState(dataDir);
+  const server = createServer((request, response) => {
+    handle(state, request, response);
+  });
+  return new Promise((resolve, reject) => {
+    server.listen(port, '127.0.0.1', () => {
+      const address = server.address();
+      if (!address || typeof address === 'string') {
+        reject(new Error('no listening port'));
+        return;
+      }
+      resolve({
+        port: address.port,
+        close: () => new Promise((done, error) => server.close((cause) => (cause ? error(cause) : done()))),
+      });
+    });
+  });
+}
+
+export function handle(state: AppState, request: IncomingMessage, response: ServerResponse): void {
+  const url = new URL(request.url ?? '/', 'http://127.0.0.1');
+  if (request.method === 'POST' && url.pathname === '/api/reviews') {
+    readBody(request).then((body) => {
+      const review = reviewFrom(body, request.headers['content-type'] ?? '');
+      if (!review) {
+        send(response, 400, 'application/json', JSON.stringify({ error: 'a review note needs an anomaly id and an explanation' }));
+        return;
+      }
+      state.snapshot.reviews.push(review);
+      send(response, 201, 'application/json', JSON.stringify(review));
+    }).catch(() => send(response, 400, 'application/json', JSON.stringify({ error: 'unreadable body' })));
+    return;
+  }
+  if (url.pathname === '/favicon.ico') {
+    response.writeHead(204, { 'cache-control': 'no-store' });
+    response.end();
+    return;
+  }
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    send(response, 405, 'text/plain', 'method not allowed');
+    return;
+  }
+  if (url.pathname === '/api/health') {
+    send(response, 200, 'application/json', JSON.stringify({
+      ok: true,
+      bind: '127.0.0.1',
+      signerKeyLoaded: state.signerKeyLoaded,
+      databaseOpenedByPublicProcess: false,
+      databaseUrlPresent: Boolean(process.env.VFL_DATABASE_URL),
+    }));
+    return;
+  }
+  if (url.pathname === '/api/adversary') {
+    send(response, 200, 'application/json', JSON.stringify(demonstrate(url.searchParams.get('kind') ?? '')));
+    return;
+  }
+  if (url.pathname === '/api/evidence') {
+    send(response, 200, 'application/json', JSON.stringify(evidenceBundle(state.snapshot)));
+    return;
+  }
+  if (url.pathname === '/api/lab') {
+    send(response, 200, 'application/json', JSON.stringify(labDispositions()));
+    return;
+  }
+  if (url.pathname.startsWith('/api/')) {
+    send(response, 200, 'application/json', JSON.stringify(apiPayload(url.pathname, state.snapshot, url.searchParams)));
+    return;
+  }
+  if (url.pathname.startsWith('/sources/') && url.pathname.length > '/sources/'.length) {
+    const id = decodeURIComponent(url.pathname.slice('/sources/'.length));
+    const observation = state.snapshot.observations.find((row) => row.id === id);
+    const html = observation
+      ? renderPage('/sources', state.snapshot, url.searchParams).replace('<h1>Data sources</h1>', `<h1>Observation ${escape(id)}</h1><pre>${escape(JSON.stringify(observation, null, 2))}</pre><h1>Data sources</h1>`)
+      : renderPage('/missing', state.snapshot, url.searchParams);
+    send(response, observation ? 200 : 404, 'text/html; charset=utf-8', html);
+    return;
+  }
+  const known = ['/', '/jurisdictions', '/flows', '/revenue', '/budgets', '/contracts', '/expenditures', '/vendors', '/reconciliation', '/verification', '/sources', '/lab', '/adversary', '/system'];
+  if (!known.includes(url.pathname)) {
+    send(response, 404, 'text/html; charset=utf-8', renderPage('/missing', state.snapshot, url.searchParams));
+    return;
+  }
+  send(response, 200, 'text/html; charset=utf-8', renderPage(url.pathname, state.snapshot, url.searchParams));
+}
+
+function apiPayload(pathname: string, snapshot: PublicSnapshot, query: URLSearchParams): unknown {
+  const limit = Math.min(Number(query.get('limit') ?? '50') || 50, 100);
+  if (pathname === '/api/jurisdictions') return { jurisdictions: ['harbor-city', ...new Set(snapshot.facts.map((fact) => fact.jurisdictionId))] };
+  if (pathname === '/api/sources') return { observations: snapshot.observations.slice(0, limit), rejectedFiles: snapshot.rejectedFiles };
+  if (pathname === '/api/expenditures') return { journals: snapshot.harbor.book.asOf('9999-12-31', '9999-12-31').slice(0, limit).map((row) => row.entry) };
+  if (pathname === '/api/relationships') return { edges: snapshot.harbor.edges.slice(0, limit), label: snapshot.harbor.label };
+  if (pathname === '/api/reconciliation') return { comparisons: snapshot.harbor.comparisons, anomalies: snapshot.harbor.anomalies, reviews: snapshot.reviews };
+  if (pathname === '/api/checkpoints') return { early: snapshot.harbor.early.checkpoint, final: snapshot.harbor.final.checkpoint };
+  return { path: pathname, observerFacts: snapshot.facts.slice(0, limit).length, synthetic: true };
+}
+
+function evidenceBundle(snapshot: PublicSnapshot): unknown {
+  return {
+    schema: 'vfl-evidence-bundle-v1',
+    ledgerId: snapshot.harbor.ledgerId,
+    label: snapshot.harbor.label,
+    leaves: snapshot.harbor.log.leaves.map((leaf) => Buffer.from(leaf).toString('hex')),
+    checkpoint: snapshot.harbor.final.checkpoint,
+    witness: snapshot.harbor.final.witness,
+    earlier: snapshot.harbor.early,
+  };
+}
+
+function labDispositions(): unknown {
+  const path = join('evidence', 'research');
+  if (!existsSync(path)) return { loaded: false, note: 'no research evidence directory is present' };
+  const files = ['H-ZETA-ENTROPY.json', 'H-COMPRESS-1.json', 'H-PQ-CHECKPOINT.json'].filter((name) => existsSync(join(path, name)));
+  return { loaded: files.length > 0, files };
+}
+
+function reviewFrom(body: string, contentType: string): Review | null {
+  let anomalyId = '';
+  let explanation = '';
+  let determination = '';
+  if (contentType.includes('application/json')) {
+    const parsed = JSON.parse(body) as { anomalyId?: string; explanation?: string; determination?: string };
+    anomalyId = parsed.anomalyId ?? '';
+    explanation = parsed.explanation ?? '';
+    determination = parsed.determination ?? '';
+  } else {
+    const params = new URLSearchParams(body);
+    anomalyId = params.get('anomalyId') ?? '';
+    explanation = params.get('explanation') ?? '';
+    determination = params.get('determination') ?? '';
+  }
+  if (determination && determination !== 'investigation-lead') return null;
+  if (!/^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,80}$/.test(anomalyId) || explanation.trim().length < 3) return null;
+  return { anomalyId, explanation: explanation.trim(), evidenceIds: [], unresolved: [], determination: 'investigation-lead' };
+}
+
+function readBody(request: IncomingMessage): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const chunks: Buffer[] = [];
+    let size = 0;
+    request.on('data', (chunk: Buffer) => {
+      size += chunk.length;
+      if (size > 100_000) {
+        reject(new Error('body too large'));
+        request.destroy();
+        return;
+      }
+      chunks.push(chunk);
+    });
+    request.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')));
+    request.on('error', reject);
+  });
+}
+
+function send(response: ServerResponse, status: number, type: string, body: string): void {
+  response.writeHead(status, { 'content-type': type, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' });
+  response.end(body);
+}
+
+function escape(value: string): string {
+  return value.replace(/[&<>]/g, (character) => (character === '&' ? '&amp;' : character === '<' ? '&lt;' : '&gt;'));
+}
+
+const startedDirectly = process.argv[1] !== undefined && import.meta.url === pathToFileURL(process.argv[1]).href;
+if (startedDirectly) {
+  const port = Number(process.env.VFL_PORT ?? '8890');
+  startServer(port).then((server) => {
+    console.log(`listening 127.0.0.1:${server.port} signerKeyLoaded=false`);
+  }).catch((error: unknown) => {
+    console.error(error instanceof Error ? error.message : 'server failed');
+    process.exit(1);
+  });
+}
