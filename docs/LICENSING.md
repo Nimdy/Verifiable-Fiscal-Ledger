@@ -1,6 +1,6 @@
 # Licensing recommendation
 
-No license is selected. `package.json` remains `UNLICENSED`. This file is advice for the owner.
+No license is applied. `package.json` remains `UNLICENSED`. The Apache-2.0 text and a NOTICE are prepared in `release/pending-apache-2.0/` and stay there until the owner approves them. The license text is unmodified. Product limits are not license conditions.
 
 ## Recommendation
 

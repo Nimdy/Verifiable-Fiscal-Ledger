@@ -1,0 +1,11 @@
+ZeroBandwidth Verifiable Governance
+Verifiable Fiscal Ledger
+Copyright 2026 ZeroBandwidth
+
+This NOTICE is attribution. It does not add a condition to the Apache License, Version 2.0, and it does not prohibit a field of use.
+
+Git history records the author as Zerobandwidth. Confirm this copyright line before applying the license.
+
+Third-party software is listed in docs/THIRD_PARTY.md. Keep those notices when a distribution includes those packages.
+
+What this research preview does not establish is written in SECURITY.md, docs/security/CHECKPOINT_AUTHORIZATION.md, and docs/public/USER_GUIDE.md. Those statements are product limits, not license terms.

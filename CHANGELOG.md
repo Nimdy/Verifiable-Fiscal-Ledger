@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — research-preview candidate
+
+No tag and no publication. Apache-2.0 is prepared in `release/pending-apache-2.0/` and is not applied. `demo/public-snapshot/` is a curated extract of stored public records. The operational database and the observer bundle stay unpublished.
+
 ## Unreleased — public presentation
 
 No tag and no publication. The product implementation qualified at `72a2a5957d0189dd5ed0bfae1879b7b475c90842` is unchanged in its accounting and checkpoint rules. This entry is the public presentation of that work.

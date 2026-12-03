@@ -6,6 +6,10 @@ Three different things are easy to confuse. Only the first is safe to expose to 
 
 `npm start` with `VFL_READER_URL`, `VFL_SIGNING_KEY`, and `VFL_WRITER_URL` unset. The process shows synthetic Harbor City. It does not open PostgreSQL. This is the default self-hosted demo.
 
+## 1b. Curated public-record snapshot
+
+`demo/public-snapshot/` is a small extract of stored Treasury, USAspending, Sanford, and Seminole County rows. Open `index.html` in a browser. It does not need PostgreSQL, a signing key, or the observer bundle. The figures are the stored literals. The page does not add a signature.
+
 ## 2. Read-only government-record reader
 
 An operator may run the public server as `vfl_reader` against a database that contains only a reviewed snapshot. The public process must still refuse a signing key and a writer URL. Bind it to an address you intend to publish. Do not publish the operator port.

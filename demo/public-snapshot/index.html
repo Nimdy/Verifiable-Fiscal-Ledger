@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Public financial records · ZeroBandwidth Verifiable Governance</title>
+<style>
+  :root { --ink:#172033; --muted:#3e4553; --paper:#f3efe4; --card:#fffdf8; --line:#d9d0c1; --seal:#0e4d45; --caution:#8a3b12; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:18px/1.5 "Source Sans 3", "Segoe UI", sans-serif; }
+  header, main, footer { padding:1.25rem clamp(1rem, 4vw, 3rem); }
+  h1, h2 { font-family:"Source Serif 4", Georgia, serif; line-height:1.15; }
+  a { color:var(--seal); }
+  .skip { position:absolute; left:-999px; background:#fff; padding:.5rem 1rem; }
+  .skip:focus { left:1rem; top:1rem; }
+  table { width:100%; border-collapse:collapse; background:var(--card); }
+  th, td { border-bottom:1px solid var(--line); text-align:left; padding:.55rem; vertical-align:top; }
+  .wrap { overflow-x:auto; }
+  .note { background:#fff4e8; border-left:4px solid var(--caution); padding:.8rem 1rem; }
+  code { overflow-wrap:anywhere; }
+  :focus-visible { outline:3px solid var(--seal); outline-offset:2px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <p>ZeroBandwidth Verifiable Governance</p>
+  <h1 id="content">A few stored public financial records</h1>
+  <p>These rows were copied from the read-only reader. No new signature, witness, or source was created for this page. Harbor City is not in this file.</p>
+</header>
+<main>
+  <p class="note">EDR workbook actuals and these PDF lines do not share an account-level key. No budget-to-actual comparison is established.</p>
+  <p>A unit of <code>account-code</code> is the published account number, not a dollar amount. An obligation is not a payment. Parent totals are not added to the lines under them.</p>
+  <div class="wrap">
+  <table>
+    <caption>Representative stored facts. A line here is not a sum of the other lines.</caption>
+    <thead><tr><th>What was reported</th><th>Place</th><th>Period</th><th>Unit</th><th>Stored literal</th><th>Series</th></tr></thead>
+    <tbody><tr>
+      <td>Total -- Individual Income Taxes</td>
+      <td>us-federal</td>
+      <td>2026-10-31</td>
+      <td>USD</td>
+      <td>186376346288.16</td>
+      <td>fytd:net-receipt:t4</td>
+    </tr>
+<tr>
+      <td>Total--Department of Defense--Military Programs</td>
+      <td>us-federal</td>
+      <td>2026-10-31</td>
+      <td>USD</td>
+      <td>123991284840.37</td>
+      <td>fytd:net-outlay:t5</td>
+    </tr>
+<tr>
+      <td>CONT_AWD_TIRWR18P00020_2050_-NONE-_-NONE-</td>
+      <td>us-federal</td>
+      <td>2025-09-30</td>
+      <td>USD</td>
+      <td>20724.48</td>
+      <td>award:obligation</td>
+    </tr>
+<tr>
+      <td>General Fund total expenditures and expenses</td>
+      <td>us-fl-sanford</td>
+      <td>2026-09-30</td>
+      <td>USD</td>
+      <td>75186717.00</td>
+      <td>adopted-budget:general-fund:expenditure</td>
+    </tr>
+<tr>
+      <td>General Fund 00100</td>
+      <td>us-fl-seminole-county</td>
+      <td>2026-09-30</td>
+      <td>USD</td>
+      <td>442577554.00</td>
+      <td>budget-column:fy26-tentative:general-fund</td>
+    </tr>
+<tr>
+      <td>Pension Benefits</td>
+      <td>us-fl-sanford</td>
+      <td>2025-09-30</td>
+      <td>account-code</td>
+      <td>518</td>
+      <td>account-code</td>
+    </tr>
+<tr>
+      <td>Non-Court Information Systems</td>
+      <td>us-fl-seminole-county</td>
+      <td>2025-09-30</td>
+      <td>account-code</td>
+      <td>516</td>
+      <td>account-code</td>
+    </tr></tbody>
+  </table>
+  </div>
+  <h2>Coverage</h2>
+  <ul><li><strong>mts_table_1</strong> — All pages for the requested fiscal years were fetched. Monthly and fiscal-year-to-date amounts are different series. Parent and child lines are both stored and are not added together.</li>
+<li><strong>mts-table-2</strong> — Monthly Treasury Statement Table 2 budget columns for fiscal years 2025, 2026, and 2027. Bounded to that filter. Not added to Table 4 or Table 5. Statement dates 2024-10-31 through 2026-10-31. Parsed rows 375, kept 375, omitted 0. Amount fields matched the allow-list.</li>
+<li><strong>mts_table_4</strong> — All pages for the requested fiscal years were fetched. Monthly and fiscal-year-to-date amounts are different series. Parent and child lines are both stored and are not added together.</li>
+<li><strong>mts_table_5</strong> — All Table 5 pages in FY2025, FY2026, and the available FY2027 months were fetched. Program-detail lines below level 1 were counted and not stored. Department totals are the published Total lines and are not added to Total Outlays.</li>
+<li><strong>mts-table-6</strong> — Monthly Treasury Statement Table 6 means of financing for the same fiscal-year filter. Balances are not period flows. Statement dates 2024-10-31 through 2026-10-31. Parsed rows 1225, kept 1225, omitted 0. Amount fields matched the allow-list.</li>
+<li><strong>mts_table_9</strong> — All pages for the requested fiscal years were fetched. Monthly and fiscal-year-to-date amounts are different series. Parent and child lines are both stored and are not added together.</li>
+<li><strong>sanford-exp.xlsx</strong> — The downloaded workbook matches the frozen fixture bytes. edr-labeled-funds-sum-to-total-account-v1. Years 2022 through 2025 are imported when those sheets exist. Per capita and account codes are not money. Custodial funds stay in the published total.</li>
+<li><strong>sanford-fy2026-adopted-budget</strong> — City of Sanford FY2026 adopted budget. Stored lines are the confirmed General Fund and citywide tokens. Other fund columns, the page 73 parenthetical copy, and the printed 0 balance were not stored as amounts. Millage is not USD. The approximate citywide total stays in millions.</li>
+<li><strong>sanford-rev.xlsx</strong> — The downloaded workbook matches the frozen fixture bytes. edr-labeled-funds-sum-to-total-account-v1. Years 2022 through 2025 are imported when those sheets exist. Per capita and account codes are not money. Custodial funds stay in the published total.</li>
+<li><strong>seminole-exp.xlsx</strong> — The downloaded workbook matches the frozen fixture bytes. edr-labeled-funds-sum-to-total-account-v1. Years 2022 through 2025 are imported when those sheets exist. Per capita and account codes are not money. Custodial funds stay in the published total.</li>
+<li><strong>seminole-fy2025-budget-amendments</strong> — Seminole County FY2025 budget with amendments, General Fund 00100 sources total only. Parentheses stay on the stored literal. Uses and the other source lines on the page were not stored. No vendor payment was created.</li>
+<li><strong>seminole-fy2026-tentative-budget</strong> — Seminole County FY26 tentative budget. The FY26 columns use basis tentative-budget. The FY25 columns are reprinted from this tentative file and are not relabeled as the adoption ordinance. Millage is not USD. Value-of-a-mill lines printed in M units were not converted. Other funds on page 3 were not stored.</li>
+<li><strong>seminole-rev.xlsx</strong> — The downloaded workbook matches the frozen fixture bytes. edr-labeled-funds-sum-to-total-account-v1. Years 2022 through 2025 are imported when those sheets exist. Per capita and account codes are not money. Custodial funds stay in the published total.</li>
+<li><strong>usaspending-qualification</strong> — USAspending qualification is the frozen Treasury FY2025 contract page: 25 awards, 8 transactions each, 5 subaward rows, and 10 federal accounts. It is not the full corpus.</li></ul>
+  <h2>Stored checkpoints</h2>
+  <p>Ledger <code>observer-us</code>. Signatures are the stored signatures. Authorization is not established: <code>policy_keys</code> has no <code>sign-checkpoint</code> or <code>witness-checkpoint</code> grant for this ledger.</p>
+  <ul><li>Size 44511, root <code>62b4f24a49edc59902893e033295048adfeef522b6c58f031730a883a517d3ba</code>, witness absent.</li>
+<li>Size 46172, root <code>eaf9f0d4be3971ba0602141893052fe967fc55508aae51770b93513a8bce0b5a</code>, witness present.</li>
+<li>Size 52272, root <code>f022cafdece32639fba8ed49d0f1ca1ca9568318037596432311600c89f21dd0</code>, witness present.</li>
+<li>Size 52280, root <code>3455f193fd9ffafa29c21ffb94bf8a21fc52be9593a4fd031f9f5ac31871235f</code>, witness present.</li>
+<li>Size 52283, root <code>9ca46403dfcc3680d696024305b5a3808a002f6cc726fc1be943bfea810d4845</code>, witness present.</li>
+<li>Size 52306, root <code>7b69f12ab1c0b8d3f9c3716a330866297e4b90b5fe440bee3656ecdf93f544b9</code>, witness present.</li>
+<li>Size 52309, root <code>2c2630dda0de5996b0b1bebffc3440ad2c4f200ffed3986d3f46254c303bb947</code>, witness present.</li></ul>
+  <h2>Attribution</h2>
+  <p>Monthly Treasury Statement figures and USAspending rows are United States government works. Credit U.S. Department of the Treasury Fiscal Data and USAspending.gov. This project does not speak for those agencies.</p>
+  <p>Sanford and Seminole County lines are extracts from public budget documents and Florida EDR workbooks already stored as facts. The source PDFs are not in this snapshot.</p>
+  <p>Harbor City is a synthetic accounting demonstration. It is not a row in this snapshot. File mode serves Harbor City without these records.</p>
+</main>
+<footer><p>Research preview material. Not a certified audit and not an endorsement by the publishers of the source files.</p></footer>
+</body>
+</html>

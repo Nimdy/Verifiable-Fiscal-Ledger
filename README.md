@@ -6,7 +6,7 @@
 
 Verifiable Fiscal Ledger is the public-finance application in ZeroBandwidth Verifiable Governance. It shows financial figures that were stored from publisher files, the source each figure came from, and a check you can repeat. It does not move money, collect taxes, or certify a government.
 
-The voting application is a separate repository, [Verifiable Voting Platform](https://github.com/Nimdy/Verifiable-Voting-Platform). A proposed public entry point for both lives locally as `Verifiable-Governance` and is not published.
+The voting application is the separate repository Verifiable Voting Platform. Its published history is older than the local candidate. The flagship entry point is the local repository Verifiable-Governance, intended as Nimdy/Verifiable-Governance. That remote is not created yet.
 
 ![Home: follow the money](evidence/acceptance/screenshots/reconcile-1440x900-overview.png)
 
@@ -37,7 +37,9 @@ npm start
 
 Open `http://127.0.0.1:8890/`. The public process refuses `VFL_SIGNING_KEY` and `VFL_WRITER_URL`.
 
-The qualified government records are a local PostgreSQL database. They are not started by the command above. See [docs/public/DEMO.md](docs/public/DEMO.md) and [docs/OPERATOR.md](docs/OPERATOR.md). Do not point a public demo at an operational database that holds credentials.
+The qualified government records on this workstation are a local PostgreSQL database. They are not started by the command above. A curated, redistributable extract is in [demo/public-snapshot/](demo/public-snapshot/README.md). It includes representative Treasury, USAspending, Sanford, and Seminole County rows, with source names and the stored limits. It is not the operational database and not the observer bundle.
+
+See [docs/public/DEMO.md](docs/public/DEMO.md) and [docs/OPERATOR.md](docs/OPERATOR.md). Do not point a public demo at an operational database that holds credentials.
 
 ## Documentation
 
@@ -48,7 +50,8 @@ The qualified government records are a local PostgreSQL database. They are not s
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How the ledger is built |
 | [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) | What the design resists |
 | [docs/security/CHECKPOINT_AUTHORIZATION.md](docs/security/CHECKPOINT_AUTHORIZATION.md) | Signer and witness authorization, as stored |
-| [docs/LICENSING.md](docs/LICENSING.md) | License recommendation. No license has been selected |
+| [docs/LICENSING.md](docs/LICENSING.md) | Prepared Apache-2.0 text. Not applied |
+| [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md) | Dependency attribution |
 | [evidence/acceptance/QUALIFICATION.md](evidence/acceptance/QUALIFICATION.md) | Product qualification and its limits |
 
 Historical engineering records stay in `docs/engineering/`. They are not the public guide.
@@ -59,4 +62,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Security reports go to [SECURITY.md](SEC
 
 ## License
 
-`UNLICENSED`. The owner has not selected a public license. Do not treat this repository as open source until a `LICENSE` file is added.
+`UNLICENSED`. Apache-2.0 text is prepared in `release/pending-apache-2.0/` and is not applied. After the owner applies it, the public description is an open-source research preview for public financial accountability, not a certified audit. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
