@@ -110,3 +110,5 @@ Screenshots at 1920×1080, 1440×900, 1280×800, 768×1024, and 390×844 were in
 `npm test` passed 35 tests. `evidence/research/H-PQ-CHECKPOINT.json` was restored after the suite. `test:pg`, `test:python`, and `test:formal` were not re-run; those paths were not edited.
 
 The three operational dumps were not overwritten. Their sha256 values remain `69e425971a7d82670573606563c5972d72d352908b9871f5aec760edfd9d66a4`, `ac526f0fc500048633f6956a42745e2dbcd34c12b22d7f78fe2d06251da87bdf`, and `948163e17035508af94823b04d98a106c91d33274b86e7b4113d496e266f2e98`.
+
+Reconciliation commit: `5dd71b864c16b98f0c5c87ea83a1e97312a4d39f`. The commit that records this line is its child. After `npm run reader:ctl -- restart`, `/api/health` reports that child. It is not a new product revision. Product implementation remains `72a2a5957d0189dd5ed0bfae1879b7b475c90842`.
