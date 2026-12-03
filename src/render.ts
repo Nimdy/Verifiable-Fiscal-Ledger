@@ -1,5 +1,6 @@
 import { balanceOf } from './accounting.ts';
 import { demonstrate } from './adversary.ts';
+import { exploreComparisons, exploreOverview, exploreVerification, exploreWorkspace, persistedJournals } from './explore-render.ts';
 import { formatExact, escapeHtml } from './format.ts';
 import { inclusionProof } from './merkle.ts';
 import type { PublicSnapshot } from './snapshot.ts';
@@ -61,20 +62,20 @@ export function renderPage(pathname: string, snapshot: PublicSnapshot, query: UR
 }
 
 function page(pathname: string, snapshot: PublicSnapshot, query: URLSearchParams): string {
-  if (pathname === '/') return overview(snapshot);
+  if (pathname === '/') return overview(snapshot) + (snapshot.explorer ? exploreOverview(snapshot.explorer) : '');
   if (pathname === '/jurisdictions') return jurisdictions(snapshot);
-  if (pathname === '/flows') return flows(snapshot);
-  if (pathname === '/revenue') return revenue(snapshot);
+  if (pathname === '/flows') return (snapshot.explorer ? exploreWorkspace(snapshot, query) : '') + flows(snapshot);
+  if (pathname === '/revenue') return revenue(snapshot) + (snapshot.explorer ? exploreWorkspace(snapshot, new URLSearchParams({ ...Object.fromEntries(query), jurisdiction: query.get('jurisdiction') || 'us-federal', series: query.get('series') || 'fytd:net-receipt:t4' })) : '');
   if (pathname === '/budgets') return budgets(snapshot);
-  if (pathname === '/contracts') return records(snapshot, ['contract', 'contract-amendment', 'invoice', 'award', 'procurement', 'bid'], 'Contracts and procurement');
-  if (pathname === '/expenditures') return expenditures(snapshot, query);
-  if (pathname === '/vendors') return records(snapshot, ['vendor'], 'Vendors');
-  if (pathname === '/reconciliation') return reconciliation(snapshot);
-  if (pathname === '/verification') return verification(snapshot, query);
-  if (pathname === '/sources') return sources(snapshot);
+  if (pathname === '/contracts') return records(snapshot, ['contract', 'contract-amendment', 'invoice', 'award', 'procurement', 'bid'], 'Contracts and procurement') + (snapshot.explorer ? exploreWorkspace(snapshot, new URLSearchParams({ jurisdiction: 'us-federal', fy: query.get('fy') || '2025', series: 'award:obligation', role: 'leaf' })) : '');
+  if (pathname === '/expenditures') return expenditures(snapshot, query) + persistedJournals(snapshot.explorer) + (snapshot.explorer ? exploreWorkspace(snapshot, new URLSearchParams({ jurisdiction: query.get('jurisdiction') || 'us-federal', fy: query.get('fy') || '', series: 'fytd:net-outlay:t5', role: 'parent' })) : '');
+  if (pathname === '/vendors') return records(snapshot, ['vendor'], 'Vendors') + (snapshot.explorer ? exploreWorkspace(snapshot, new URLSearchParams({ jurisdiction: 'us-federal', series: 'vendor' })) : '');
+  if (pathname === '/reconciliation') return reconciliation(snapshot) + (snapshot.explorer ? exploreComparisons(snapshot.explorer) : '');
+  if (pathname === '/verification') return verification(snapshot, query) + (snapshot.explorer ? exploreVerification(snapshot.explorer, query) : '');
+  if (pathname === '/sources') return sources(snapshot) + (snapshot.explorer ? `<h2>Stored coverage</h2>${snapshot.explorer.coverage.map((note) => `<p>${escapeHtml(note.datasetId)}: ${escapeHtml(note.note)}</p>`).join('')}` : '');
   if (pathname === '/lab') return lab();
   if (pathname === '/adversary') return adversary(query);
-  if (pathname === '/system') return system();
+  if (pathname === '/system') return system(snapshot);
   return '<h1>Not found</h1><p>That workspace is not on this server.</p>';
 }
 
@@ -105,7 +106,9 @@ function jurisdictions(snapshot: PublicSnapshot): string {
     seen.add(fact.jurisdictionId);
     lines.push(`<tr><td>${escapeHtml(fact.jurisdictionId)}</td><td>observer</td><td>${escapeHtml(fact.period ?? 'period not supplied')}</td></tr>`);
   }
-  if (!seen.has('us-fl')) lines.push('<tr><td>us-fl</td><td>not imported</td><td>No programmatic feed was identified from the public landing pages.</td></tr>');
+  const floridaStored = snapshot.explorer?.facts.some((fact) => fact.jurisdictionId.startsWith('us-fl-'));
+  if (!seen.has('us-fl') && !floridaStored) lines.push('<tr><td>us-fl</td><td>not imported</td><td>No programmatic feed was identified from the public landing pages.</td></tr>');
+  if (floridaStored) lines.push('<tr><td>us-fl-seminole-county</td><td>observer workbook</td><td>EDR county revenue and expenditure workbooks</td></tr><tr><td>us-fl-sanford</td><td>observer workbook</td><td>EDR municipal revenue and expenditure workbooks</td></tr>');
   return `<h1>Jurisdictions</h1><table><caption>Known jurisdictions in this process</caption><thead><tr><th>Id</th><th>Mode</th><th>Calendar or status</th></tr></thead><tbody>${lines.join('')}</tbody></table>`;
 }
 
@@ -204,12 +207,15 @@ function adversary(query: URLSearchParams): string {
   return `<h1>Adversary Lab</h1><p>${links}</p>${body}`;
 }
 
-function system(): string {
+function system(snapshot: PublicSnapshot): string {
   const databaseConfigured = Boolean(process.env.VFL_DATABASE_URL);
+  const reader = snapshot.explorer ? 'opened as the read-only role' : databaseConfigured ? 'present, and not opened by this process' : 'absent';
   return `<h1>System</h1><table><caption>This process</caption>
   <tr><th scope="row">Bind</th><td>127.0.0.1 only</td></tr>
   <tr><th scope="row">Signing key loaded</th><td>false</td></tr>
-  <tr><th scope="row">Database URL present in the environment</th><td>${databaseConfigured ? 'present, and not opened by this process' : 'absent'}</td></tr>
+  <tr><th scope="row">Database</th><td>${reader}</td></tr>
+  <tr><th scope="row">Writer credential</th><td>absent</td></tr>
+  <tr><th scope="row">Chain</th><td>optional and not required to read or verify a stored checkpoint</td></tr>
   <tr><th scope="row">Role</th><td>public read and local review notes</td></tr>
   </table><p><a href="/api/health">Health JSON</a></p>`;
 }

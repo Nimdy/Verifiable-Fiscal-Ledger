@@ -1,0 +1,38 @@
+{
+  "documents": "https://api.usaspending.gov/docs/endpoints",
+  "endpoints": [
+    "POST /api/v2/search/spending_by_award/",
+    "GET /api/v2/awards/{generated_internal_id}/",
+    "POST /api/v2/transactions/",
+    "GET /api/v2/subawards/",
+    "POST /api/v2/agency/awards/",
+    "GET /api/v2/recipient/"
+  ],
+  "frozenBeforeFetch": true,
+  "id": "usaspending-qual-2026-12-03-treasury-fy2025-contracts",
+  "interpretation": [
+    "Award Amount and federal_action_obligation are obligations or deobligations, not payments.",
+    "A missing outlay or payment field stays unavailable. It is not invented.",
+    "This freeze bounds the qualification dataset. It is not the full USAspending corpus."
+  ],
+  "publisher": "USAspending",
+  "schema": "vfl-qualification-freeze-v1",
+  "scope": {
+    "awardLimit": 25,
+    "awardTypeCodes": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "awardingToptierAgency": "Department of the Treasury",
+    "federalAccountSample": 10,
+    "fiscalYear": 2025,
+    "subawardsPerAward": 5,
+    "timePeriod": {
+      "end_date": "2025-09-30",
+      "start_date": "2024-10-01"
+    },
+    "transactionsPerAward": 8
+  }
+}

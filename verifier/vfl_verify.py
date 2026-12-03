@@ -32,11 +32,16 @@ def main() -> int:
     if reasons:
         print("rejected: " + "; ".join(reasons))
         return 1
-    print("verified: signature, witness, inclusion or root binding, and consistency checks that were present")
+    if bundle.get("profile") == "vfl-observer-v1":
+        print("verified: observer checkpoint signature and root binding. A signature does not make the figures true or complete. This profile does not require a witness.")
+    else:
+        print("verified: signature, witness, inclusion or root binding, and consistency checks that were present")
     return 0
 
 
 def verify_bundle(bundle: dict) -> list[str]:
+    if bundle.get("profile") == "vfl-observer-v1":
+        return verify_observer(bundle)
     reasons: list[str] = []
     if bundle.get("schema") != "vfl-evidence-bundle-v1":
         reasons.append("schema rejected")
@@ -81,6 +86,38 @@ def verify_bundle(bundle: dict) -> list[str]:
             proof = consistency_proof(leaves, old_size)
             if not verify_consistency(old_size, len(leaves), old_root, root, proof):
                 reasons.append("consistency with the witnessed checkpoint failed")
+    return reasons
+
+
+def verify_observer(bundle: dict) -> list[str]:
+    reasons: list[str] = []
+    if bundle.get("schema") != "vfl-evidence-bundle-v1":
+        reasons.append("schema rejected")
+    leaves = [bytes.fromhex(item) for item in bundle.get("leaves", [])]
+    checkpoint = bundle.get("checkpoint") or {}
+    signature = checkpoint.get("signature") or {}
+    if str(signature.get("domain", "")).startswith("vvp-"):
+        reasons.append("voting domain rejected")
+    root = merkle_hex(leaves)
+    if checkpoint.get("root") != root:
+        reasons.append("checkpoint root does not match the held leaves")
+    if checkpoint.get("size") != len(leaves):
+        reasons.append("checkpoint size does not match the held leaves")
+    if not signature:
+        reasons.append("observer checkpoint has no signature")
+    elif signature.get("bodySha256") != checkpoint.get("root") or not verify_ed25519(
+        signature.get("domain"), signature.get("ledgerId"), signature.get("schema"), signature.get("bodySha256"), signature.get("sigHex"), signature.get("signerPubHex")
+    ):
+        reasons.append("checkpoint signature rejected")
+    anchor = bundle.get("anchor")
+    if anchor:
+        expected = "vfl-anchor-v1|{chain}|{ledger}|{root}".format(
+            chain=anchor.get("chainId"), ledger=bundle.get("ledgerId"), root=checkpoint.get("root")
+        )
+        if anchor.get("txInput") != expected or anchor.get("root") != checkpoint.get("root"):
+            reasons.append("anchor input does not bind this root")
+        if str(anchor.get("observedChainId")) != str(anchor.get("chainId")):
+            reasons.append("anchor chain identity mismatch")
     return reasons
 
 

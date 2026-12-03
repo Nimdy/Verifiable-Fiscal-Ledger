@@ -22,6 +22,9 @@ function start(dataDir) {
   const env = { ...process.env };
   delete env.VFL_SIGNING_KEY;
   delete env.VFL_DATABASE_URL;
+  delete env.VFL_READER_URL;
+  delete env.VFL_WRITER_URL;
+  delete env.VFL_INGEST_URL;
   env.VFL_PORT = '0';
   env.VFL_DATA = dataDir;
   const child = spawn(process.execPath, ['node_modules/tsx/dist/cli.mjs', 'src/public-server.ts'], {

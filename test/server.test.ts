@@ -9,6 +9,13 @@ test('the public server serves the workspaces and refuses a signing key', async 
   process.env.VFL_SIGNING_KEY = 'not-a-real-key';
   assert.throws(() => createState('data'), /refuses a signing key/);
   delete process.env.VFL_SIGNING_KEY;
+  process.env.VFL_WRITER_URL = 'postgres://vfl_writer:x@127.0.0.1:5436/vfl';
+  assert.throws(() => createState('data'), /refuses a writer credential/);
+  delete process.env.VFL_WRITER_URL;
+  process.env.VFL_READER_URL = 'postgres://vfl:x@127.0.0.1:5436/vfl';
+  assert.throws(() => createState('data'), /refuses a writer credential/);
+  delete process.env.VFL_READER_URL;
+  delete process.env.VFL_DATABASE_URL;
   const dataDir = mkdtempSync(join(tmpdir(), 'vfl-public-'));
   const server = await startServer(0, dataDir);
   const base = `http://127.0.0.1:${server.port}`;

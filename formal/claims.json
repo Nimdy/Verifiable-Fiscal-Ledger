@@ -1,12 +1,14 @@
 {
   "refinesImplementation": false,
   "proofClass": "abstract-model",
-  "conformance": "not-checked",
-  "note": "A successful lake build checks the Lean statements. It does not prove the TypeScript or SQL implementation.",
+  "conformance": "named-checks-not-a-refinement",
+  "note": "A successful lake build checks the Lean statements. The TypeScript predicate monthlyNotFytd matches monthly_not_fytd. Named checks are not a refinement proof, and refinesImplementation stays false.",
   "theorems": [
     "Vfl.sum_append",
     "Vfl.reversal_nets",
     "Vfl.balanced_reversal",
+    "Vfl.monthly_not_fytd",
+    "Vfl.transfer_conserves",
     "Vfl.accept_idempotent",
     "Vfl.append_extends",
     "Vfl.spend_fits",

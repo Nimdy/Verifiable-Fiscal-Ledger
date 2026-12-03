@@ -1,26 +1,43 @@
-// Public read process. It does not load a signing key and it does not open the database.
-// Review notes are local annotations. They are not government signatures.
+// Public read process. It does not load a signing key and it does not accept a writer credential.
+// A read-only database role may be opened. Review notes are local annotations.
 
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import pg from 'pg';
 import { demonstrate } from './adversary.ts';
+import { exploreAward, exploreFact } from './explore-render.ts';
+import { observerBundle } from './observer-evidence.ts';
+import { loadExplorer } from './operations-db.ts';
 import { renderPage } from './render.ts';
 import { loadSnapshot, type PublicSnapshot, type Review } from './snapshot.ts';
 
 export type AppState = {
   snapshot: PublicSnapshot;
   signerKeyLoaded: false;
+  databaseOpenedByPublicProcess: boolean;
+  databaseRole: 'none' | 'reader';
 };
 
 export function createState(dataDir: string): AppState {
   if (process.env.VFL_SIGNING_KEY) throw new Error('the public server refuses a signing key');
-  return { snapshot: loadSnapshot(dataDir), signerKeyLoaded: false };
+  if (process.env.VFL_WRITER_URL) throw new Error('the public server refuses a writer credential');
+  const reader = process.env.VFL_READER_URL ?? '';
+  if (reader && /\/\/(?:vfl_writer|vfl):/i.test(reader)) throw new Error('the public server refuses a writer credential');
+  return { snapshot: loadSnapshot(dataDir), signerKeyLoaded: false, databaseOpenedByPublicProcess: false, databaseRole: 'none' };
 }
 
-export function startServer(port: number, dataDir = process.env.VFL_DATA ?? 'data'): Promise<{ port: number; close: () => Promise<void> }> {
+export async function startServer(port: number, dataDir = process.env.VFL_DATA ?? 'data'): Promise<{ port: number; close: () => Promise<void> }> {
   const state = createState(dataDir);
+  let pool: pg.Pool | undefined;
+  if (process.env.VFL_READER_URL) {
+    pool = new pg.Pool({ connectionString: process.env.VFL_READER_URL });
+    pool.on('error', () => undefined);
+    state.snapshot.explorer = await loadExplorer(pool);
+    state.databaseOpenedByPublicProcess = true;
+    state.databaseRole = 'reader';
+  }
   const server = createServer((request, response) => {
     handle(state, request, response);
   });
@@ -33,7 +50,10 @@ export function startServer(port: number, dataDir = process.env.VFL_DATA ?? 'dat
       }
       resolve({
         port: address.port,
-        close: () => new Promise((done, error) => server.close((cause) => (cause ? error(cause) : done()))),
+        close: async () => {
+          await pool?.end();
+          await new Promise<void>((done, error) => server.close((cause) => (cause ? error(cause) : done())));
+        },
       });
     });
   });
@@ -67,8 +87,11 @@ export function handle(state: AppState, request: IncomingMessage, response: Serv
       ok: true,
       bind: '127.0.0.1',
       signerKeyLoaded: state.signerKeyLoaded,
-      databaseOpenedByPublicProcess: false,
+      databaseOpenedByPublicProcess: state.databaseOpenedByPublicProcess,
+      databaseRole: state.databaseRole,
+      writerCredentialPresent: false,
       databaseUrlPresent: Boolean(process.env.VFL_DATABASE_URL),
+      chainRequired: false,
     }));
     return;
   }
@@ -77,6 +100,14 @@ export function handle(state: AppState, request: IncomingMessage, response: Serv
     return;
   }
   if (url.pathname === '/api/evidence') {
+    if (url.searchParams.get('profile') === 'observer') {
+      if (!state.snapshot.explorer) {
+        send(response, 404, 'application/json', JSON.stringify({ error: 'no reader snapshot is loaded' }));
+        return;
+      }
+      send(response, 200, 'application/json', JSON.stringify(observerBundle(state.snapshot.explorer).bundle));
+      return;
+    }
     send(response, 200, 'application/json', JSON.stringify(evidenceBundle(state.snapshot)));
     return;
   }
@@ -86,6 +117,18 @@ export function handle(state: AppState, request: IncomingMessage, response: Serv
   }
   if (url.pathname.startsWith('/api/')) {
     send(response, 200, 'application/json', JSON.stringify(apiPayload(url.pathname, state.snapshot, url.searchParams)));
+    return;
+  }
+  if (url.pathname.startsWith('/facts/') && state.snapshot.explorer) {
+    const id = decodeURIComponent(url.pathname.slice('/facts/'.length));
+    const html = renderPage('/verification', state.snapshot, url.searchParams).replace('<h1>Verification</h1>', exploreFact(state.snapshot.explorer, id));
+    send(response, 200, 'text/html; charset=utf-8', html);
+    return;
+  }
+  if (url.pathname.startsWith('/awards/') && state.snapshot.explorer) {
+    const id = decodeURIComponent(url.pathname.slice('/awards/'.length));
+    const html = renderPage('/contracts', state.snapshot, url.searchParams).replace('<h1>Contracts and procurement</h1>', exploreAward(state.snapshot.explorer, id));
+    send(response, 200, 'text/html; charset=utf-8', html);
     return;
   }
   if (url.pathname.startsWith('/sources/') && url.pathname.length > '/sources/'.length) {

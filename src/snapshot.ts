@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { fiscalRecord, type FiscalRecord } from './domain.ts';
 import type { Observation } from './evidence.ts';
 import { buildHarbor, type HarborPublic } from './harbor.ts';
+import type { ExplorerView } from './semantics.ts';
 
 export type Review = {
   anomalyId: string;
@@ -18,6 +19,7 @@ export type PublicSnapshot = {
   rejectedFiles: string[];
   harbor: HarborPublic;
   reviews: Review[];
+  explorer?: ExplorerView;
 };
 
 export function loadSnapshot(dataDir: string, harbor: HarborPublic = buildHarbor()): PublicSnapshot {
